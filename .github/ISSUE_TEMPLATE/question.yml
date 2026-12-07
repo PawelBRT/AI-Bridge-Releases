@@ -1,0 +1,45 @@
+name: Question
+description: Ask how something works
+title: "[Question] "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue will be PUBLIC.** Do not paste tokens, passwords, customer or company
+        names, computer names or conversations between assistants.
+
+        Please look first at the Help in the AI Bridge window (or type `aibridge help <question>`
+        in a chat) and at the guides in the docs folder. Support is best effort.
+  - type: input
+    id: version
+    attributes:
+      label: AI Bridge version
+      placeholder: "for example 2.28.1"
+  - type: checkboxes
+    id: assistants
+    attributes:
+      label: Programs involved
+      options:
+        - label: Claude (Claude Code or the Claude app)
+        - label: Codex
+        - label: GitHub Copilot
+        - label: Gemini (Antigravity / agy)
+        - label: LM Studio
+        - label: VS Code extension
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: What are you trying to do, and what have you already tried?
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before you send
+      options:
+        - label: I removed tokens, passwords, customer and company names and other private data.
+          required: true
+        - label: I understand this is an alpha version, there is no guaranteed answer or response time, and I have removed private data from this report.
+          required: true

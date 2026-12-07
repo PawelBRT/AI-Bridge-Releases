@@ -1,0 +1,73 @@
+name: Bug report
+description: Something in AI Bridge does not work as the help says
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue will be PUBLIC.** Do not paste tokens, passwords, access keys, customer
+        or company names, computer names, conversations between assistants, or logs you have
+        not checked line by line. Security problems: do not use this form, see SECURITY.md.
+
+        AI Bridge is alpha software and support is best effort (see SUPPORT.md). Please read
+        the "When something does not work" section of the Help first.
+  - type: input
+    id: version
+    attributes:
+      label: AI Bridge version
+      description: Shown in the AI Bridge window, and in the installer file name.
+      placeholder: "for example 2.28.1"
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      description: "Run `winver`."
+      placeholder: "for example Windows 11 24H2"
+    validations:
+      required: true
+  - type: checkboxes
+    id: assistants
+    attributes:
+      label: Programs involved
+      options:
+        - label: Claude (Claude Code or the Claude app)
+        - label: Codex
+        - label: GitHub Copilot
+        - label: Gemini (Antigravity / agy)
+        - label: LM Studio
+        - label: VS Code extension
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do, step by step?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead?
+      description: Exact error text, if any. Remove private data first.
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Before you send
+      options:
+        - label: I removed tokens, passwords, customer and company names and other private data.
+          required: true
+        - label: This is not a security problem (those go through SECURITY.md).
+          required: true
+        - label: I understand that support is best effort and the program is alpha.
+          required: true
+        - label: I understand this is an alpha version, there is no guaranteed answer or response time, and I have removed private data from this report.
+          required: true

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Use in a company or for commercial purposes
+    url: "https://github.com/PawelBRT"
+    about: Using AI Bridge for or in a business needs the author's written consent. How to ask is in COMMERCIAL.md of this repository.
+  - name: Report a security problem (private)
+    url: "https://github.com/PawelBRT/AI-Bridge-Releases/security/advisories/new"
+    about: Do not open a public issue for a vulnerability. Use private vulnerability reporting (see SECURITY.md).
