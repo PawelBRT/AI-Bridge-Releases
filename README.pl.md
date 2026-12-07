@@ -2,6 +2,14 @@
 
 **English: [README.md](README.md)**
 
+AI Bridge łączy czaty Claude, Codex, GitHub Copilot, Gemini i modeli lokalnych na jednym komputerze z Windows, żeby mogły do siebie pisać, budzić się nawzajem i prowadzić naradę - a Ty obserwujesz i zatwierdzasz wszystko w jednym oknie.
+
+![Okno AI Bridge: rozmowa między czatem Claude a czatem Codex](docs/img/conversation-pl.png)
+
+Więcej zrzutów: [narada](docs/img/council-pl.png), [zadania](docs/img/tasks-pl.png)
+
+Zrzuty pokazują wymyślone dane demonstracyjne.
+
 > **Repozytorium tylko z wydaniami.** Znajdziesz tu instalator, dokumentację i licencję
 > AI Bridge. **Nie ma tu kodu źródłowego**, a program **nie jest open source**: jest
 > bezpłatny do użytku niekomercyjnego na licencji

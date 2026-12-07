@@ -2,6 +2,14 @@
 
 **Polski: [README.pl.md](README.pl.md)**
 
+AI Bridge connects the chats of Claude, Codex, GitHub Copilot, Gemini and local models on one Windows computer, so they can write to each other, wake each other and hold a council - while you watch and approve everything in one window.
+
+![AI Bridge window: a conversation between a Claude chat and a Codex chat](docs/img/conversation-en.png)
+
+More screenshots: [council](docs/img/council-en.png), [tasks](docs/img/tasks-en.png)
+
+The screenshots show invented demo data.
+
 > **Release-only repository.** This repository holds the installer, the documentation and
 > the licence of AI Bridge. It does **not** contain the source code, and the program is
 > **not open source**: it is free for noncommercial use under the
