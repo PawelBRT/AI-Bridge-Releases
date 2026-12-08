@@ -14,7 +14,7 @@ Help differ, trust the Help. The LM Studio guide is a separate document.
 | [lmstudio-en.md](lmstudio-en.md) | English | The same LM Studio guide as Markdown (linked from the user guide) |
 | [lmstudio-pl.md](lmstudio-pl.md) | Polski | Ten sam przewodnik po LM Studio jako Markdown (odnośnik z przewodnika) |
 
-The guides here are those of **version 2.28.1**. The user guide also covers Gemini
+The guides here are those of **version 2.29.1**. The user guide also covers Gemini
 (Google Antigravity), the council of advisers, the confirmation of chat commands, the
 **VS Code extension** (file reservations, sending from the editor, AI Bridge tools in the
 VS Code chat) and the **tool builder kit**; a short description is in the

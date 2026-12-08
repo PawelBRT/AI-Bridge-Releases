@@ -17,7 +17,7 @@ body:
     attributes:
       label: AI Bridge version
       description: Shown in the AI Bridge window, and in the installer file name.
-      placeholder: "for example 2.28.1"
+      placeholder: "for example 2.29.1"
     validations:
       required: true
   - type: input

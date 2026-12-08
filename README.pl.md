@@ -43,7 +43,7 @@ handlowym: nie ma do niego wsparcia, gwarancji ani obietnicy dalszego rozwoju.
 (Instalator pokazuje ten sam wiersz.)
 
 AI Bridge to wersja testowa (alfa). Jest udostępniany w stanie **„takim, jaki jest”,
-bez żadnej gwarancji**. Obecna wersja to **2.28.1**. Była **testowana tylko na
+bez żadnej gwarancji**. Obecna wersja to **2.29.1**. Była **testowana tylko na
 komputerach autora**, nigdy na czystym komputerze bez wcześniejszych wersji programu,
 a instalator **nie jest podpisany cyfrowo** (zob.
 [SmartScreen i antywirus](#windows-smartscreen-i-antywirus)).
@@ -160,6 +160,13 @@ automatycznymi); inne ograniczenia są podane obok.
   doradców razy liczba rund), a jej wyniki są na liście w widoku „Pomoc na żądanie”.
   Narada dwóch doradców była używana w prawdziwej pracy; **wczesne:** narada z więcej niż
   dwoma doradcami i narada z LM Studio.
+- **Formularz narady w oknie (wczesny).** W widoku „Pomoc na żądanie” formularz uruchamia
+  naradę prowadzoną przez Ciebie: temat, pytanie, opcjonalny kontekst, wybór doradców i rund
+  oraz wiersz pokazujący, ile pytań zużyje. Jeszcze niepotwierdzony w prawdziwym użyciu.
+- **Doradca „auto” (wczesny).** Gdy pierwszego wyboru w pomocy na żądanie nie można użyć,
+  „auto” przechodzi do następnego użytecznego płatnego doradcy (Claude, Codex, Gemini;
+  Gemini tylko wtedy, gdy go włączysz). Przejście do Gemini nie zostało jeszcze potwierdzone
+  w prawdziwym użyciu.
 - **Modele lokalne przez LM Studio** (wymaga LM Studio): lokalny doradca, kilka serwerów
   LM Studio na kilku komputerach i asystenci lokalni, którzy sami odpowiadają na
   wiadomości. **Wczesne:** małe modele lokalne bywają wolne i zawodne, a asystenci lokalni
@@ -224,7 +231,7 @@ automatycznymi); inne ograniczenia są podane obok.
 
 ### Windows SmartScreen i antywirus
 
-Instalator wersji 2.28.1 nie jest podpisany cyfrowo; Windows może pokazać ostrzeżenie SmartScreen.
+Instalator wersji 2.29.1 nie jest podpisany cyfrowo; Windows może pokazać ostrzeżenie SmartScreen.
 Zweryfikuj sumę kontrolną SHA-256 opublikowaną przy każdym wydaniu.
 
 Instalator **bez podpisu cyfrowego** może wywołać ostrzeżenie Windows SmartScreen
@@ -345,7 +352,8 @@ Pomoc jest udzielana w miarę możliwości, a program jest w wersji alfa.
   wcześniejszych wersji.
 - Instalator nie jest podpisany cyfrowo.
 - Jeszcze niepotwierdzone w prawdziwym użyciu (wczesne): narzędzia w czacie VS Code
-  i wysyłanie z edytora, potwierdzanie poleceń, narady z więcej niż dwoma doradcami
+  i wysyłanie z edytora, potwierdzanie poleceń, formularz narady w oknie, przejście
+  doradcy „auto” do Gemini, narady z więcej niż dwoma doradcami
   i z LM Studio, Gemini w aplikacji Antigravity (bez budzenia), narzędzia asystentów
   lokalnych i kilka serwerów LM Studio.
 - Czaty Gemini: to samo polecenie wpisane dwa razy z rzędu wykonuje się raz; czaty

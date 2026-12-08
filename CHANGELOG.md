@@ -4,7 +4,31 @@ User-facing changes, newest first. Dates are the dates the version was recorded.
 is alpha software; see the [README](README.md). Version numbers between those listed
 (for example 2.14 to 2.17 and 2.22.0) were not recorded as separate releases and their
 changes are included in the next listed version. Versions before 2.28.1 were **not
-published**: 2.28.1 is the first version made available to others.
+published**: 2.28.1 was the first version made available to others.
+
+## 2.29.1 - 2026-12-08
+
+### Changed
+- The conversation title of a new task starts with "[task]" in an English window
+  ("[zadanie]" in a Polish one).
+- The Gemini hook writes two numbers per call to the hook log, for diagnostics (no text).
+- Line endings of one file unified (no change in behaviour).
+
+## 2.29.0 - 2026-12-07
+
+### Added
+- **Council form in the window.** In the "Help on demand" view a form starts a council led by
+  you: topic, question, optional context, the choice of advisers and rounds, and a line
+  showing how many questions it will use from the limits. Early: not yet confirmed in real
+  use. A council led by a chat (2.28.0) has been used in real work on a second computer.
+- **Unsaved-changes bar.** Settings forms show an "unsaved changes" bar until you save.
+
+### Changed
+- The adviser "auto" in help on demand falls back to the next usable paid adviser (Claude,
+  Codex, Gemini; Gemini only when you turned it on) when its first choice cannot be used.
+  Early: the fallback to Gemini has not been confirmed in real use.
+- Error messages of the window are shown in Polish when the window is Polish.
+- Small layout fixes: label widths and wrapping of long model names and addresses.
 
 ## 2.28.1 - 2026-12-07
 

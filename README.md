@@ -42,7 +42,7 @@ development.
 (The installer shows the same line.)
 
 AI Bridge is alpha (test) software. It is provided **"as is", without any warranty**.
-The current version is **2.28.1**. It has been **tested only on the author's own
+The current version is **2.29.1**. It has been **tested only on the author's own
 computers**, never on a clean computer without earlier versions of the program, and the
 installer is **not code-signed** (see [SmartScreen and antivirus](#windows-smartscreen-and-antivirus)).
 
@@ -151,6 +151,12 @@ other limits are stated next to them.
   (advisers times rounds) and its results are listed in the "Help on demand" view. A
   council of two advisers has been used in real work; **early:** a council with more than
   two advisers and a council with LM Studio.
+- **Council form in the window (early).** In the "Help on demand" view a form starts a
+  council led by you: topic, question, optional context, the choice of advisers and rounds,
+  and a line showing how many questions it will use. Not yet confirmed in real use.
+- **Adviser "auto" (early).** When the first choice for help on demand cannot be used, "auto"
+  falls back to the next usable paid adviser (Claude, Codex, Gemini; Gemini only when you
+  switched it on). The fallback to Gemini has not been confirmed in real use.
 - **Local models through LM Studio** (needs LM Studio): a local adviser, several LM Studio
   servers on several computers, and local assistants that answer messages by themselves.
   **Early:** small local models can be slow and unreliable, and local assistants with
@@ -213,7 +219,7 @@ other limits are stated next to them.
 
 ### Windows SmartScreen and antivirus
 
-The installer of 2.28.1 is not code-signed; Windows may show a SmartScreen warning. Verify the
+The installer of 2.29.1 is not code-signed; Windows may show a SmartScreen warning. Verify the
 SHA-256 checksum published with each release.
 
 An installer that is **not code-signed** is likely to show Windows SmartScreen
@@ -326,7 +332,8 @@ Support is best effort and the program is alpha.
   earlier versions.
 - The installer is not code-signed.
 - Not yet confirmed in real use (early): the VS Code chat tools and sending from the
-  editor, command confirmation, councils with more than two advisers and with LM Studio,
+  editor, command confirmation, the council form in the window, the "auto" adviser's
+  fallback to Gemini, councils with more than two advisers and with LM Studio,
   Gemini in the Antigravity desktop app (no waking), tools of local assistants, and several
   LM Studio servers.
 - Gemini chats: the same command typed twice in a row runs once; chats in the Antigravity

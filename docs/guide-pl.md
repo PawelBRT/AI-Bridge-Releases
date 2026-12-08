@@ -260,7 +260,7 @@ Włączanie:
 
 Jak z niej korzystać:
 - Asystent sam pyta doradcę, gdy uzna, że utknął. Możesz mu to też polecić zwykłymi słowami: „zapytaj drugi model o radę”.
-- Doradcą jest Claude, Codex, Gemini (program agy z Antigravity; osobny przełącznik, domyślnie wyłączony) albo LM Studio (model lokalny, osobny przełącznik). Każde pytanie do Gemini zużywa limit Twojego planu Google AI; program agy musi być wcześniej uruchomiony raz i zalogowany. Domyślnie pytany jest model innego producenta niż pytający, bo wtedy druga opinia jest najbardziej niezależna.
+- Doradcą jest Claude, Codex, Gemini (program agy z Antigravity; osobny przełącznik, domyślnie wyłączony) albo LM Studio (model lokalny, osobny przełącznik). Każde pytanie do Gemini zużywa limit Twojego planu Google AI; program agy musi być wcześniej uruchomiony raz i zalogowany. Domyślnie pytany jest model innego producenta niż pytający, bo wtedy druga opinia jest najbardziej niezależna. Gdy ten doradca jest teraz niedostępny (brak programu), doradca „auto” bierze następnego dostępnego płatnego w kolejności Claude, Codex, Gemini (Gemini tylko gdy go włączysz; LM Studio nigdy), a w odpowiedzi jest napisane, kto został zapytany.
 - Doradca dostaje tylko pytanie i opis sytuacji napisany przez asystenta (treść błędu, fragment kodu, co już próbowano). Odpowiada raz i kończy pracę: nie pojawia się na liście czatów i nie zostawia sesji.
 - Odpowiedź jest radą. Asystent ma ją sprawdzić, zanim według niej zadziała.
 

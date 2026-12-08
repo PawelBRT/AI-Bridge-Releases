@@ -260,7 +260,7 @@ Turning it on:
 
 Using it:
 - The assistant asks the adviser by itself when it decides it is stuck. You can also tell it in plain words: "ask a second model for advice".
-- The adviser is Claude, Codex, Gemini (the agy program of Antigravity; its own switch, off by default) or LM Studio (a local model, with its own switch). Every question to Gemini uses the limit of your Google AI plan; the agy program must have been started once and signed in. By default the model of a different maker than the asking one is asked, because that makes the second opinion most independent.
+- The adviser is Claude, Codex, Gemini (the agy program of Antigravity; its own switch, off by default) or LM Studio (a local model, with its own switch). Every question to Gemini uses the limit of your Google AI plan; the agy program must have been started once and signed in. By default the model of a different maker than the asking one is asked, because that makes the second opinion most independent. When that adviser cannot be used right now (its program is missing), the adviser "auto" asks the next usable paid one in the order Claude, Codex, Gemini (Gemini only when you turned it on; never LM Studio), and the answer says which adviser was asked.
 - The adviser gets only the question and the description of the situation written by the assistant (the error text, a piece of code, what was already tried). It answers once and ends: it does not appear in any chat list and leaves no session.
 - The answer is advice. The assistant must check it before acting on it.
 
