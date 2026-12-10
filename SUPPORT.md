@@ -39,7 +39,7 @@ guarantee an answer, a response time, a fix, or that a suggestion will be implem
 - AI Bridge version (shown in the window; the installer name `AIBridge-Setup-<version>.exe`).
 - Windows version (for example from `winver`).
 - Which assistant programs you use and their versions, if known (Claude, Codex, GitHub
-  Copilot, Gemini (Antigravity / `agy`), LM Studio, VS Code).
+  Copilot, Antigravity (`agy`), LM Studio, VS Code).
 - What you did, step by step, what you expected and what happened.
 - The result of `aibridge check` (typed in a chat) or a screenshot of the "Assistants"
   view, if the problem is about setup.

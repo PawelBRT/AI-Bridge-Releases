@@ -4,7 +4,7 @@
 
 ## Czym jest AI Bridge
 
-AI Bridge łączy czaty asystentów AI na Twoim komputerze (dziś: Claude, Codex, GitHub Copilot w wierszu poleceń, Gemini w Antigravity i LM Studio), żeby mogły pracować razem bez przenoszenia wiadomości przez Ciebie.
+AI Bridge łączy czaty asystentów AI na Twoim komputerze (dziś: Claude, Codex, GitHub Copilot w wierszu poleceń, Antigravity (Google) i LM Studio), żeby mogły pracować razem bez przenoszenia wiadomości przez Ciebie.
 
 Daje trzy rzeczy:
 - Para: dwa czaty różnych asystentów, które mogą do siebie pisać i wzajemnie się budzić.
@@ -25,7 +25,7 @@ Jeżeli coś nie zadziała, zajrzyj do rozdziału „Gdy coś nie działa”.
 
 ## Sprawdzenie po instalacji
 
-Po instalacji i po każdej aktualizacji otwórz w oknie widok „Asystenci”. AI Bridge pokazuje tam listę dla każdego programu, który masz (Claude, Codex, GitHub Copilot, Gemini (Antigravity), LM Studio — wystarczy dowolny z nich): co jest gotowe, a co jeszcze trzeba zrobić. Przy każdym brakującym kroku jest przycisk albo krótka instrukcja. To samo dostaniesz w czacie, wpisując `aibridge sprawdź`. Okno samo otwiera ten widok, gdy coś jest do zrobienia.
+Po instalacji i po każdej aktualizacji otwórz w oknie widok „Asystenci”. AI Bridge pokazuje tam listę dla każdego programu, który masz (Claude, Codex, GitHub Copilot, Antigravity, LM Studio — wystarczy dowolny z nich): co jest gotowe, a co jeszcze trzeba zrobić. Przy każdym brakującym kroku jest przycisk albo krótka instrukcja. To samo dostaniesz w czacie, wpisując `aibridge sprawdź`. Okno samo otwiera ten widok, gdy coś jest do zrobienia.
 
 Co jest sprawdzane:
 - Wpis AI Bridge w ustawieniach programu. Gdy go brakuje, naciśnij „Zarejestruj ponownie”.
@@ -33,13 +33,13 @@ Co jest sprawdzane:
 - Czy program przekazuje AI Bridge swoje czaty. W Codexie wymaga to zatwierdzenia dwóch wpisów AI Bridge: Ustawienia → Hooks. W każdym programie trzeba po instalacji napisać w czacie jedną wiadomość.
 - Czy program Claude z wiersza poleceń jest zalogowany. AI Bridge budzi czat Claude, uruchamiając na chwilę ten program. Ma on własne logowanie: możesz być zalogowany w aplikacji Claude, a w nim nie. Naciśnij „Zaloguj program Claude”: otworzy się czarne okno i przeglądarka — zaloguj się w przeglądarce, wróć do AI Bridge i naciśnij „Sprawdź ponownie”. AI Bridge pyta wtedy sam program Claude, czy jest zalogowany. Bez tego czat Claude na tym komputerze dostaje wiadomości, ale się nie budzi.
 - Rozszerzenie AI Bridge dla GitHub Copilot, które budzi otwartą sesję. Po instalacji zamknij i otwórz GitHub Copilot.
-- Gemini (Antigravity): po instalacji zamknij Antigravity całkowicie i uruchom go ponownie; gdy zapyta, czy zaufać lub włączyć hooki albo serwer MCP „ai-bridge”, zezwól; napisz wiadomość w czacie i wpisz `aibridge sprawdź`. Budzenia Gemini AI Bridge jeszcze nie ma (następny etap).
+- Antigravity: po instalacji zamknij Antigravity całkowicie i uruchom go ponownie; gdy zapyta, czy zaufać lub włączyć hooki albo serwer MCP „ai-bridge”, zezwól; napisz wiadomość w czacie i wpisz `aibridge sprawdź`. Czaty Antigravity rozpoczęte poleceniem `agy` w terminalu są budzone; czat z aplikacji Antigravity jeszcze nie (patrz „Gdy coś nie działa”, część Antigravity). Karta Antigravity ma też jedną pozycję opcjonalną, „Antigravity pyta o zgodę przy każdym narzędziu AI Bridge”: nie jest „do zrobienia” i niczego nie psuje, gdy ją pominiesz (opis tamże).
 
 Sprawdzenie niczego nie uruchamia i nie zużywa limitów asystentów: czyta ustawienia, dziennik sygnałów z czatów i wynik ostatniego budzenia. Programu, którego nie używasz, nie trzeba konfigurować.
 
 ## Łączenie czatów w parę
 
-Para to połączenie dwóch czatów różnych asystentów, np. czatu Claude z czatem Codexa, GitHub Copilot albo Gemini. Tylko sparowane czaty mogą się nawzajem budzić (czaty Gemini rozpoczęte poleceniem `agy` w terminalu są budzone; czaty z aplikacji Antigravity jeszcze nie).
+Para to połączenie dwóch czatów różnych asystentów, np. czatu Claude z czatem Codexa, GitHub Copilot albo Antigravity. Tylko sparowane czaty mogą się nawzajem budzić (czaty Antigravity rozpoczęte poleceniem `agy` w terminalu są budzone; czaty z aplikacji Antigravity tylko wtedy, gdy czekają na wiadomość).
 
 Jak połączyć czaty hasłem:
 1. Wymyśl hasło: jedno słowo, 4–40 znaków, bez spacji, np. `flstudio`.
@@ -53,6 +53,7 @@ Ważne:
 - Hasło zostaje nazwą pary. Budzenie w obie strony włącza się samo.
 - Czaty mogą pracować w różnych folderach.
 - Jeden czat może należeć do jednej pary. Żeby połączyć go z innym czatem, najpierw wpisz w nim `aibridge rozłącz`.
+- Czat, którego AI Bridge nie umie teraz obudzić (np. czat z aplikacji Antigravity), ma w oknie widoczną notatkę: dlaczego i co zrobić. Widać ją w widokach „Połącz czaty” (na liście czatów i w karcie pary), „Zespoły” i w tabeli „Twoje pary” w „Ustawieniach”; asystent widzi to samo w `bridge_pairs` (pole `wake_notes` przy parze, `why_note` przy czacie zespołu). Notatka podaje też, ile wiadomości czeka nieprzeczytanych dla tego czatu. Taki czat nadal dostaje wiadomości i czyta je, gdy go o to poprosisz.
 
 Parę można też utworzyć w oknie: widok „Połącz czaty”, część „Połącz ręcznie w tym oknie”. Na liście są tylko czaty, w których po instalacji AI Bridge napisano choć jedną wiadomość.
 
@@ -70,7 +71,9 @@ Zabezpieczenia:
 - Budzenie w parze można wyłączyć: `aibridge budzenie wyłącz` w czacie albo przełącznik przy parze w oknie.
 - Są limity, które możesz zmieniać: początkowo 40 budzeń na godzinę i 200 na dobę w jednej parze, a w jednej rozmowie 10 budzeń z rzędu bez Twojej wiadomości (60 w trybie samodzielnym). Chroni to przed pętlą dwóch asystentów.
 
-Każde budzenie widać w widoku „Dziennik budzeń”.
+Każde budzenie widać w widoku „Dziennik budzeń”. Wiadomość do czatu, którego nie da się obudzić, nie ma tam wiersza (nic nie próbowano wysłać); zamiast tego przy parze widać notatkę z powodem i licznikiem nieprzeczytanych wiadomości.
+
+Przy każdym budzeniu (w „Dzienniku budzeń” i przy wiadomości w widoku „Rozmowy”) okno pokazuje, co z tego wynikło, tylko z faktów, które AI Bridge zna: stan budzenia (wysłano wskaźnik, w kolejce, odrzucono…), potem „czat ruszył” (czat dał znak życia po budzeniu; w Claude jest to „aktywność po budzeniu”, bo AI Bridge nie odróżni tam budzenia od Twojej własnej wiadomości), „przeczytane” (czat potwierdził odczyt) i „odpowiedziano” (od czatu jest późniejsza wiadomość w tej rozmowie); czas widać po najechaniu. Gdy po 10 minutach nie ma żadnego znaku, wiersz mówi: „Brak znaku, że czat ruszył. Otwórz ten czat i poproś go, żeby sprawdził skrzynkę.”
 
 ## Źródła wiedzy
 
@@ -80,7 +83,7 @@ Po co to jest: pracujesz w jednym czacie nad nową rzeczą i asystent potrzebuje
 
 Krok po kroku:
 1. Wejdź do czatu, który ma być źródłem, i wpisz `aibridge źródło Teoria muzyki` (nazwę wybierasz sam, do 40 znaków).
-2. W oknie, w widoku „Źródła i tryb pracy”, możesz dopisać jedno zdanie o tym, co to źródło wie. Asystenci widzą ten opis.
+2. W oknie, w widoku „Źródła i tryb pracy”, możesz dopisać jedno zdanie o tym, co to źródło wie (asystenci widzą ten opis). Źródło zrobisz też z okna: formularz „Zrób źródło z czatu, który już znam” — wybierz czat z listy, wpisz nazwę i naciśnij „Zrób z niego źródło”.
 3. W dowolnym innym czacie napisz zwykłymi słowami: „zapytaj źródło Teoria muzyki: jak zbudować akord septymowy?”.
 4. AI Bridge budzi czat-źródło. Ten odpowiada z tego, co wie.
 5. Odpowiedź budzi czat, który pytał, i ten pracuje dalej.
@@ -121,21 +124,22 @@ Przekazanie pracy innemu czatowi:
 - W trybie z zatwierdzaniem czat, który przejął pracę, najpierw opisuje Ci plan i czeka na zgodę. W trybie samodzielnym pracuje od razu.
 
 Licznik budzeń:
-- W widoku „Połącz czaty” przy każdej parze widać, ile budzeń zużyła w ostatniej godzinie i dobie, razem z limitami.
+- W widoku „Ustawienia” (sekcja „Budzenia i limity”, tabela „Twoje pary”) oraz w widoku „Połącz czaty” przy każdej parze widać, ile budzeń zużyła w ostatniej godzinie i dobie, razem z limitami.
 - Każde budzenie to jedna tura modelu po drugiej stronie, więc ta liczba mówi, ile naprawdę kosztuje współpraca. Asystenci też ją widzą.
 
 Limity budzeń:
-- Limity ogólne obowiązują każdą parę: początkowo 40 budzeń na godzinę i 200 na dobę.
+- Limity ogólne obowiązują każdą parę osobno (każda para liczy się osobno): początkowo 40 budzeń na godzinę i 200 na dobę.
 - Każda para może mieć własne limity, niższe albo wyższe od ogólnych.
-- W oknie: „Połącz czaty” → „zmień limity” przy parze albo przy limitach ogólnych.
+- W oknie: widok „Ustawienia”, sekcja „Budzenia i limity” — tam jest formularz limitów ogólnych, tabela wszystkich par z przyciskiem „Zmień” i przycisk „Limity budzeń tej pary” także w widoku „Połącz czaty”. Przy każdym polu okno podaje dozwolony zakres.
 - W czacie: `aibridge limit pary 20 100` (para tego czatu: 20 na godzinę, 100 na dobę), `aibridge limit pary domyślny` (para wraca do limitów ogólnych), `aibridge limit ogólny 40 200`, `aibridge limit ogólny domyślny`.
-- Trzeci limit to budzenia z rzędu: ile razy czaty mogą budzić się nawzajem w jednej rozmowie bez Twojej wiadomości. Domyślnie 10, w trybie samodzielnym 60. Chroni przed pętlą dwóch asystentów. Każda para może mieć własną liczbę (1–500): w oknie w „zmień limity” przy parze albo w czacie `aibridge limit z rzędu 30` (`aibridge limit z rzędu domyślny` cofa).
-- Samoczynne wznawianie: limit z rzędu sam nie mija z czasem — odblokowuje go Twoja wiadomość: w tej rozmowie w oknie AI Bridge albo zwykła wiadomość, którą sam wpiszesz w jednym z dwóch czatów pary (np. „sprawdź skrzynkę”). Możesz to zmienić dla pary: ustaw, po ilu minutach ciszy (15–1440) licznik ma wystartować od nowa — w „zmień limity” albo `aibridge limit reset 60` (`aibridge limit reset wyłącz` cofa). Limity na godzinę i na dobę obowiązują nadal, więc pętla nie zużyje więcej niż one pozwalają.
+- Trzeci limit to budzenia z rzędu: ile razy czaty mogą budzić się nawzajem w jednej rozmowie bez Twojej wiadomości. Domyślnie 10, w trybie samodzielnym 60. Chroni przed pętlą dwóch asystentów. Każda para może mieć własną liczbę (1–500): w oknie w „Limity budzeń tej pary” albo w czacie `aibridge limit z rzędu 30` (`aibridge limit z rzędu domyślny` cofa).
+- Samoczynne wznawianie: limit z rzędu sam nie mija z czasem — odblokowuje go Twoja wiadomość: w tej rozmowie w oknie AI Bridge albo zwykła wiadomość, którą sam wpiszesz w jednym z dwóch czatów pary (np. „sprawdź skrzynkę”). Możesz to zmienić dla pary: ustaw, po ilu minutach ciszy (15–1440) licznik ma wystartować od nowa — w „Limity budzeń tej pary” albo `aibridge limit reset 60` (`aibridge limit reset wyłącz` cofa). Limity na godzinę i na dobę obowiązują nadal, więc pętla nie zużyje więcej niż one pozwalają.
+- Ustawienia ogólne w widoku „Ustawienia” (puste pole = zachowanie jak dotąd): domyślna liczba budzeń z rzędu (1–500; puste = 10 w trybie z zatwierdzaniem i 60 w samodzielnym) i domyślne wznawianie po minutach ciszy (15–1440; puste = bez wznawiania) — dla każdej pary bez własnej wartości; łączny limit dla wszystkich par razem na godzinę (1–10000) i na dobę (1–100000; puste = bez łącznego limitu; budzenia z pytań do źródeł i z narad nie liczą się tu); osobne limity budzeń narad zespołów na godzinę (1–1000) i na dobę (1–10000; puste = te same liczby co ogólne limity dla pary). Tryb pracy zmienia domyślną liczbę „z rzędu” tylko wtedy, gdy nie wpisano własnej.
 
 Co się dzieje po przekroczeniu limitu:
 - Wiadomość nie ginie: trafia do skrzynki i czeka. Gdy limit puści w ciągu doby (minie godzina, minie czas wznawiania, napiszesz w rozmowie lub w czacie pary albo podniesiesz limit), najnowsza czekająca wiadomość obudzi drugi czat, a starsze przeczyta on przy okazji. Po dobie wiadomość zostaje już tylko w skrzynce.
 - Czat, który wysłał wiadomość, dostaje od razu informację, że drugi czat nie został obudzony, z jakiego powodu i kiedy budzenia ruszą. Asystent powinien napisać Ci to w swojej odpowiedzi.
-- W oknie, w „Połącz czaty”, przy parze pojawia się ostrzeżenie: ile wiadomości czeka, który limit zadziałał i kiedy budzenia ruszą.
+- W oknie przy parze (widoki „Połącz czaty” i „Ustawienia”) pojawia się ostrzeżenie: ile wiadomości czeka, który limit zadziałał (godzinowy lub dobowy, łączny dla wszystkich par albo z rzędu) i kiedy budzenia ruszą. Gdy cokolwiek jest wstrzymane, na górze okna w każdym widoku widać cienki pasek „Budzenia są wstrzymane…” z przyciskiem „Pokaż”, który otwiera „Ustawienia”.
 - Jeśli zlecasz pracę i odchodzisz na kilka godzin, ustaw parze wznawianie (np. 60 minut) albo wyższy limit z rzędu — wtedy praca nie stanie do Twojego powrotu.
 
 ## Dane wrażliwe
@@ -161,12 +165,12 @@ AI Bridge na tym komputerze może połączyć się z AI Bridge na innym komputer
 
 Krok po kroku:
 1. Na obu komputerach otwórz w oknie widok „Komputery” i włącz łączenie komputerów. Windows może zapytać o zgodę zapory — zezwól dla sieci prywatnej.
-2. Na jednym komputerze wpisz adres drugiego. Adres widać na drugim komputerze w tym samym widoku.
+2. Na jednym komputerze wpisz adres drugiego i naciśnij „Połącz”. Adres widać na drugim komputerze w tym samym widoku.
 3. Na obu ekranach pojawi się ten sam sześciocyfrowy kod. Naciśnij „Kody są takie same” na obu komputerach.
 
 Ważne:
 - Łączenie jest domyślnie wyłączone. Dopóki go nie włączysz, komputer nie przyjmuje żadnych połączeń z sieci.
-- Jeśli kody na ekranach się różnią, ktoś mógł wpiąć się między komputery: naciśnij „Kody się różnią” i spróbuj ponownie.
+- Jeśli kody na ekranach się różnią, ktoś mógł wpiąć się między komputery: naciśnij „Kody się różnią / anuluj” i spróbuj ponownie.
 - Połączenie jest szyfrowane kluczem, który powstaje przy parowaniu i nigdy nie przechodzi przez sieć.
 - Działa tylko w sieci prywatnej (domowej albo firmowej), nie przez internet.
 - „Rozłącz” przy komputerze kasuje klucz. Żeby połączyć go znowu, trzeba sparować komputery od nowa.
@@ -184,6 +188,10 @@ Jak to działa:
 - Gdy drugi komputer jest wyłączony, wiadomości czekają i wychodzą po jego powrocie.
 - Zamknięcie pary na jednym komputerze zamyka ją także na drugim.
 - Źródła wiedzy między komputerami nie są jeszcze obsługiwane.
+
+Nazwa i port tego komputera (widok „Komputery”, formularz „Nazwa i port tego komputera”):
+- Nazwę (do 60 znaków) widzą inne komputery. Sparowane komputery zostają sparowane; inny komputer pokaże nową nazwę, gdy następnym razem połączy się z tym komputerem (np. po wyłączeniu i włączeniu łączenia). Nazwy w parach czatów, np. `codex.lab`, zostają takie, jakie były.
+- Port (1024–65535) zmieniaj tylko wtedy, gdy zajmuje go inny program. Przy włączonym łączeniu zmiana portu uruchamia nasłuchiwanie od nowa. Komputery już sparowane pamiętają stary port, więc po zmianie nie połączą się z tym komputerem, dopóki nie zostaną sparowane od nowa (Rozłącz, potem Połącz).
 
 ## Narzędzia (brama MCP)
 
@@ -255,7 +263,7 @@ Bezpieczeństwo:
 Asystent, który utknął — na przykład od kilku prób naprawia ten sam błąd — może zadać jedno pytanie innemu modelowi i dostać odpowiedź bez tworzenia nowego czatu.
 
 Włączanie:
-- W oknie: widok „Pomoc na żądanie”, przycisk „Włącz”. Albo w czacie: `aibridge wsparcie włącz` (wyłączenie: `aibridge wsparcie wyłącz`).
+- W oknie: widok „Pomoc na żądanie”, przycisk „Włącz” (ten przełącznik działa od razu; pozostałe ustawienia tego widoku zapisujesz przyciskiem „Zapisz”). Albo w czacie: `aibridge wsparcie włącz` (wyłączenie: `aibridge wsparcie wyłącz`).
 - Funkcja jest domyślnie wyłączona, bo każde pytanie zużywa Twój limit modeli.
 
 Jak z niej korzystać:
@@ -307,15 +315,48 @@ Jak przebiega:
 - Doradcy w jednej rundzie są pytani równocześnie. Doradca, który nie odpowie, nie psuje narady: jego miejsce zawiera powód, a reszta idzie dalej. Gdy w rundzie 1 odpowiedzą mniej niż dwie osoby, narada kończy się w tym miejscu i mówi o tym.
 
 Koszt i limity:
-- Narada zużywa tyle pytań z limitów pomocy na żądanie, ile wynosi liczba doradców razy liczba rund (3 doradców w 2 rundach to 6 pytań). Cała narada musi się zmieścić w tym, co zostało z limitu na godzinę i na dobę; inaczej nie zaczyna się wcale, a asystent mówi, ile pytań potrzeba i ile zostało. Limity podniesiesz w widoku „Pomoc na żądanie”.
+- Narada zużywa tyle pytań z limitów pomocy na żądanie, ile wynosi liczba doradców razy liczba rund (3 doradców w 2 rundach to 6 pytań). Cała narada musi się zmieścić w tym, co zostało z limitu na godzinę i na dobę; inaczej nie zaczyna się wcale, a asystent mówi, ile pytań potrzeba i ile zostało. Limity podniesiesz w widoku „Pomoc na żądanie”. Naradę zaczynasz i czytasz w widoku „Narady”.
 - Naraz trwa jedna narada na czat i dwie w sumie. „STOP budzenia” wstrzymuje naradę; przerwana między rundami kończy się ze stanem „przerwana” i tym, co ma. Pytania, których nie zadano, nie liczą się do limitu.
 
 Gdzie to przeczytać i bezpieczeństwo:
-- Widok „Pomoc na żądanie”, lista „Ostatnie narady”: temat, czas, stan, doradcy, a po kliknięciu wszystkie odpowiedzi rundami. Narada nie jest rozmową: niczego nie budzi i nie zostawia nieprzeczytanych wiadomości.
+- Widok „Narady”, lista „Ostatnie narady”: temat, czas, stan, doradcy, a po kliknięciu wszystkie odpowiedzi rundami. Narada nie jest rozmową: niczego nie budzi i nie zostawia nieprzeczytanych wiadomości.
 - Doradcy mają te same ograniczenia co w pomocy na żądanie (bez narzędzi, plików i czatu). Słowa z listy „Dane wrażliwe” są zastępowane w temacie, pytaniu, opisie i w odpowiedziach z rundy 1, zanim pójdą dalej. W dzienniku zdarzeń jest, kto prowadził, którzy doradcy i ile rund — bez treści.
 - Odpowiedzi doradców są radą, nie poleceniem. Asystent sam pisze syntezę, sprawdza twierdzenia i proponuje testy lub pracę jako zwykłe zadania, które zatwierdzasz Ty.
 
+Narada może też być z prawdziwymi czatami Twojego zespołu, które zaglądają do swoich folderów: patrz „Zespoły czatów i narada zespołu”.
+
 Przykład: „zrób naradę z Gemini i Codexem o tym, czy podzielić stary moduł płatności na dwa”. Asystent startuje naradę z dwoma doradcami w dwóch rundach (4 pytania z limitu), po kilku minutach pokazuje Ci punkty zgodne i sporne oraz proponuje test jako zadanie do zatwierdzenia.
+
+## Zespoły czatów i narada zespołu
+
+Zespół to grupa od 2 do 6 czatów, którą tworzysz obok par. Zespół niczego nie zmienia w parach (czat może być w jednej parze i w najwyżej trzech zespołach naraz) i sam nikogo nie budzi. Służy do narady prawdziwych czatów (niżej). W jednym zespole może być kilka czatów tego samego asystenta.
+
+Jak zrobić zespół (trzy kroki):
+1. Wymyśl jedno słowo: od 4 do 40 znaków, bez spacji (jak przy parowaniu), np. webshop. Będzie nazwą zespołu.
+2. W pierwszym czacie wpisz jako całą wiadomość `aibridge zespół webshop` (po angielsku `aibridge team webshop`; działa też `zespol`). Prośba czeka 10 minut.
+3. W drugim czacie wpisz to samo w ciągu 10 minut: zespół powstaje. Każdy kolejny czat (razem do 6) wpisuje to samo w ciągu 10 minut od poprzedniego dołączenia. Potem dołączanie się zamyka.
+
+Później:
+- Dodanie czatu po czasie: wpisz słowo w czacie, który już jest w zespole (otwiera to dołączanie na 10 minut), a potem w nowym czacie.
+- Wyjście: `aibridge zespół opuść webshop` (`aibridge team leave webshop`) w czacie, który ma wyjść. Zespół, w którym zostaje jeden czat, zamyka się.
+- Okno, widok „Zespoły”: lista zespołów z czatami, przycisk „Usuń z zespołu” przy czacie, „Zamknij zespół” przy zespole i czekające prośby. Zespoły tworzysz i zmieniasz tylko Ty: asystent nie może, wtyczka VS Code też nie.
+- Odmowy (czat już jest w zespole, zespół pełny, trzy zespoły, słowo zajęte przez czekającą prośbę o parę) asystent widzi w `bridge_pairs` (recent_commands) i powie Ci. `bridge_pairs` pokazuje też zespoły: czaty, to, czy każdy da się teraz obudzić, i czy dołączanie jest otwarte.
+
+Narada zespołu w czterech krokach:
+1. Zrób zespół z czatów, które mają się naradzić (wyżej). Najlepiej otwórz je w folderze projektu, o który pytasz.
+2. W jednym z tych czatów napisz zwykłymi słowami, np. „zrób naradę z zespołem webshop o tym, czy podzielić moduł koszyka”. Możesz też otworzyć w oknie widok „Narady”, wybrać „zespół” i wpisać pytanie.
+3. Poczekaj kilka minut. AI Bridge sam budzi pozostałe czaty zespołu; nie musisz do nich zaglądać. Czat, którego nie da się obudzić, zobaczysz w wyniku razem z powodem.
+4. Przeczytaj wniosek w czacie, który prowadził naradę, albo w widoku „Narady”. Zaproponowane testy i zmiany zatwierdzasz sam w widoku „Zadania”.
+
+Narada czatów zespołu (obok narady doradców, która działa po staremu):
+- Poproś w czacie członka zespołu, np. „zrób naradę z zespołem webshop o tym, czy podzielić moduł koszyka”. Prowadzący używa `bridge_council` z argumentem `team` (zamiast doradców). Biorą udział wszystkie pozostałe czaty zespołu (od 1 do 5). Z okna (widok „Narady”, formularz „Rozpocznij naradę tutaj”, pole „Kto ma odpowiadać”, wybór „zespół”) prowadzisz ją Ty i biorą udział wszystkie czaty zespołu; z okna naraz trwa jedna narada.
+- Każdy czat jest budzony raz w rundzie krótkim tekstem z oznaczeniem [AI Bridge] (sam wskaźnik: numer narady i temat), czyta zadanie przez `bridge_council_task` i odpowiada przez `bridge_council_answer` (do 6000 znaków; ponowna odpowiedź w tej samej rundzie zastępuje poprzednią). W rundzie 1 nikt nie widzi cudzych odpowiedzi. W rundzie 2 (domyślnie są dwie rundy; można jedną) budzone są tylko czaty, które odpowiedziały, i widzą one odpowiedzi innych jako „Opinia A/B/C”, bez nazw i z zastąpionymi danymi wrażliwymi.
+- Co wolno uczestnikowi: odpowiadać z tego, co może przeczytać i sprawdzić w swoim folderze; uruchamiać sprawdzenia tylko do odczytu i istniejące testy. Czego nie wolno: zmieniać, tworzyć ani usuwać plików i zaczynać innej pracy na potrzeby narady. Propozycje testów i zmian zgłasza jako zadania (`bridge_task_propose`), które zatwierdzasz Ty. Ma napisać wprost, co sprawdził, a co tylko zakłada, w około 400 słowach; w rundzie 2 także, co w cudzych opiniach jest błędne albo czego brakuje, co jest najlepsze i jaki test by to potwierdził.
+- Runda kończy się, gdy odpowiedzą wszyscy obudzeni, albo po 10 minutach. Czat, którego nie da się obudzić (np. rozmowa w aplikacji Antigravity), jest pominięty z podaniem powodu i nie czeka się na niego (przed rundą 2 czat w aplikacji Antigravity dostaje do 90 sekund na ponowne włączenie czekania); jeśli sam otworzysz taki czat i poprosisz go o udział, może jeszcze odpowiedzieć, dopóki runda trwa. Gdy w rundzie 1 nie odpowie nikt, narada kończy się jako nieudana; gdy odpowie jeden czat, kończy się po rundzie 1.
+- Koszt: każde obudzenie zużywa limit planu tego asystenta (Claude, Codex i Gemini mają własne) i liczy się do limitu budzeń narad zespołów na godzinę i dobę (widok „Ustawienia”, sekcja „Budzenia i limity”; domyślnie te same liczby co ogólny limit budzeń) jako osobny rodzaj: nie zmienia licznika „z rzędu” żadnej pary. Narada potrzebuje czatów × rund obudzeń i musi się zmieścić w tym, co zostało z obu limitów; inaczej nie zaczyna się wcale, a asystent mówi, ile obudzeń potrzeba i ile zostało. Pomoc na żądanie nie musi być włączona. „STOP budzenia” wstrzymuje naradę (przerwana między rundami kończy się ze stanem „przerwana”). Naraz trwa jedna narada na czat prowadzący i dwie w sumie, razem z naradami doradców.
+- Wynik prowadzący czyta przez `bridge_council_result` (odpowiedź albo powód osobno dla każdego czatu) i sam pisze syntezę, a Ty widzisz go w widoku „Narady” na liście „Ostatnie narady” (etykieta „zespół”). Odpowiedzi są radą, nie poleceniem.
+
+Przykład: „zrób naradę z zespołem webshop o tym, czy podzielić moduł koszyka”. Asystent startuje naradę z 3 pozostałymi czatami zespołu w dwóch rundach (6 obudzeń z limitu), czaty zaglądają do swoich folderów i odpowiadają, a po kilku minutach asystent pokazuje Ci, co jest zgodne i sporne, i proponuje test jako zadanie do zatwierdzenia.
 
 ## Kopia zapasowa i szyfrowanie bazy
 
@@ -360,7 +401,7 @@ Jak to uruchomić:
 
 Rezerwacje plików, krok po kroku:
 - Rezerwacja to krótka „zajęta” przy jednym pliku: ma jednego właściciela (Ciebie albo asystenta) i zawsze wygasa. Automatyczna trwa 5 minut i odnawia się przy każdej kolejnej zmianie; ta, o którą ktoś poprosił, domyślnie 30 minut (najdłużej 60).
-- Claude jest zatrzymywany automatycznie: zanim zmieni plik zarezerwowany przez kogoś innego, dostaje komunikat, kto go ma i do kiedy, i bierze inny plik albo czeka. Gemini (Antigravity) jest zatrzymywany podobnie, dla narzędzi write_file i edit_file. Pozostali asystenci (Codex, Copilot) takiego hooka nie mają: współpracują dobrowolnie, przez narzędzia bridge_file_claim, bridge_file_release i bridge_file_claims oraz zasady współpracy.
+- Claude jest zatrzymywany automatycznie: zanim zmieni plik zarezerwowany przez kogoś innego, dostaje komunikat, kto go ma i do kiedy, i bierze inny plik albo czeka. Antigravity jest zatrzymywany podobnie, dla narzędzi write_file i edit_file. Pozostali asystenci (Codex, Copilot) takiego hooka nie mają: współpracują dobrowolnie, przez narzędzia bridge_file_claim, bridge_file_release i bridge_file_claims oraz zasady współpracy.
 - Wtyczka rezerwuje plik dla Ciebie, gdy zaczynasz w nim pisać (ustawienie „Rezerwuj pliki, gdy piszę”), i zwalnia go po zapisaniu albo zamknięciu. Możesz też użyć poleceń „AI Bridge: Reserve this file for me (30 minutes)” i „AI Bridge: Release this file”.
 - W oknie AI Bridge widzisz wszystkie rezerwacje i możesz zwolnić dowolną przyciskiem „Zwolnij”.
 - Jeśli coś w tym mechanizmie zawiedzie, edycja idzie dalej tak, jakby go nie było.
@@ -386,7 +427,7 @@ Ograniczenia, bez ukrywania:
 - Numery linii pochodzą z hooków asystentów. U Claude są dokładne (AI Bridge szuka nowego tekstu w pliku po edycji; gdy go nie znajdzie, oznacza sam plik). Codex nie zgłasza zmian plików w sposób, z którego AI Bridge dziś korzysta, więc jego zmian wtyczka nie pokazuje.
 - AI Bridge zapisuje tylko czas, asystenta, ścieżkę pliku i numery linii. Nigdy treści pliku ani zmiany. Wpisy starsze niż 24 godziny są usuwane, zostaje najwyżej 5000.
 - Wtyczka łączy się wyłącznie z tym komputerem (127.0.0.1) i nigdy nie zatwierdza zadań. Może włączyć „STOP budzenia” (wznowić możesz tylko w oknie AI Bridge) oraz zarezerwować i zwolnić plik wyłącznie jako Ty; rezerwacji asystenta nie zwolni. Wiadomości i propozycje zadań wysyła tylko z kluczem, któremu na to pozwoliłeś.
-- Rezerwacje chronią tylko tam, gdzie asystent ich przestrzega: hook Claude'a i Gemini zatrzymuje zmianę, a Codex i Copilot muszą sami zajrzeć do rezerwacji. Zmiany, które ktoś zrobi poza AI Bridge (inny program, terminal), nie są zatrzymywane.
+- Rezerwacje chronią tylko tam, gdzie asystent ich przestrzega: hook Claude'a i Antigravity zatrzymuje zmianę, a Codex i Copilot muszą sami zajrzeć do rezerwacji. Zmiany, które ktoś zrobi poza AI Bridge (inny program, terminal), nie są zatrzymywane.
 - Wtyczka działa tylko w zaufanych folderach VS Code.
 
 ## Ochrona przed podmianą i przeróbkami
@@ -416,14 +457,17 @@ Polecenia wpisujesz w czacie asystenta jako całą wiadomość. Wykonuje je AI B
 - `aibridge maskowanie włącz` / `aibridge maskowanie wyłącz` — zastępowanie danych wrażliwych
 - `aibridge wsparcie włącz` / `aibridge wsparcie wyłącz` — pomoc na żądanie (pytanie do drugiego modelu)
 - `aibridge udostępnij` / `aibridge udostępnij wyłącz` — pokaż ten czat połączonym komputerom (albo ukryj)
+- `aibridge czekaj` — tylko w czacie z aplikacji Antigravity: czat zaczyna czekać na wiadomości od innych asystentów (inaczej nie da się go obudzić)
+- `aibridge zatwierdź <id zadania>` / `aibridge odrzuć <id zadania>` — zatwierdź albo anuluj zadanie, które czeka na Twoją decyzję (id jak w widoku „Zadania”, np. `k-1a2b3c4d`); to samo robią przyciski „Zatwierdź” i „Anuluj zadanie” w oknie. Działa tylko dla zadania w stanie „Do zatwierdzenia”; odmowę (nieznane id, inny stan) asystent widzi w `bridge_pairs` (recent_commands). Wpisujesz to Ty: asystent nie może tego polecenia wywołać
 - `aibridge sprawdź` — czy wszystko jest skonfigurowane i co jeszcze trzeba zrobić
+- `aibridge zespół <słowo>` / `aibridge zespół opuść <słowo>` — zespół 2–6 czatów: wpisz to samo słowo w każdym czacie w ciągu 10 minut (albo wyjdź z zespołu)
 - `aibridge limit pary <na godzinę> <na dobę>` / `aibridge limit ogólny <na godzinę> <na dobę>` — limity budzeń (zamiast liczb: `domyślny`)
 - `aibridge limit z rzędu <liczba>` / `aibridge limit reset <minuty>` — limit budzeń z rzędu pary tego czatu i jego samoczynne wznawianie (`domyślny`, `wyłącz` cofają)
 - `aibridge język polski` / `aibridge język angielski` — język okna i pomocy
 
 Polecenie działa samo tylko wtedy, gdy jest całą wiadomością. Gdy aplikacja dopisze do wiadomości inny tekst (np. notatki z innych sesji), AI Bridge nie wykona polecenia sam, tylko zapyta w oknie (karta „Polecenia czekające na Twoje potwierdzenie”): naciśnij „Wykonaj” albo „Odrzuć”. Możesz też wpisać polecenie jeszcze raz, gdy żadna sesja nie kończy właśnie tury.
 
-Każde polecenie ma też wersję angielską: pair, unpair, wake on/off, name, source, mode autonomous/approval, masking on/off, language polish/english, help.
+Każde polecenie ma też wersję angielską: pair, unpair, wake on/off, name, source, mode autonomous/approval, masking on/off, language polish/english, team, team leave, approve, reject, help.
 
 Zwykłymi słowami możesz poprosić na przykład: „sprawdź skrzynkę”, „pokaż pary”, „pokaż źródła”, „napisz do Codexa i obudź go: ...”, „zapytaj źródło <nazwa>: ...”, „zaproponuj zadanie dla Codexa: ...”.
 
@@ -431,16 +475,12 @@ Zwykłymi słowami możesz poprosić na przykład: „sprawdź skrzynkę”, „
 
 Okno otwierasz z menu Start. Niczego nie musisz w nim robić, żeby czaty współpracowały; służy do podglądu i kontroli.
 
-- Rozmowy: wszystkie wiadomości między asystentami, pogrupowane w rozmowy. Możesz tu też napisać do asystenta.
-- Zadania: zadania zaproponowane przez asystentów. W trybie z zatwierdzaniem tutaj je zatwierdzasz.
-- Połącz czaty: pary, przełączniki budzenia, nazwy czatów, ręczne łączenie i zasady współpracy.
-- Źródła i tryb pracy: lista źródeł wiedzy i wybór trybu pracy.
-- Dane wrażliwe: słowa, które AI Bridge zastępuje w wiadomościach między czatami.
-- Komputery: łączenie z AI Bridge na innym komputerze w sieci lokalnej.
-- Asystenci: które programy asystentów AI Bridge znalazł na komputerze.
-- Dziennik budzeń: każde budzenie z wynikiem oraz historia zmian ustawień.
-- Ustawienia i diagnostyka: stan usługi w tle, język, wygląd.
-- Pomoc: ten przewodnik.
+Menu po lewej ma pięć grup z małymi nagłówkami:
+- Praca: Rozmowy (wszystkie wiadomości między asystentami, pogrupowane w rozmowy; możesz tu też napisać do asystenta), Zadania (zadania zaproponowane przez asystentów; w trybie z zatwierdzaniem tutaj je zatwierdzasz).
+- Połączenia: Połącz czaty (pary, przełączniki budzenia, nazwy czatów, ręczne łączenie i zasady współpracy), Zespoły (zespoły czatów do narad), Narady (zaczynanie i czytanie narad), Komputery (łączenie z AI Bridge na innym komputerze w sieci lokalnej; tu też nazwa i port tego komputera).
+- Asystenci i modele: Asystenci (które programy asystentów AI Bridge znalazł), Pomoc na żądanie, LM Studio, Narzędzia, Wtyczka VS Code.
+- Dane: Źródła i tryb pracy (lista źródeł wiedzy, robienie źródła z czatu i wybór trybu pracy), Dane wrażliwe (słowa, które AI Bridge zastępuje w wiadomościach między czatami), Kopia zapasowa.
+- System: Dziennik budzeń (każde budzenie z wynikiem oraz historia zmian ustawień), Ustawienia (limity budzeń, podsumowanie pozostałych ustawień z przyciskami do ich widoków, język i diagnostyka usługi w tle), Pomoc (ten przewodnik).
 
 Przycisk „STOP budzenia” w lewym dolnym rogu zatrzymuje wszystkie budzenia.
 
@@ -452,7 +492,7 @@ Polecenie wpisane w czacie nic nie robi:
 
 Czatu nie ma na liście w oknie:
 - AI Bridge poznaje czat dopiero wtedy, gdy napiszesz w nim wiadomość po instalacji.
-- Obsługiwane są czaty Claude Code (zakładka Code w aplikacji Claude albo wiersz poleceń), Codex, GitHub Copilot i Gemini w Antigravity (czat w LM Studio działa inaczej, patrz niżej). Każdy taki czat pracuje w jakimś folderze.
+- Obsługiwane są czaty Claude Code (zakładka Code w aplikacji Claude albo wiersz poleceń), Codex, GitHub Copilot i Antigravity (czat w LM Studio działa inaczej, patrz niżej). Każdy taki czat pracuje w jakimś folderze.
 - Zwykłe czaty Claude bez folderu i Cowork nie są obsługiwane: nie uruchamiają mechanizmu, przez który AI Bridge poznaje czat i go budzi.
 - Na liście do parowania czat, który jest już w parze, jest wyszarzony. Najpierw wpisz w nim `aibridge rozłącz`.
 
@@ -461,16 +501,20 @@ Drugi czat się nie budzi:
 - Po restarcie Claude napisz cokolwiek w czacie, który ma być budzony; dopiero wtedy AI Bridge zna jego nowy adres.
 - W Codexie kolejka czatu może być wstrzymana („Queue paused”). Wtedy AI Bridge po 90 sekundach sam uruchamia turę Codexa w tle.
 - Czat Claude się nie budzi, a w „Dzienniku budzeń” jest „Not logged in”: na komputerze, na którym Claude jest tylko jako aplikacja, jego program wiersza poleceń trzeba raz zalogować. Uruchom go w PowerShell, wpisz `/login`, dokończ logowanie w przeglądarce i wpisz `/exit`. Od tej chwili budzenie działa.
-- Zajrzyj do „Dziennika budzeń”: stan „wysłane” znaczy, że powiadomienie przekazano; „odrzucone” i „niepewne” mają podany powód.
+- Zajrzyj do „Dziennika budzeń”: stan „wysłano wskaźnik” znaczy, że powiadomienie przekazano; „w kolejce” znaczy, że Codex przyjął wiadomość, ale nie wznowił czatu (zobaczy ją, gdy otworzysz aplikację Codex albo ten czat; po 90 sekundach AI Bridge sam uruchamia turę w tle i stan zmienia się na „wysłano wskaźnik”); „odrzucono” i „nierozstrzygnięte” mają podany powód. Wiadomość do czatu, którego nie da się obudzić (np. czat z aplikacji Antigravity), nie ma wiersza w dzienniku: patrz notatka przy parze.
 
 Narzędzia AI Bridge zgłaszają błąd po aktualizacji:
 - Zamknij i uruchom ponownie Claude i Codexa. Otwarte programy trzymają starą wersję do restartu.
 
-Gemini (Antigravity):
+Antigravity:
 - Działa z aplikacją Antigravity (i jej wierszem poleceń `agy`). AI Bridge wpisuje się do `~/.gemini/config` (pliki `mcp_config.json` i `hooks.json`), nie zmieniając innych wpisów; plik, którego nie da się odczytać jako JSON, zostaje nietknięty, a widok „Asystenci” to pokazuje.
 - Po instalacji: 1) zamknij Antigravity całkowicie (także ikonę przy zegarze) i uruchom go ponownie; 2) jeśli zapyta, czy zaufać lub włączyć hooki albo serwer MCP „ai-bridge”, zezwól; 3) napisz dowolną wiadomość w czacie; 4) wpisz `aibridge sprawdź`.
-- Polecenia `aibridge …` w czacie Gemini działają jak w innych programach. To samo polecenie wpisane dwa razy z rzędu jest wykonywane raz: żeby je powtórzyć, wpisz między nimi inną wiadomość. Rezerwacje plików i zaznaczanie zmian w VS Code działają dla narzędzi write_file i edit_file.
-- Budzenie Gemini: czaty rozpoczęte poleceniem `agy` w terminalu są budzone wiadomością od innego asystenta (AI Bridge uruchamia na chwilę `agy` z tym czatem i zezwala tylko na narzędzia „ai-bridge”). Każde obudzenie zużywa limit Twojego planu Google AI. Czat rozpoczęty w aplikacji Antigravity: jeszcze nie jest budzony (czyta wiadomości, gdy poprosisz o to w czacie); czat zaczęty przed tą aktualizacją zostanie rozpoznany po następnej wiadomości w nim.
+- Polecenia `aibridge …` w czacie Antigravity działają jak w innych programach. To samo polecenie wpisane ponownie jest wykonywane ponownie; pomijane jest tylko powtórne odczytanie tej samej wiadomości w jednej turze. Rezerwacje plików i zaznaczanie zmian w VS Code działają dla narzędzi write_file i edit_file.
+- Budzenie Antigravity: czaty rozpoczęte poleceniem `agy` w terminalu są budzone wiadomością od innego asystenta (AI Bridge uruchamia na chwilę `agy` z tym czatem i zezwala tylko na narzędzia „ai-bridge”). Każde obudzenie zużywa limit Twojego planu Google AI. Czat rozpoczęty w aplikacji Antigravity jest budzony tylko wtedy, gdy czeka na wiadomość (patrz niżej); w przeciwnym razie czyta wiadomości, gdy poprosisz o to w czacie. Okno mówi to przy takim czacie wprost („Ten czat działa w aplikacji Antigravity. AI Bridge może go obudzić tylko wtedy, gdy czeka on na wiadomość…”, razem z liczbą czekających wiadomości). Czat, którego pochodzenia AI Bridge jeszcze nie zna (np. zaczęty przed tą aktualizacją), dostaje notatkę „napisz w nim jedną wiadomość”: po niej AI Bridge rozpozna, gdzie działa.
+- Budzenie czatu Antigravity w aplikacji Antigravity: czat, który wysłał wiadomość i czeka na odpowiedź, sam uruchamia w tle krótkie polecenie oczekiwania (dostaje je od narzędzia `bridge_wait`, według zasad współpracy). Gdy przyjdzie dla niego wiadomość, AI Bridge kładzie plik sygnału w folderze tego czatu, polecenie się kończy i aplikacja sama wznawia czat. Ograniczenia: czat włącza oczekiwanie sam albo na Twoje krótkie polecenie `aibridge czekaj` wpisane w tym czacie (czat sam wywołuje `bridge_wait` i uruchamia polecenie w tle, AI Bridge nie zrobi tego za niego), więc w czacie, który jeszcze nie czeka, wpisz `aibridge czekaj`; okno pokazuje przy takim czacie „Nasłuch: aktywny” albo „Nasłuch: wyłączony”; oczekiwanie kończy się po zamknięciu i ponownym uruchomieniu Antigravity; po 12 godzinach kończy się samo, a czat musi uruchomić je ponownie, gdy znów czeka na odpowiedź. Dopóki polecenie oczekiwania działa, Antigravity uznaje czat za zajęty i ustawia to, co wpiszesz, w kolejce (pojawia się strzałka „Send Now”). Żeby wiadomości szły od razu, ustaw w Antigravity Settings > General > Input Box > Queued messages na „Send Immediately”; oczekiwanie działa dalej.
+- Zgoda na narzędzia AI Bridge (opcjonalna). W czatach, które sam prowadzisz w Antigravity, program może pytać o zgodę osobno przy każdym z ponad 30 narzędzi AI Bridge. W oknie, w widoku „Asystenci”, na karcie Antigravity jest pozycja „Antigravity pyta o zgodę przy każdym narzędziu AI Bridge (opcjonalne)” z przyciskiem „Zezwalaj na narzędzia AI Bridge bez pytania (agy)”. Dopisuje on do ustawień programu `agy` (plik `~/.gemini/antigravity-cli/settings.json`, klucz `permissions.allow`) jedną regułę `mcp(ai-bridge/*)`: zezwala na wszystkie narzędzia AI Bridge naraz (skrzynka, wiadomości, zadania, rezerwacje plików, narady), ale tylko na nie: Antigravity nadal pyta o zmiany w plikach, polecenia i narzędzia innych serwerów. Ten sam przycisk dopisuje też zgody w ustawieniach aplikacji Antigravity (plik `~/.gemini/config/config.json`, klucz `userSettings.globalPermissionGrants.allow`): aplikacja nie zna reguły z gwiazdką, więc dostaje jedną zgodę `mcp(ai-bridge/<narzędzie>)` na każde narzędzie AI Bridge (nowe narzędzia po aktualizacji dopisze ten sam przycisk). Pod przyciskiem widać stan aplikacji: jest, częściowa (N z M), brak albo nie znaleziono aplikacji. Zamknij Antigravity przed kliknięciem i otwórz po: inaczej uruchomiona aplikacja może nadpisać zmianę. Instalator i „Zarejestruj ponownie” tego nie robią, tylko ten przycisk (zapisuje się w „Dzienniku budzeń”, w historii zmian), a odinstalowanie usuwa regułę i te zgody, jeśli są. Gdy reguła jest wpisana, przycisk zmienia się na „Pytaj ponownie (usuń regułę)”; usuwa tylko ten jeden wpis i zostawia resztę pliku. Własnej reguły „deny” albo „ask” dla tych narzędzi AI Bridge nie ruszy: pokaże, że blokuje je Twoja reguła, i niczego nie zmieni; tak samo z plikiem, którego nie da się odczytać jako JSON.
+- Aplikacja Antigravity (okno, nie terminal) nie czyta pliku programu `agy`; jej zgody zapisuje przycisk w osobnym pliku (opis wyżej). Ręcznie, według dokumentacji Google, regułę dodasz tak: 1) otwórz Settings > General > Global Permissions (w Twojej wersji nazwy mogą się różnić); 2) dodaj do listy dozwolonych `mcp(ai-bridge/*)`; 3) zapisz, a gdy aplikacja nadal pyta, otwórz nowy czat. Te same trzy kroki są pod przyciskiem w widoku „Asystenci”.
+- Wiadomości wysyłane od razu (opcjonalne). Gdy czat w Antigravity czeka na wiadomość z AI Bridge, aplikacja ustawia to, co piszesz, w kolejce (strzałka „Send Now”). Pod przyciskiem zgody jest pozycja „Antigravity: wiadomości wysyłane od razu” z przyciskiem „Ustaw wysyłanie od razu”: ustawia w pliku ustawień aplikacji (`userSettings.queuedMessageDeliveryStrategy`) „Queued messages” na „Send Immediately”. Stan to „ustawione”, „nie ustawione” albo „nie znaleziono aplikacji”. Przycisk działa tylko w tę stronę; z powrotem zmienisz to w Antigravity: Settings > General > Input Box. Zapisuje się w „Dzienniku budzeń”, w historii zmian. Tak jak przy zgodach: zamknij Antigravity przed kliknięciem.
 
 GitHub Copilot:
 - Działa z aplikacją GitHub Copilot i z programem `copilot` w wierszu poleceń.
@@ -492,7 +536,7 @@ LM Studio (czat w aplikacji LM Studio):
 - Mały model gubi się w długiej liście narzędzi, więc dostaje tylko podstawowe: whoami, inbox, thread, post, ack, tasks, task_update, pairs, help i rules. Pomocy na żądanie, bramki narzędzi i innych narzędzi tam nie ma.
 
 Okno pokazuje „brak połączenia”:
-- Usługa w tle została zatrzymana. Okno łączy się samo, gdy usługa wróci; jej stan widać w „Ustawienia i diagnostyka”.
+- Usługa w tle została zatrzymana. Okno łączy się samo, gdy usługa wróci; jej stan widać w widoku „Ustawienia”, w sekcji „Diagnostyka”.
 
 ## Warunki, licencja i odpowiedzialność
 

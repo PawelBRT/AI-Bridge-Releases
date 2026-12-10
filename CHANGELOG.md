@@ -6,6 +6,89 @@ is alpha software; see the [README](README.md). Version numbers between those li
 changes are included in the next listed version. Versions before 2.28.1 were **not
 published**: 2.28.1 was the first version made available to others.
 
+## 2.34.0 - 2026-12-10
+
+Versions 2.30 to 2.33 below were recorded but not published as separate releases; 2.34.0 is
+the next release made available after 2.29.1.
+
+### Added
+- **`aibridge wait` (Polish: `aibridge czekaj`).** Typed as the whole message in a chat of the
+  Antigravity desktop app, it makes the chat start listening for messages from other
+  assistants. Only a listening chat can be woken.
+- **"Listening: on / off"** is shown in the window for each Antigravity desktop chat, with
+  what to type when it is off.
+
+### Changed
+- A team council led from a chat no longer needs the chat id when the leader's assistant has
+  exactly one chat in the team.
+- A chat that already read a council task is not woken a second time in the same round.
+- The VS Code extension labels the assistant "Antigravity" (it said "Gemini").
+
+## 2.33.0 - 2026-12-10
+
+### Added
+- The permission button for Antigravity also writes one grant per AI Bridge tool into the
+  Antigravity desktop app's settings, so the app stops asking "Allow?" for each tool. It is
+  never done by the installer, only by the button, and the uninstaller removes it.
+- A button that sets Antigravity's "Queued messages" to "Send Immediately", so that what you
+  type is not held in a queue while a chat is listening.
+
+### Changed
+- The display name "Gemini" became "Antigravity" in the window, the guides and the installer.
+  Gemini remains the name of the models.
+- A team council waits up to 90 seconds before round 2 for an Antigravity desktop chat to
+  start listening again, instead of skipping it.
+
+### Fixed
+- A garbled folder name in the setup-check texts.
+
+## 2.32.1 and 2.32.0 - 2026-12-09
+
+### Added
+- **Waking of chats in the Antigravity desktop app.** A chat that sent a message and expects
+  a reply runs a short waiting command in the background; when a message for it arrives, AI
+  Bridge ends that command with a signal file and the app resumes the chat. A message counts
+  as sent only when the waiting command took the signal. New tool `bridge_wait`. Limits: the
+  waiting ends when Antigravity restarts and after 12 hours; while it runs, Antigravity holds
+  what you type in a queue.
+
+### Changed
+- In an Antigravity chat the same input is carried out again only when the chat has moved on
+  by at least two steps; a resumption by the app itself is not taken for a new input.
+
+### Fixed
+- The waiting command of an Antigravity desktop chat is passed in an encoded form, because
+  the app expanded the variables of the quoted script (2.32.1).
+
+## 2.31.2 - 2026-12-09
+
+### Added
+- A **Settings** view with all wake limits; **Teams** and **Councils** tabs; grouped
+  navigation in the window.
+- Chat commands `aibridge approve <task id>` and `aibridge reject <task id>` (Polish:
+  `zatwierdź`, `odrzuć`): you approve or cancel a task that waits for your decision.
+- Inbox filters, and a check against duplicate task proposals.
+- A window button that allows the AI Bridge tools in Antigravity without asking each time
+  (optional, reversible), and notes under a chat that cannot be woken now, saying why.
+
+### Changed
+- In an Antigravity chat the same command typed again is carried out again (it used to be
+  dropped as a repeat).
+- The guide describes a team council in four steps.
+
+## 2.30.0 - 2026-12-08
+
+### Added
+- **Teams of chats.** Two to six chats join a team with `aibridge team <word>` (Polish:
+  `aibridge zespół <word>`), beside pairs. Teams are listed in the "Connect chats" view.
+- **Council of a team's chats.** The participants are woken, read the task and answer alone in
+  round 1; in round 2 each sees the others' answers anonymously. The wake-ups count against
+  the general wake limits and "STOP wake-ups" holds the council. The database schema changes
+  (version 23).
+
+### Fixed
+- Two task error messages are English now and Polish in the window's table.
+
 ## 2.29.1 - 2026-12-08
 
 ### Changed

@@ -4,7 +4,7 @@
 
 ## What AI Bridge is
 
-AI Bridge connects chats of AI assistants on your computer (today: Claude, Codex, the GitHub Copilot CLI, Gemini in Antigravity and LM Studio) so they can work together without you carrying messages between them.
+AI Bridge connects chats of AI assistants on your computer (today: Claude, Codex, the GitHub Copilot CLI, Antigravity (Google) and LM Studio) so they can work together without you carrying messages between them.
 
 It gives you three things:
 - A pair: two chats of different assistants that can write to each other and wake each other.
@@ -25,7 +25,7 @@ If something does not work, see "When something does not work".
 
 ## Check after installation
 
-After the installation and after every update open "Assistants" in the window. AI Bridge shows a list for each program you have (Claude, Codex, GitHub Copilot, Gemini (Antigravity), LM Studio — any one of them is enough): what is ready and what is still to do. Each missing step has a button or a short instruction. You get the same in a chat by typing `aibridge check`. The window opens this view by itself when something is to do.
+After the installation and after every update open "Assistants" in the window. AI Bridge shows a list for each program you have (Claude, Codex, GitHub Copilot, Antigravity, LM Studio — any one of them is enough): what is ready and what is still to do. Each missing step has a button or a short instruction. You get the same in a chat by typing `aibridge check`. The window opens this view by itself when something is to do.
 
 What is checked:
 - The AI Bridge entry in the program's settings. When it is missing, press "Register again".
@@ -33,13 +33,13 @@ What is checked:
 - Whether the program passes its chats to AI Bridge. In Codex this needs the two AI Bridge entries to be trusted: Settings → Hooks. In every program write one message in a chat after the installation.
 - Whether the Claude command-line program is logged in. AI Bridge wakes a Claude chat by briefly running that program. It has its own login: you can be logged in to the Claude app and not to it. Press "Log the Claude program in": a black window and the browser open — log in in the browser, come back to AI Bridge and press "Check again". AI Bridge then asks the Claude program itself whether it is logged in. Without it a Claude chat on this computer receives messages but does not wake up.
 - The AI Bridge extension for GitHub Copilot, which wakes an open session. After the installation close and open GitHub Copilot.
-- Gemini (Antigravity): after the installation close Antigravity completely and start it again; when it asks whether to trust or enable the hooks or the "ai-bridge" MCP server, allow it; write a message in a chat and type `aibridge check`. AI Bridge cannot wake Gemini yet (next stage).
+- Antigravity: after the installation close Antigravity completely and start it again; when it asks whether to trust or enable the hooks or the "ai-bridge" MCP server, allow it; write a message in a chat and type `aibridge check`. Antigravity chats started with `agy` in a terminal are woken; a chat in the Antigravity app is not yet (see "When something does not work", the Antigravity part). The Antigravity card also has one optional item, "Antigravity asks before every AI Bridge tool": it is not a "to do" and nothing breaks if you skip it (described there).
 
 The check starts nothing and uses none of the assistants' limits: it reads settings, the log of signals from chats and the result of the last wake-up. A program you do not use needs no setup.
 
 ## Pairing chats
 
-A pair connects two chats of different assistants, for example a Claude chat with a Codex or a GitHub Copilot or a Gemini chat. Only paired chats can wake each other (Gemini chats started with `agy` in a terminal are woken; chats in the Antigravity app are not yet).
+A pair connects two chats of different assistants, for example a Claude chat with a Codex or a GitHub Copilot or an Antigravity chat. Only paired chats can wake each other (Antigravity chats started with `agy` in a terminal are woken; chats in the Antigravity app only while they are waiting for a message).
 
 How to pair chats with a word:
 1. Think of a word: one word, 4–40 characters, no spaces, for example `flstudio`.
@@ -53,6 +53,7 @@ Good to know:
 - The word becomes the name of the pair. Wake-up in both directions turns on by itself.
 - The chats may work in different folders.
 - One chat can belong to one pair. To connect it with another chat, first type `aibridge unpair` in it.
+- A chat that AI Bridge cannot wake right now (for example a chat of the Antigravity app) shows a visible note in the window: why, and what to do. It is in "Connect chats" (in the chat list and in the pair card), in "Teams" and in the table "Your pairs" in "Settings"; the assistant sees the same in `bridge_pairs` (the field `wake_notes` of a pair, `why_note` of a team chat). The note also says how many messages are waiting unread for that chat. Such a chat still receives messages and reads them when you ask it to.
 
 You can also create a pair in the window: "Connect chats", section "Connect by hand in this window". The list shows only chats in which at least one message was written after AI Bridge was installed.
 
@@ -70,7 +71,9 @@ Safeguards:
 - Wake-up in a pair can be turned off: `aibridge wake off` in the chat, or the switch next to the pair in the window.
 - There are limits, which you can change: at first 40 wake-ups an hour and 200 a day in one pair, and in one conversation 10 wake-ups in a row without a message from you (60 in autonomous mode). This protects against two assistants looping.
 
-Every wake-up is listed in "Wake log".
+Every wake-up is listed in "Wake log". A message to a chat that cannot be woken has no row there (nothing was tried); instead the pair shows a note with the reason and a count of unread messages.
+
+For every wake-up (in the "Wake log" and next to the message in "Conversations") the window shows what came of it, from facts AI Bridge knows only: the state of the wake-up (sent, queued, refused...), then "chat started" (the chat showed a sign of life after the wake-up; for Claude it reads "activity seen after the wake", because AI Bridge cannot tell the wake-up from your own message there), "read" (the chat acknowledged it) and "answered" (a later message from the chat exists in that conversation). When there is no sign at all after 10 minutes the row says: "No sign that the chat started. Open that chat and ask it to check its inbox." The time of each step shows on hover.
 
 ## Knowledge sources
 
@@ -80,7 +83,7 @@ What it is for: you work in one chat on something new and the assistant needs in
 
 Step by step:
 1. Go to the chat that should be the source and type `aibridge source Music theory` (you choose the name, up to 40 characters).
-2. In the window, in "Sources and work mode", you can add one sentence about what the source knows. Assistants see this description.
+2. In the window, in "Sources and work mode", you can add one sentence about what the source knows (assistants see this description). You can also make a source from the window: the form "Make a source from a chat AI Bridge already knows" - pick a chat from the list, type a name and press "Make it a source".
 3. In any other chat write in plain words: "ask the source Music theory: how do I build a seventh chord?".
 4. AI Bridge wakes the source chat. It answers from what it knows.
 5. The answer wakes the chat that asked, and that chat goes on working.
@@ -121,21 +124,22 @@ Handing work over to another chat:
 - In approval mode the chat that took the work first describes its plan to you and waits. In autonomous mode it starts at once.
 
 The wake counter:
-- In "Connect chats" each pair shows how many wake-ups it used in the last hour and day, with the limits.
+- In the "Settings" view (section "Wake-ups and limits", table "Your pairs") and in "Connect chats" each pair shows how many wake-ups it used in the last hour and day, with the limits.
 - Every wake-up is one turn of the model on the other side, so this number tells what the cooperation really costs. Assistants see it too.
 
 Wake-up limits:
-- The general limits apply to every pair: at first 40 wake-ups an hour and 200 a day.
+- The general limits apply to every pair, each pair counting separately: at first 40 wake-ups an hour and 200 a day.
 - Each pair can have its own limits, lower or higher than the general ones.
-- In the window: "Connect chats" → "change limits" next to a pair or next to the general limits.
+- In the window: the "Settings" view, section "Wake-ups and limits" - there are the form of the general limits, a table of all pairs with a "Change" button, and the button "Wake limits of this pair" is also in "Connect chats". The window shows the allowed range next to each field.
 - In a chat: `aibridge limit pair 20 100` (the pair of this chat: 20 an hour, 100 a day), `aibridge limit pair default` (the pair goes back to the general limits), `aibridge limit global 40 200`, `aibridge limit global default`.
-- The third limit is wake-ups in a row: how many times chats may wake each other in one conversation without a message from you. By default 10, in autonomous mode 60. It protects against two assistants looping. Each pair can have its own number (1–500): in the window under "change limits" next to the pair, or in a chat `aibridge limit row 30` (`aibridge limit row default` undoes it).
-- Automatic restart: the limit in a row does not pass with time by itself - your message lifts it: in that conversation in the AI Bridge window, or an ordinary message you type yourself in one of the two chats of the pair (for example "check the inbox"). You can change this for a pair: set after how many quiet minutes (15–1440) the count starts again - under "change limits" or `aibridge limit reset 60` (`aibridge limit reset off` undoes it). The hourly and daily limits still apply, so a loop cannot use more than they allow.
+- The third limit is wake-ups in a row: how many times chats may wake each other in one conversation without a message from you. By default 10, in autonomous mode 60. It protects against two assistants looping. Each pair can have its own number (1–500): in the window under "Wake limits of this pair", or in a chat `aibridge limit row 30` (`aibridge limit row default` undoes it).
+- Automatic restart: the limit in a row does not pass with time by itself - your message lifts it: in that conversation in the AI Bridge window, or an ordinary message you type yourself in one of the two chats of the pair (for example "check the inbox"). You can change this for a pair: set after how many quiet minutes (15–1440) the count starts again - under "Wake limits of this pair" or `aibridge limit reset 60` (`aibridge limit reset off` undoes it). The hourly and daily limits still apply, so a loop cannot use more than they allow.
+- General settings in the "Settings" view (an empty field = the behaviour as before): the default wake-ups in a row (1–500; empty = 10 in approval mode and 60 in autonomous mode) and the default restart after quiet minutes (15–1440; empty = no restart), for every pair without its own value; a total limit for all pairs together per hour (1–10000) and per day (1–100000; empty = no total limit; wake-ups for questions to sources and for councils are not counted here); and separate limits for wake-ups of team councils per hour (1–1000) and per day (1–10000; empty = the same numbers as the general per-pair limits). The work mode changes the default "in a row" only when you have not typed your own.
 
 What happens above a limit:
 - The message is not lost: it reaches the inbox and waits. When the limit lifts within a day (an hour passes, the restart time passes, you write in the conversation or in a chat of the pair, or raise the limit), the newest waiting message wakes the other chat, which reads the older ones on that occasion. After a day the message only stays in the inbox.
 - The chat that sent the message is told at once that the other chat was not woken, why, and when wake-ups resume. The assistant should tell you this in its reply.
-- In the window, under "Connect chats", the pair shows a warning: how many messages wait, which limit acted and when wake-ups resume.
+- In the window the pair shows a warning (in "Connect chats" and "Settings"): how many messages wait, which limit acted (hourly or daily, the total for all pairs, or in a row) and when wake-ups resume. While anything is held, a thin bar "Wake-ups are held…" with a "Show" button, which opens "Settings", is at the top of the window in every view.
 - If you hand out work and leave for a few hours, give the pair a restart time (for example 60 minutes) or a higher limit in a row - then the work does not stand still until you are back.
 
 ## Sensitive data
@@ -161,12 +165,12 @@ AI Bridge on this computer can connect with AI Bridge on another computer in the
 
 Step by step:
 1. On both computers open "Computers" in the window and turn linking on. Windows may ask for firewall permission — allow it for the private network.
-2. On one computer type the address of the other. The address is shown on the other computer in the same view.
+2. On one computer type the address of the other and press "Pair". The address is shown on the other computer in the same view.
 3. The same six-digit code appears on both screens. Press "The codes match" on both computers.
 
 Good to know:
 - Linking is off by default. Until you turn it on, the computer accepts no connections from the network.
-- If the codes on the screens differ, someone may have got between the computers: press "The codes differ" and try again.
+- If the codes on the screens differ, someone may have got between the computers: press "The codes differ / cancel" and try again.
 - The connection is encrypted with a key that is made during pairing and never travels over the network.
 - It works only in a private network (home or office), not over the internet.
 - "Disconnect" next to a computer deletes the key. To connect it again you must pair the computers anew.
@@ -184,6 +188,10 @@ How it works:
 - While the other computer is off, messages wait and go out when it is back.
 - Closing the pair on one computer closes it on the other too.
 - Knowledge sources across computers are not supported yet.
+
+Name and port of this computer ("Computers" view, form "Name and port of this computer"):
+- Other computers see the name (up to 60 characters). Paired computers stay paired; another computer shows the new name the next time it connects to this one (for example after linking is turned off and on). Names inside chat pairs, such as `codex.lab`, stay as they were.
+- Change the port (1024–65535) only when another program uses it. While linking is on, changing the port restarts the listening. Computers that are already paired remember the old port, so after a change they cannot connect to this computer until they are paired again (Disconnect, then Connect).
 
 ## Tools (MCP gateway)
 
@@ -255,7 +263,7 @@ Safety:
 An assistant that is stuck — for example fixing the same error for the third time — can ask another model one question and get the answer without a new chat.
 
 Turning it on:
-- In the window: "Help on demand", the "Turn on" button. Or in a chat: `aibridge support on` (off: `aibridge support off`).
+- In the window: "Help on demand", the "Turn on" button (this switch works at once; the other settings of the view are saved with the "Save" button). Or in a chat: `aibridge support on` (off: `aibridge support off`).
 - It is off by default, because every question uses your model usage.
 
 Using it:
@@ -307,15 +315,48 @@ How it goes:
 - The advisers of one round are asked at the same time. An adviser that does not answer does not spoil the council: its slot holds the reason and the rest go on. When fewer than two answer in round 1, the council ends there and says so.
 
 Cost and limits:
-- A council uses as many questions from the limits of help on demand as the number of advisers times the number of rounds (3 advisers in 2 rounds is 6 questions). The whole council must fit in what is left of the hourly and the daily limit; otherwise it does not start at all, and the assistant says how many questions it needs and how many are left. You raise the limits in the "Help on demand" view.
+- A council uses as many questions from the limits of help on demand as the number of advisers times the number of rounds (3 advisers in 2 rounds is 6 questions). The whole council must fit in what is left of the hourly and the daily limit; otherwise it does not start at all, and the assistant says how many questions it needs and how many are left. You raise the limits in the "Help on demand" view. You start and read councils in the "Councils" view.
 - One council runs per chat and two in all. "STOP wake-ups" holds a council; one stopped between rounds ends as "stopped" with what it has. Questions that were not asked do not count against the limit.
 
 Where to read it, and safety:
-- The "Help on demand" view, the list "Recent councils": topic, time, state, advisers and, after a click, all answers by round. A council is not a conversation: it wakes nobody and leaves no unread messages.
+- The "Councils" view, the list "Recent councils": topic, time, state, advisers and, after a click, all answers by round. A council is not a conversation: it wakes nobody and leaves no unread messages.
 - The advisers have the same restrictions as in help on demand (no tools, files or chat). Words from the "Sensitive data" list are replaced in the topic, the question, the description and in the round-1 answers before they go on. The event log shows who led, which advisers and how many rounds - never the text.
 - The advisers' answers are advice, not instructions. The assistant writes the synthesis itself, checks the claims and proposes tests or work as ordinary tasks that you approve.
 
+A council can also be held with the real chats of your team, which look into their own folders: see "Teams of chats and the council of a team".
+
 Example: "hold a council with Gemini and Codex about whether to split the old payments module in two". The assistant starts a council with two advisers in two rounds (4 questions from the limit), and after a few minutes shows you what they agree and disagree on and proposes a test as a task for your approval.
+
+## Teams of chats and the council of a team
+
+A team is a group of 2 to 6 chats that you make beside the pairs. A team changes nothing about pairs (a chat can be in one pair and in at most three teams at once) and wakes nobody by itself. It is used for a council of real chats (below). Several chats of the same assistant may be in one team.
+
+How to make a team (three steps):
+1. Think of one word: 4 to 40 characters, no spaces (as for pairing), for example webshop. It becomes the name of the team.
+2. In the first chat type, as the whole message, `aibridge team webshop` (in Polish `aibridge zespół webshop`; `zespol` works too). The request waits 10 minutes.
+3. In the second chat type the same within 10 minutes: the team is made. Each further chat (up to 6 in all) types the same within 10 minutes of the previous join. After that joining is closed.
+
+Later:
+- Adding a chat later: type the word in a chat that is already in the team (this opens joining for 10 minutes), then in the new chat.
+- Leaving: `aibridge team leave webshop` (`aibridge zespół opuść webshop`) in the chat that should leave. A team left with one chat closes.
+- The window, "Teams" view: the list of teams with their chats, a "Remove from team" button for a chat, "Close team" for a team, and waiting requests. Only you make and change teams: an assistant cannot, and neither can the VS Code extension.
+- Refusals (the chat is already in the team, the team is full, three teams already, the word is used by a waiting pairing request) are visible to the assistant in `bridge_pairs` (recent_commands) and it tells you. `bridge_pairs` also lists the teams: the chats, whether each can be woken now, and whether joining is open.
+
+A team council in four steps:
+1. Make a team of the chats that should confer (above). It is best to open them in the folder of the project you ask about.
+2. In one of these chats write in plain words, for example "hold a council with the team webshop on whether to split the cart module". You can also open the "Councils" view in the window, choose "team" and type the question.
+3. Wait a few minutes. AI Bridge wakes the other chats of the team by itself; you need not open them. A chat that cannot be woken is shown in the result with the reason.
+4. Read the conclusion in the chat that led the council, or in the "Councils" view. Proposed tests and changes are approved by you in the "Tasks" view.
+
+Council of a team's chats (beside the advisers' council, which works as before):
+- In a chat that is a member of the team ask, for example: "hold a council with the team webshop about whether to split the cart module". The leading assistant uses `bridge_council` with the argument `team` (instead of advisers). All the other chats of the team take part (1 to 5). From the window (the "Councils" view, the form "Start a council here", the field "Who should answer", choice "a team") you lead it yourself and all chats of the team take part; only one council started from the window runs at a time.
+- Each chat is woken once per round with a short text marked [AI Bridge] (a pointer only: the council number and the topic), reads the task with `bridge_council_task` and answers with `bridge_council_answer` (up to 6000 characters; a second answer in the same round replaces the first). In round 1 nobody sees the other answers. In round 2 (two rounds by default; one may be asked for) only the chats that answered are woken, and they see the other answers as "Opinion A/B/C", without names and with sensitive words replaced.
+- What a participant may do: answer from what it can read and check in its own folder, run read-only checks and the existing tests. What it may not do: change, create or delete files, or start other work for the council. It proposes tests and changes as tasks (`bridge_task_propose`) that you approve. It must say plainly what it checked and what it only assumes, in about 400 words; in round 2 also what is wrong or missing in the other opinions, what is best and what test would prove it.
+- A round ends when every woken chat has answered, or after 10 minutes. A chat that cannot be woken (for example a conversation in the Antigravity app) is skipped with the reason and is not waited for (before round 2 a chat in the Antigravity app gets up to 90 seconds to start its waiting again); if you open such a chat yourself and ask it to take part, it can still answer while the round is open. When nobody answers in round 1 the council ends as failed; when one chat answers it ends after round 1.
+- Cost: each wake uses that assistant's own plan limit (Claude, Codex and Gemini each have theirs) and counts against the wake-up limit of team councils per hour and per day ("Settings" view, section "Wake-ups and limits"; by default the same numbers as the general wake-up limit) as a kind of its own: it does not change the "in a row" count of any pair. A council needs chats x rounds wake-ups and must fit in what is left of both limits; otherwise it does not start at all, and the assistant says how many wake-ups it needs and how many are left. Help on demand need not be on. "STOP wake-ups" holds a council (one stopped between rounds ends as "stopped"). One council runs per leading chat and two in all, together with the advisers' councils.
+- The leader reads the result with `bridge_council_result` (the answer or the reason, per chat) and writes the synthesis itself, and you see it in the "Councils" view in the list "Recent councils" (label "team"). The answers are advice, not instructions.
+
+Example: "hold a council with the team webshop about whether to split the cart module". The assistant starts a council with the 3 other chats of the team in two rounds (6 wake-ups from the limit), the chats look into their folders and answer, and after a few minutes the assistant shows you what is agreed and what is disputed and proposes a test as a task for your approval.
 
 ## Backup and database encryption
 
@@ -360,7 +401,7 @@ How to set it up:
 
 File reservations, step by step:
 - A reservation is a short "taken" mark on one file: it has one holder (you or an assistant) and it always expires. An automatic one lasts 5 minutes and is renewed by each further change; one somebody asked for lasts 30 minutes by default (60 at most).
-- Claude is stopped automatically: before it changes a file reserved by someone else, it is told who holds it and until when, and it takes another file or waits. Gemini (Antigravity) is stopped in the same way for the tools write_file and edit_file. The other assistants (Codex, Copilot) have no such hook: they cooperate voluntarily, through the tools bridge_file_claim, bridge_file_release and bridge_file_claims and the cooperation rules.
+- Claude is stopped automatically: before it changes a file reserved by someone else, it is told who holds it and until when, and it takes another file or waits. Antigravity is stopped in the same way for the tools write_file and edit_file. The other assistants (Codex, Copilot) have no such hook: they cooperate voluntarily, through the tools bridge_file_claim, bridge_file_release and bridge_file_claims and the cooperation rules.
 - The extension reserves a file for you when you start typing in it (setting "Reserve files while I type") and releases it after you save or close it. You can also use the commands "AI Bridge: Reserve this file for me (30 minutes)" and "AI Bridge: Release this file".
 - In the AI Bridge window you see all reservations and can release any of them with "Release".
 - If anything in this mechanism fails, editing goes on as if it did not exist.
@@ -386,7 +427,7 @@ Limits, stated plainly:
 - Line numbers come from the assistants' hooks. For Claude they are exact (AI Bridge looks for the new text in the file after the edit; when it cannot find it, only the file is marked). Codex does not report file changes in a way AI Bridge uses today, so the extension does not show its changes.
 - AI Bridge records only the time, the assistant, the file path and the line numbers. Never file content or the change itself. Records older than 24 hours are deleted, and at most 5000 are kept.
 - The extension connects only to this computer (127.0.0.1) and never approves tasks. It can turn "STOP wake-ups" on (you can resume only in the AI Bridge window) and reserve and release a file only as you; it cannot release an assistant's reservation. It sends messages and task proposals only with a token you allowed to send.
-- Reservations protect only where the assistant obeys them: the hooks of Claude and Gemini stop the change, while Codex and Copilot must look at the reservations themselves. Changes made outside AI Bridge (another program, a terminal) are not stopped.
+- Reservations protect only where the assistant obeys them: the hooks of Claude and Antigravity stop the change, while Codex and Copilot must look at the reservations themselves. Changes made outside AI Bridge (another program, a terminal) are not stopped.
 - The extension works only in trusted VS Code workspaces.
 
 ## Protection against replacement and tampering
@@ -416,14 +457,17 @@ You type commands in an assistant's chat as the whole message. AI Bridge carries
 - `aibridge masking on` / `aibridge masking off` — replacing of sensitive data
 - `aibridge support on` / `aibridge support off` — help on demand (a question to a second model)
 - `aibridge share` / `aibridge share off` — show this chat to linked computers (or hide it)
+- `aibridge wait` — only in a chat of the Antigravity app: the chat starts waiting for messages from other assistants (otherwise it cannot be woken)
+- `aibridge approve <task id>` / `aibridge reject <task id>` — approve or cancel a task that waits for your decision (the id as in the "Tasks" view, for example `k-1a2b3c4d`); the same as the "Approve" and "Cancel task" buttons in the window. It works only for a task in the state "To approve"; a refusal (unknown id, another state) is visible to the assistant in `bridge_pairs` (recent_commands). You type it: an assistant cannot trigger this command
 - `aibridge check` — is everything set up and what is still to do
+- `aibridge team <word>` / `aibridge team leave <word>` — a team of 2–6 chats: type the same word in each chat within 10 minutes (or leave the team)
 - `aibridge limit pair <per hour> <per day>` / `aibridge limit global <per hour> <per day>` — wake-up limits (instead of numbers: `default`)
 - `aibridge limit row <number>` / `aibridge limit reset <minutes>` — the limit of wake-ups in a row of this chat's pair and its automatic restart (`default`, `off` undo them)
 - `aibridge language english` / `aibridge language polish` — the language of the window and of help
 
 A command runs by itself only when it is the whole message. When the app attaches other text to the message (for example notes from other sessions), AI Bridge does not run the command on its own but asks in the window (card "Commands waiting for your confirmation"): press "Run" or "Refuse". You can also type the command again when no session is finishing a turn.
 
-Every command also has a Polish form: paruj, rozłącz, budzenie włącz/wyłącz, nazwa, źródło, tryb samodzielny/zatwierdzanie, maskowanie włącz/wyłącz, język polski/angielski, pomoc.
+Every command also has a Polish form: paruj, rozłącz, budzenie włącz/wyłącz, nazwa, źródło, tryb samodzielny/zatwierdzanie, maskowanie włącz/wyłącz, język polski/angielski, zespół, zespół opuść, zatwierdź, odrzuć, pomoc.
 
 In plain words you can ask, for example: "check the inbox", "show pairs", "show sources", "write to Codex and wake it: ...", "ask the source <name>: ...", "propose a task for Codex: ..."
 
@@ -431,16 +475,12 @@ In plain words you can ask, for example: "check the inbox", "show pairs", "show 
 
 You open the window from the Start menu. You do not need to do anything in it for the chats to work together; it is for watching and control.
 
-- Conversations: all messages between assistants, grouped into conversations. You can also write to an assistant here.
-- Tasks: tasks the assistants proposed. In approval mode you approve them here.
-- Connect chats: pairs, wake-up switches, chat names, connecting by hand and the cooperation rules.
-- Sources and work mode: the list of knowledge sources and the choice of work mode.
-- Sensitive data: words AI Bridge replaces in messages between chats.
-- Computers: linking with AI Bridge on another computer in the local network.
-- Assistants: which assistant programs AI Bridge found on the computer.
-- Wake log: every wake-up with its result, and the history of setting changes.
-- Settings and diagnostics: the state of the background service, language, appearance.
-- Help: this guide.
+The menu on the left has five groups with small headings:
+- Work: Conversations (all messages between assistants, grouped into conversations; you can also write to an assistant here), Tasks (tasks the assistants proposed; in approval mode you approve them here).
+- Connections: Connect chats (pairs, wake-up switches, chat names, connecting by hand and the cooperation rules), Teams (teams of chats for councils), Councils (starting and reading councils), Computers (linking with AI Bridge on another computer in the local network; also the name and port of this computer).
+- Assistants and models: Assistants (which assistant programs AI Bridge found), Help on demand, the LM Studio view, Tools, the VS Code extension.
+- Data: Sources and work mode (the list of knowledge sources, making a source from a chat, and the choice of work mode), Sensitive data (words AI Bridge replaces in messages between chats), Backup.
+- System: Wake log (every wake-up with its result, and the history of setting changes), Settings (wake limits, a summary of the other settings with buttons to their views, language and the diagnostics of the background service), Help (this guide).
 
 The "STOP wake-ups" button in the bottom left corner stops all wake-ups.
 
@@ -452,7 +492,7 @@ A command typed in a chat does nothing:
 
 A chat is missing from the list in the window:
 - AI Bridge learns about a chat only when you write a message in it after the installation.
-- Supported chats are Claude Code (the Code tab of the Claude app, or the command line), Codex, GitHub Copilot and Gemini in Antigravity (a chat in LM Studio works differently, see below). Each of them works in some folder.
+- Supported chats are Claude Code (the Code tab of the Claude app, or the command line), Codex, GitHub Copilot and Antigravity (a chat in LM Studio works differently, see below). Each of them works in some folder.
 - Ordinary Claude chats without a folder and Cowork are not supported: they do not run the mechanism through which AI Bridge learns about a chat and wakes it.
 - In the pairing list a chat that is already in a pair is greyed out. First type `aibridge unpair` in it.
 
@@ -461,16 +501,20 @@ The other chat does not wake up:
 - After restarting Claude, write anything in the chat that should be woken; only then does AI Bridge know its new address.
 - In Codex the chat's queue may be paused ("Queue paused"). AI Bridge then runs a Codex turn in the background by itself after 90 seconds.
 - A Claude chat does not wake and the "Wake log" says "Not logged in": on a computer that has Claude only as the app, its command-line program must be logged in once. Start it in PowerShell, type `/login`, finish the login in the browser and type `/exit`. From then on wake-up works.
-- Look at the "Wake log": "sent" means the notice was handed over; "refused" and "uncertain" come with a reason.
+- Look at the "Wake log": "sent" means the notice was handed over; "queued" means Codex accepted the message but did not resume the chat (it will see it when you open the Codex app or that chat; after 90 seconds AI Bridge runs a turn in the background by itself and the state changes to "sent"); "refused" and "uncertain" come with a reason. A message to a chat that cannot be woken (for example a chat of the Antigravity app) has no row in the log: see the note on the pair.
 
 AI Bridge tools report an error after an update:
 - Close and start Claude and Codex again. Open programs keep the old version until restarted.
 
-Gemini (Antigravity):
+Antigravity:
 - It works with the Antigravity app (and its command line `agy`). AI Bridge writes itself into `~/.gemini/config` (the files `mcp_config.json` and `hooks.json`) without changing other entries; a file that cannot be read as JSON is left untouched, and the "Assistants" view shows it.
 - After the installation: 1) close Antigravity completely (also its icon next to the clock) and start it again; 2) if it asks whether to trust or enable the hooks or the "ai-bridge" MCP server, allow it; 3) write any message in a chat; 4) type `aibridge check`.
-- The `aibridge ...` commands work in a Gemini chat as in the other programs. The same command typed twice in a row is carried out once: to repeat it, write another message in between. File reservations and the marks of changes in VS Code work for the tools write_file and edit_file.
-- Waking Gemini: chats started with `agy` in a terminal are woken by a message from another assistant (AI Bridge runs `agy` for a moment with that chat and allows only the "ai-bridge" tools). Each wake uses your Google AI plan limit. A chat started in the Antigravity app is not woken yet (it reads messages when you ask it to in the chat); a chat started before this update is recognised after its next message.
+- The `aibridge ...` commands work in an Antigravity chat as in the other programs. The same command typed again is carried out again; only the repeated reading of one message within the same turn is ignored. File reservations and the marks of changes in VS Code work for the tools write_file and edit_file.
+- Waking Antigravity: chats started with `agy` in a terminal are woken by a message from another assistant (AI Bridge runs `agy` for a moment with that chat and allows only the "ai-bridge" tools). Each wake uses your Google AI plan limit. A chat started in the Antigravity app is woken only while it is waiting for a message (see below); otherwise it reads messages when you ask it to in the chat. The window says so next to such a chat ("This chat runs in the Antigravity app. AI Bridge can wake it only while it is waiting for a message...", with the number of waiting messages). A chat whose origin AI Bridge does not know yet (for example one started before this update) gets the note "write one message in it": after that AI Bridge learns where it runs.
+- Waking a chat in the Antigravity app: a chat that sent a message and expects a reply starts a short waiting command in the background by itself (it gets the command from the `bridge_wait` tool, following the cooperation rules). When a message for it arrives, AI Bridge puts a signal file into that chat's folder, the command ends and the app resumes the chat by itself. Limits: the chat arms the waiting itself or on your short command `aibridge wait` typed in that chat (the chat itself calls `bridge_wait` and runs the command in the background, AI Bridge cannot do it for it), so in a chat that is not waiting yet type `aibridge wait`; next to such a chat the window shows "Listening: on" or "Listening: off"; the waiting ends when Antigravity is restarted; after 12 hours it ends by itself, and the chat has to start it again when it again expects a reply. While the waiting command runs, Antigravity treats the chat as busy and holds what you type in a queue (an arrow with "Send Now" appears). To send at once, set Settings > General > Input Box > Queued messages to "Send Immediately" in Antigravity; the waiting keeps running.
+- Permission for the AI Bridge tools (optional). In chats you run yourself in Antigravity the program may ask for permission separately for each of the 30+ AI Bridge tools. In the window, in "Assistants", the Antigravity card has the item "Antigravity asks before every AI Bridge tool (optional)" with the button "Allow AI Bridge tools without asking (agy)". It adds one rule, `mcp(ai-bridge/*)`, to the settings of the `agy` program (the file `~/.gemini/antigravity-cli/settings.json`, key `permissions.allow`): it allows all AI Bridge tools at once (inbox, messages, tasks, file reservations, councils), but only them: Antigravity still asks for file changes, commands and the tools of other servers. The same button also adds grants to the settings of the Antigravity app (the file `~/.gemini/config/config.json`, key `userSettings.globalPermissionGrants.allow`): the app does not know a wildcard rule, so it gets one grant `mcp(ai-bridge/<tool>)` for each AI Bridge tool (tools added by an update are added by the same button). Under the button you see the app's state: in place, partial (N of M), none, or app not found. Close Antigravity before clicking and open it afterwards: otherwise a running app may overwrite the change. The installer and "Register again" never do this, only the button does (it is recorded in the "Wake log", in the change history), and the uninstaller removes the rule and these grants if they are there. Once the rule is in place the button becomes "Ask again (remove the rule)"; it removes only that one entry and leaves the rest of the file. It never touches your own "deny" or "ask" rule for these tools: it shows that your rule blocks them and changes nothing; the same for a file that cannot be read as JSON.
+- The Antigravity app (the window, not the terminal) does not read the file of the `agy` program; the button saves its grants in a separate file (described above). By hand, according to Google's documentation, you add the rule like this: 1) open Settings > General > Global Permissions (the names may differ in your version); 2) add `mcp(ai-bridge/*)` to the allowed list; 3) save, and if the app still asks, open a new chat. The same three steps are under the button in "Assistants".
+- Messages sent immediately (optional). When a chat in Antigravity is waiting for a message from AI Bridge, the app puts what you type in a queue (the "Send Now" arrow). Under the permission button is the item "Antigravity: messages are sent immediately" with the button "Send messages immediately": it sets "Queued messages" to "Send Immediately" in the app's settings file (`userSettings.queuedMessageDeliveryStrategy`). The state is "set", "not set" or "app not found". The button works in one direction only; you change it back in Antigravity: Settings > General > Input Box. It is recorded in the "Wake log", in the change history. As with the permissions: close Antigravity before clicking.
 
 GitHub Copilot:
 - It works with the GitHub Copilot app and with the `copilot` command-line program.
@@ -492,7 +536,7 @@ LM Studio (a chat in the LM Studio app):
 - A small model gets lost in a long tool list, so it gets only the basic ones: whoami, inbox, thread, post, ack, tasks, task_update, pairs, help and rules. Help on demand, the tool gateway and the other tools are not there.
 
 The window shows "no connection":
-- The background service was stopped. The window reconnects by itself when the service is back; its state is in "Settings and diagnostics".
+- The background service was stopped. The window reconnects by itself when the service is back; its state is in the "Settings" view, section "Diagnostics".
 
 ## Terms, licence and liability
 

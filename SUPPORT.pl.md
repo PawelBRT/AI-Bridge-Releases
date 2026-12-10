@@ -43,7 +43,7 @@ zostanie wprowadzona.
 - Wersja AI Bridge (widoczna w oknie; nazwa instalatora `AIBridge-Setup-<wersja>.exe`).
 - Wersja Windows (np. z `winver`).
 - Z jakich programów asystentów korzystasz i ich wersje, jeśli je znasz (Claude, Codex,
-  GitHub Copilot, Gemini (Antigravity / `agy`), LM Studio, VS Code).
+  GitHub Copilot, Antigravity (`agy`), LM Studio, VS Code).
 - Co zrobiłeś, krok po kroku, czego oczekiwałeś i co się stało.
 - Wynik polecenia `aibridge sprawdź` (wpisanego w czacie) albo zrzut ekranu widoku
   „Asystenci”, jeśli problem dotyczy konfiguracji.

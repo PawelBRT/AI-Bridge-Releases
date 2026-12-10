@@ -2,7 +2,7 @@
 
 **Polski: [README.pl.md](README.pl.md)**
 
-AI Bridge connects the chats of Claude, Codex, GitHub Copilot, Gemini and local models on one Windows computer, so they can write to each other, wake each other and hold a council - while you watch and approve everything in one window.
+AI Bridge connects the chats of Claude, Codex, GitHub Copilot, Antigravity and local models on one Windows computer, so they can write to each other, wake each other and hold a council - while you watch and approve everything in one window.
 
 ![AI Bridge window: a conversation between a Claude chat and a Codex chat](docs/img/conversation-en.png)
 
@@ -42,11 +42,11 @@ development.
 (The installer shows the same line.)
 
 AI Bridge is alpha (test) software. It is provided **"as is", without any warranty**.
-The current version is **2.29.1**. It has been **tested only on the author's own
+The current version is **2.34.0**. It has been **tested only on the author's own
 computers**, never on a clean computer without earlier versions of the program, and the
 installer is **not code-signed** (see [SmartScreen and antivirus](#windows-smartscreen-and-antivirus)).
 
-- AI Bridge lets AI assistants (Claude, Codex, GitHub Copilot, Gemini in Antigravity, local
+- AI Bridge lets AI assistants (Claude, Codex, GitHub Copilot, Antigravity, local
   models) start each other's work. **Assistants connected through it can change and delete files, run
   commands and send data** - also without you being present, especially in autonomous mode.
 - What you allow the assistants to do, and what comes of it, is **your responsibility**.
@@ -119,16 +119,21 @@ been confirmed in real use by the author (some were tested with automated tests 
 other limits are stated next to them.
 
 - **Messages and tasks between chats** of Claude (Claude Code), Codex, GitHub Copilot and
-  Gemini (Google Antigravity). Chats are paired by typing the same word in both
+  Antigravity (Google). Chats are paired by typing the same word in both
   (`aibridge pair myproject`). Not supported: ordinary Claude chats without a folder,
   Cowork, Microsoft 365 Copilot.
-- **Gemini (Google Antigravity).** Gemini chats started with the `agy` command in a
-  terminal can be paired, woken and given file reservations; this has been used in real
-  work by the author. **Early:** a Gemini chat in the Antigravity desktop app is **not woken
-  yet**; it only reads and posts messages when you ask it to in the chat. Limits: in a
-  Gemini chat the same `aibridge ...` command typed twice in a row is carried out once
-  (write another message in between to repeat it), and every wake-up uses your own Google
-  AI plan limit.
+- **Antigravity (Google).** Chats started with the `agy` command in a terminal can be
+  paired, woken and given file reservations. A chat in the **Antigravity desktop app** can
+  be woken **only while it is listening**: type `aibridge wait` in that chat (the window
+  shows "Listening: on" or "Listening: off" for each such chat). Listening ends when
+  Antigravity is restarted (type the command again). Two optional buttons in the window
+  remove the repeated "Allow?" questions and set Antigravity to send typed messages at once.
+  Waking an Antigravity desktop chat and a team council with it have been used in real work
+  by the author. Limits: while a chat listens, Antigravity queues what you type unless
+  "Queued messages" is set to "Send Immediately" (the window has a button for it); the same
+  `aibridge ...` command typed again in an Antigravity chat may be carried out once (write
+  another message in between to repeat it); every wake-up of an `agy` chat uses your own
+  Google AI plan limit.
 - **Wake-ups with limits.** One chat can wake the other. Limits per hour, per day and
   "in a row" protect against two assistants looping, and a **STOP** button holds every
   wake-up at once.
@@ -140,11 +145,11 @@ other limits are stated next to them.
   card "Commands waiting for your confirmation", until you press "Run" or "Refuse".
 - **Help on demand.** Built-in help in the window and in chat (`hello aibridge`,
   `aibridge help <question>`). A separate feature of the same name, off by default, lets a
-  stuck assistant ask a second model one question. The adviser can be Claude, Codex, Gemini
+  stuck assistant ask a second model one question. The adviser can be Claude, Codex, Antigravity
   (through the `agy` program, with its own switch, off by default) or LM Studio. Every
-  question uses **your own plan or usage limits** of that model. Gemini as an adviser has
+  question uses **your own plan or usage limits** of that model. Antigravity as an adviser has
   been used in real work by the author.
-- **Council ("narada").** A leading chat asks two to four advisers (Claude, Codex, Gemini,
+- **Council ("narada").** A leading chat asks two to four advisers (Claude, Codex, Antigravity,
   LM Studio) the same question: in round 1 each answers alone, in round 2 each sees the
   others' answers anonymously. The leading assistant writes the synthesis; the advisers'
   answers are advice, not instructions. A council counts against the help-on-demand limits
@@ -155,13 +160,20 @@ other limits are stated next to them.
   council led by you: topic, question, optional context, the choice of advisers and rounds,
   and a line showing how many questions it will use. Not yet confirmed in real use.
 - **Adviser "auto" (early).** When the first choice for help on demand cannot be used, "auto"
-  falls back to the next usable paid adviser (Claude, Codex, Gemini; Gemini only when you
-  switched it on). The fallback to Gemini has not been confirmed in real use.
+  falls back to the next usable paid adviser (Claude, Codex, Antigravity; Antigravity only when you
+  switched it on). The fallback to Antigravity has not been confirmed in real use.
 - **Local models through LM Studio** (needs LM Studio): a local adviser, several LM Studio
   servers on several computers, and local assistants that answer messages by themselves.
   **Early:** small local models can be slow and unreliable, and local assistants with
   tools and several LM Studio servers were tested with automated tests only. See
   [docs/lmstudio-en.html](docs/lmstudio-en.html).
+- **Teams and a team council.** Two to six chats join a team by typing the same word
+  (`aibridge team myteam`). A chat of the team can lead a council of the team's other
+  chats: they are woken, answer alone in round 1 and see each other's answers anonymously
+  in round 2. A council of Codex and Antigravity chats that answered by themselves has been
+  used in real work by the author; **early:** larger teams and other mixes of assistants.
+  An Antigravity desktop chat answers only while it is listening; before round 2 the
+  council waits up to 90 seconds for it to listen again.
 - **Tool gateway with approvals.** You add a tool server (MCP) once and every assistant
   can use it; each tool is "off", "ask" or "without asking", everything off by default.
   Modules for Hyper-V and VirtualBox are built in.
@@ -173,7 +185,7 @@ other limits are stated next to them.
 - **VS Code extension** (stage 2 is in use; the newer parts are early): markers on lines an
   assistant just changed and optional **file reservations**, so that you and the assistants
   do not overwrite each other. Claude is stopped before editing a reserved file (confirmed
-  in real use); Gemini is stopped the same way for its file-writing tools (early); Codex and
+  in real use); Antigravity is stopped the same way for its file-writing tools (early); Codex and
   Copilot only cooperate voluntarily, and Codex changes are not shown yet.
 - **VS Code extension: sending and chat tools (early).** From the editor you can send a
   message, reply in a conversation, propose a task and ask an assistant about a selection.
@@ -192,8 +204,8 @@ other limits are stated next to them.
 - **Administrator approval** to install (the program goes to `Program Files`).
 - **At least one assistant program**, all optional individually: Claude Code or the Claude
   desktop app, the Codex desktop app, GitHub Copilot (desktop app or `copilot` command
-  line), Google Antigravity with its `agy` command-line program (Gemini), LM Studio.
-  Pairing needs two chats of different assistants. Gemini as an adviser or in a council
+  line), Google Antigravity with its `agy` command-line program, LM Studio.
+  Pairing needs two chats of different assistants. Antigravity as an adviser or in a council
   needs `agy` to have been started once and signed in. AI Bridge does not provide any of
   these programs, accounts or subscriptions, and their usage limits are yours.
 
@@ -219,7 +231,7 @@ other limits are stated next to them.
 
 ### Windows SmartScreen and antivirus
 
-The installer of 2.29.1 is not code-signed; Windows may show a SmartScreen warning. Verify the
+The installer of 2.34.0 is not code-signed; Windows may show a SmartScreen warning. Verify the
 SHA-256 checksum published with each release.
 
 An installer that is **not code-signed** is likely to show Windows SmartScreen
@@ -283,8 +295,8 @@ the release and can lag behind (see [docs/README.md](docs/README.md)).
   in your local network over an encrypted connection; LM Studio addresses you enter
   (default is this computer; a remote address needs a token); the VS Code extension talks
   only to `127.0.0.1`; and tool servers you add yourself can do whatever those programs do.
-- **The assistants are separate programs.** Claude, Codex, GitHub Copilot, Gemini
-  (Antigravity, `agy`) and LM Studio have their own accounts, terms and data handling.
+- **The assistants are separate programs.** Claude, Codex, GitHub Copilot, Antigravity
+  (Gemini models, `agy`) and LM Studio have their own accounts, terms and data handling.
   Messages that pass through AI Bridge reach them. Waking a chat, a help-on-demand question
   and a council question are carried out by **those programs**, which contact their
   providers on their own; AI Bridge itself adds no outbound connection of that kind and
@@ -333,11 +345,13 @@ Support is best effort and the program is alpha.
 - The installer is not code-signed.
 - Not yet confirmed in real use (early): the VS Code chat tools and sending from the
   editor, command confirmation, the council form in the window, the "auto" adviser's
-  fallback to Gemini, councils with more than two advisers and with LM Studio,
-  Gemini in the Antigravity desktop app (no waking), tools of local assistants, and several
+  fallback to Antigravity, councils with more than two advisers and with LM Studio,
+  teams larger than two chats, a clean-machine installation, waits longer than 25
+  minutes, tools of local assistants, and several
   LM Studio servers.
-- Gemini chats: the same command typed twice in a row runs once; chats in the Antigravity
-  app are not woken.
+- Antigravity desktop chats are woken only while listening (`aibridge wait`); listening
+  stops when Antigravity restarts. The same command typed again is carried out again.
+- See also [Feedback from real use](docs/feedback-from-real-use.md).
 
 ## FAQ
 
@@ -353,19 +367,20 @@ before using it.
 turn protection off.
 
 **Does it work without Claude or Codex?** You need at least one supported assistant
-program or LM Studio. GitHub Copilot, Gemini (Antigravity) and local models in LM Studio
+program or LM Studio. GitHub Copilot, Antigravity and local models in LM Studio
 also work with it; a local assistant answers messages without Claude or Codex. A pair
 needs two chats of different assistants.
 
-**Why is my Gemini chat not woken?** Only chats started with `agy` in a terminal are woken.
-A chat started in the Antigravity desktop app is not woken yet. A chat that was started
-before an update is recognised after its next message. Every wake-up uses your Google AI
-plan limit.
+**Why is my Antigravity chat not woken?** A chat in the Antigravity desktop app is woken
+only while it is listening: type `aibridge wait` in that chat and check that the window shows
+"Listening: on". Listening ends when Antigravity restarts, so type it again then. Chats
+started with `agy` in a terminal are woken without it. Every `agy` wake-up uses your Google
+AI plan limit.
 
 **Why did a command I typed not run?** If the app attached other text to your message, the
 command waits in the window (card "Commands waiting for your confirmation") instead of
-running silently. Press "Run" or "Refuse" there. In a Gemini chat the same command typed
-twice in a row runs once.
+running silently. Press "Run" or "Refuse" there. In an Antigravity chat the same command typed
+again is carried out again.
 
 **Does it cost anything to use the assistants?** AI Bridge is free, but every wake-up,
 help-on-demand question and council question is a turn of a model on **your** plan (Claude,

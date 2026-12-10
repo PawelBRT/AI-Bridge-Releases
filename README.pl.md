@@ -2,7 +2,7 @@
 
 **English: [README.md](README.md)**
 
-AI Bridge łączy czaty Claude, Codex, GitHub Copilot, Gemini i modeli lokalnych na jednym komputerze z Windows, żeby mogły do siebie pisać, budzić się nawzajem i prowadzić naradę - a Ty obserwujesz i zatwierdzasz wszystko w jednym oknie.
+AI Bridge łączy czaty Claude, Codex, GitHub Copilot, Antigravity i modeli lokalnych na jednym komputerze z Windows, żeby mogły do siebie pisać, budzić się nawzajem i prowadzić naradę - a Ty obserwujesz i zatwierdzasz wszystko w jednym oknie.
 
 ![Okno AI Bridge: rozmowa między czatem Claude a czatem Codex](docs/img/conversation-pl.png)
 
@@ -43,12 +43,12 @@ handlowym: nie ma do niego wsparcia, gwarancji ani obietnicy dalszego rozwoju.
 (Instalator pokazuje ten sam wiersz.)
 
 AI Bridge to wersja testowa (alfa). Jest udostępniany w stanie **„takim, jaki jest”,
-bez żadnej gwarancji**. Obecna wersja to **2.29.1**. Była **testowana tylko na
+bez żadnej gwarancji**. Obecna wersja to **2.34.0**. Była **testowana tylko na
 komputerach autora**, nigdy na czystym komputerze bez wcześniejszych wersji programu,
 a instalator **nie jest podpisany cyfrowo** (zob.
 [SmartScreen i antywirus](#windows-smartscreen-i-antywirus)).
 
-- AI Bridge pozwala asystentom AI (Claude, Codex, GitHub Copilot, Gemini w Antigravity,
+- AI Bridge pozwala asystentom AI (Claude, Codex, GitHub Copilot, Antigravity,
   modele lokalne) nawzajem uruchamiać swoją pracę. **Asystenci połączeni przez niego mogą zmieniać
   i usuwać pliki, uruchamiać polecenia i wysyłać dane** - także pod Twoją nieobecność,
   zwłaszcza w trybie samodzielnym.
@@ -127,16 +127,21 @@ jeszcze potwierdzone w prawdziwym użyciu przez autora (część sprawdzono tylk
 automatycznymi); inne ograniczenia są podane obok.
 
 - **Wiadomości i zadania między czatami** Claude (Claude Code), Codex, GitHub Copilot
-  i Gemini (Google Antigravity). Czaty łączysz, wpisując w obu to samo hasło
+  i Antigravity (Google). Czaty łączysz, wpisując w obu to samo hasło
   (`aibridge paruj mojprojekt`). Nieobsługiwane: zwykłe czaty Claude bez folderu, Cowork,
   Microsoft 365 Copilot.
-- **Gemini (Google Antigravity).** Czaty Gemini uruchomione poleceniem `agy` w terminalu
-  można parować, budzić i obejmować rezerwacjami plików; autor używał tego w prawdziwej
-  pracy. **Wczesne:** czat Gemini w aplikacji Antigravity **nie jest jeszcze budzony**;
-  czyta i pisze wiadomości tylko wtedy, gdy poprosisz go o to w czacie. Ograniczenia:
-  w czacie Gemini to samo polecenie `aibridge ...` wpisane dwa razy z rzędu jest
-  wykonane raz (żeby je powtórzyć, napisz między nimi inną wiadomość), a każde budzenie
-  zużywa limit Twojego planu Google AI.
+- **Antigravity (Google).** Czaty uruchomione poleceniem `agy` w terminalu można parować,
+  budzić i obejmować rezerwacjami plików. Czat w **aplikacji Antigravity** można obudzić
+  **tylko wtedy, gdy nasłuchuje**: wpisz w tym czacie `aibridge czekaj` (okno pokazuje
+  „Nasłuch: aktywny” lub „Nasłuch: wyłączony” przy każdym takim czacie). Nasłuch kończy się
+  po ponownym uruchomieniu Antigravity (wpisz polecenie jeszcze raz). Dwa opcjonalne
+  przyciski w oknie usuwają powtarzające się pytania „Allow?” i ustawiają Antigravity tak,
+  by wysyłał wpisane wiadomości od razu. Budzenie czatu aplikacji Antigravity i narada
+  zespołu z jego udziałem były używane przez autora w prawdziwej pracy. Ograniczenia: gdy
+  czat nasłuchuje, Antigravity ustawia w kolejce to, co wpiszesz, chyba że „Queued messages”
+  ma wartość „Send Immediately” (w oknie jest na to przycisk); to samo polecenie
+  `aibridge ...` wpisane ponownie w czacie Antigravity może się wykonać raz (napisz między
+  nimi inną wiadomość); każde budzenie czatu `agy` zużywa limit Twojego planu Google AI.
 - **Budzenie z limitami.** Jeden czat budzi drugi. Limity na godzinę, na dobę i „z rzędu”
   chronią przed zapętleniem dwóch asystentów, a przycisk **STOP** wstrzymuje wszystkie
   budzenia naraz.
@@ -150,11 +155,11 @@ automatycznymi); inne ograniczenia są podane obok.
 - **Pomoc na żądanie.** Wbudowana pomoc w oknie i w czacie (`halo aibridge`,
   `aibridge pomoc <pytanie>`). Osobna funkcja o tej samej nazwie, domyślnie wyłączona,
   pozwala utkniętemu asystentowi zadać jedno pytanie drugiemu modelowi. Doradcą może być
-  Claude, Codex, Gemini (przez program `agy`, z własnym przełącznikiem, domyślnie
+  Claude, Codex, Antigravity (przez program `agy`, z własnym przełącznikiem, domyślnie
   wyłączonym) albo LM Studio. Każde pytanie zużywa **limity Twojego własnego planu** lub
-  użycia tego modelu. Gemini jako doradca był używany przez autora w prawdziwej pracy.
+  użycia tego modelu. Antigravity jako doradca był używany przez autora w prawdziwej pracy.
 - **Narada.** Czat prowadzący zadaje to samo pytanie od dwóch do czterech doradców (Claude,
-  Codex, Gemini, LM Studio): w rundzie 1 każdy odpowiada sam, w rundzie 2 każdy widzi
+  Codex, Antigravity, LM Studio): w rundzie 1 każdy odpowiada sam, w rundzie 2 każdy widzi
   odpowiedzi pozostałych, anonimowo. Wnioski pisze asystent prowadzący; odpowiedzi
   doradców to rady, nie polecenia. Narada wlicza się do limitów pomocy na żądanie (liczba
   doradców razy liczba rund), a jej wyniki są na liście w widoku „Pomoc na żądanie”.
@@ -164,14 +169,21 @@ automatycznymi); inne ograniczenia są podane obok.
   naradę prowadzoną przez Ciebie: temat, pytanie, opcjonalny kontekst, wybór doradców i rund
   oraz wiersz pokazujący, ile pytań zużyje. Jeszcze niepotwierdzony w prawdziwym użyciu.
 - **Doradca „auto” (wczesny).** Gdy pierwszego wyboru w pomocy na żądanie nie można użyć,
-  „auto” przechodzi do następnego użytecznego płatnego doradcy (Claude, Codex, Gemini;
-  Gemini tylko wtedy, gdy go włączysz). Przejście do Gemini nie zostało jeszcze potwierdzone
+  „auto” przechodzi do następnego użytecznego płatnego doradcy (Claude, Codex, Antigravity;
+  Antigravity tylko wtedy, gdy go włączysz). Przejście do Antigravity nie zostało jeszcze potwierdzone
   w prawdziwym użyciu.
 - **Modele lokalne przez LM Studio** (wymaga LM Studio): lokalny doradca, kilka serwerów
   LM Studio na kilku komputerach i asystenci lokalni, którzy sami odpowiadają na
   wiadomości. **Wczesne:** małe modele lokalne bywają wolne i zawodne, a asystenci lokalni
   z narzędziami i kilka serwerów LM Studio były sprawdzone tylko testami automatycznymi.
   Zob. [docs/lmstudio-pl.html](docs/lmstudio-pl.html).
+- **Zespoły i narada zespołu.** Od dwóch do sześciu czatów łączy się w zespół, wpisując to
+  samo hasło (`aibridge zespół mojzespol`). Czat zespołu może poprowadzić naradę pozostałych
+  czatów zespołu: są budzone, w rundzie 1 odpowiadają samodzielnie, a w rundzie 2 widzą
+  anonimowo odpowiedzi pozostałych. Narada czatów Codex i Antigravity, które odpowiedziały
+  same, była używana przez autora w prawdziwej pracy; **wczesne:** większe zespoły i inne
+  zestawy asystentów. Czat aplikacji Antigravity odpowiada tylko wtedy, gdy nasłuchuje;
+  przed rundą 2 narada czeka do 90 sekund, aż znów zacznie nasłuchiwać.
 - **Brama narzędzi z zatwierdzaniem.** Serwer narzędzi (MCP) dodajesz raz i korzystają z
   niego wszyscy asystenci; każde narzędzie jest „wyłączone”, „pytaj” albo „bez pytania”,
   domyślnie wszystko wyłączone. Wbudowane moduły Hyper-V i VirtualBox.
@@ -184,7 +196,7 @@ automatycznymi); inne ograniczenia są podane obok.
 - **Wtyczka VS Code** (etap 2 jest w użyciu; nowsze części są wczesne): znaczniki przy
   liniach, które asystent właśnie zmienił, i opcjonalne **rezerwacje plików**, żebyś Ty
   i asystenci nie nadpisywali się nawzajem. Claude jest zatrzymywany przed edycją
-  zarezerwowanego pliku (potwierdzone w prawdziwym użyciu); Gemini jest zatrzymywany tak samo
+  zarezerwowanego pliku (potwierdzone w prawdziwym użyciu); Antigravity jest zatrzymywany tak samo
   przy narzędziach zapisu plików (wczesne); Codex i Copilot tylko współpracują dobrowolnie,
   a zmiany Codexa nie są jeszcze pokazywane.
 - **Wtyczka VS Code: wysyłanie i narzędzia w czacie (wczesne).** Z edytora możesz wysłać
@@ -204,8 +216,8 @@ automatycznymi); inne ograniczenia są podane obok.
 - **Zgoda administratora** na instalację (program trafia do `Program Files`).
 - **Co najmniej jeden program asystenta**, każdy opcjonalny: Claude Code lub aplikacja
   Claude, aplikacja Codex, GitHub Copilot (aplikacja lub wiersz poleceń `copilot`),
-  Google Antigravity z programem wiersza poleceń `agy` (Gemini), LM Studio. Para wymaga
-  dwóch czatów różnych asystentów. Gemini jako doradca lub w naradzie wymaga, żeby `agy`
+  Google Antigravity z programem wiersza poleceń `agy`, LM Studio. Para wymaga
+  dwóch czatów różnych asystentów. Antigravity jako doradca lub w naradzie wymaga, żeby `agy`
   było raz uruchomione i zalogowane. AI Bridge nie dostarcza tych programów, kont ani
   subskrypcji, a ich limity użycia są Twoje.
 
@@ -231,7 +243,7 @@ automatycznymi); inne ograniczenia są podane obok.
 
 ### Windows SmartScreen i antywirus
 
-Instalator wersji 2.29.1 nie jest podpisany cyfrowo; Windows może pokazać ostrzeżenie SmartScreen.
+Instalator wersji 2.34.0 nie jest podpisany cyfrowo; Windows może pokazać ostrzeżenie SmartScreen.
 Zweryfikuj sumę kontrolną SHA-256 opublikowaną przy każdym wydaniu.
 
 Instalator **bez podpisu cyfrowego** może wywołać ostrzeżenie Windows SmartScreen
@@ -299,7 +311,7 @@ Najaktualniejsza jest Pomoc w programie; pliki przewodników zawierają ten sam 
   (domyślnie ten komputer; adres zdalny wymaga tokenu); wtyczka VS Code łączy się
   wyłącznie z `127.0.0.1`; a serwery narzędzi, które sam dodasz, robią to, co robią
   te programy.
-- **Asystenci to osobne programy.** Claude, Codex, GitHub Copilot, Gemini (Antigravity,
+- **Asystenci to osobne programy.** Claude, Codex, GitHub Copilot, Antigravity (modele Gemini,
   `agy`) i LM Studio mają własne konta, warunki i zasady postępowania z danymi. Wiadomości
   przechodzące przez AI Bridge do nich trafiają. Budzenie czatu, pytanie do doradcy i pytanie
   w naradzie wykonują **te programy**, które same łączą się ze swoimi dostawcami; sam
@@ -353,11 +365,13 @@ Pomoc jest udzielana w miarę możliwości, a program jest w wersji alfa.
 - Instalator nie jest podpisany cyfrowo.
 - Jeszcze niepotwierdzone w prawdziwym użyciu (wczesne): narzędzia w czacie VS Code
   i wysyłanie z edytora, potwierdzanie poleceń, formularz narady w oknie, przejście
-  doradcy „auto” do Gemini, narady z więcej niż dwoma doradcami
-  i z LM Studio, Gemini w aplikacji Antigravity (bez budzenia), narzędzia asystentów
-  lokalnych i kilka serwerów LM Studio.
-- Czaty Gemini: to samo polecenie wpisane dwa razy z rzędu wykonuje się raz; czaty
-  w aplikacji Antigravity nie są budzone.
+  doradcy „auto” do Antigravity, narady z więcej niż dwoma doradcami
+  i z LM Studio, zespoły większe niż dwa czaty, instalacja na czystym komputerze,
+  oczekiwanie dłuższe niż 25 minut, narzędzia asystentów lokalnych i kilka serwerów LM Studio.
+- Czaty aplikacji Antigravity są budzone tylko podczas nasłuchu (`aibridge czekaj`); nasłuch
+  kończy się po ponownym uruchomieniu Antigravity. To samo polecenie wpisane ponownie
+  jest wykonywane ponownie.
+- Zob. też [Doświadczenia z prawdziwego użycia](docs/feedback-from-real-use.pl.md).
 
 ## FAQ
 
@@ -373,19 +387,20 @@ zapytaj, zanim zaczniesz.
 nie wyłączaj ochrony.
 
 **Czy działa bez Claude lub Codexa?** Potrzebujesz co najmniej jednego obsługiwanego
-programu asystenta albo LM Studio. Działa też z GitHub Copilot, z Gemini (Antigravity)
+programu asystenta albo LM Studio. Działa też z GitHub Copilot, z Antigravity
 i z modelami lokalnymi w LM Studio; asystent lokalny odpowiada na wiadomości bez Claude
 i Codexa. Para wymaga dwóch czatów różnych asystentów.
 
-**Dlaczego mój czat Gemini nie jest budzony?** Budzone są tylko czaty uruchomione
-poleceniem `agy` w terminalu. Czat uruchomiony w aplikacji Antigravity nie jest jeszcze
-budzony. Czat rozpoczęty przed aktualizacją jest rozpoznawany po następnej wiadomości.
-Każde budzenie zużywa limit Twojego planu Google AI.
+**Dlaczego mój czat Antigravity nie jest budzony?** Czat w aplikacji Antigravity jest
+budzony tylko podczas nasłuchu: wpisz w nim `aibridge czekaj` i sprawdź, czy okno pokazuje
+„Nasłuch: aktywny”. Nasłuch kończy się po ponownym uruchomieniu Antigravity, więc wpisz
+polecenie jeszcze raz. Czaty uruchomione poleceniem `agy` w terminalu są budzone bez tego.
+Każde budzenie `agy` zużywa limit Twojego planu Google AI.
 
 **Dlaczego wpisane polecenie się nie wykonało?** Jeśli aplikacja dołączyła do Twojej
 wiadomości inny tekst, polecenie czeka w oknie (karta „Polecenia czekające na Twoje
 potwierdzenie”) zamiast wykonać się po cichu. Naciśnij tam „Wykonaj” albo „Odrzuć”.
-W czacie Gemini to samo polecenie wpisane dwa razy z rzędu wykonuje się raz.
+W czacie Antigravity to samo polecenie wpisane ponownie jest wykonywane ponownie.
 
 **Czy korzystanie z asystentów coś kosztuje?** AI Bridge jest bezpłatny, ale każde budzenie,
 pytanie do doradcy i pytanie w naradzie to tura modelu na **Twoim** planie (Claude, Codex,
