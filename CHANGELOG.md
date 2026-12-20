@@ -6,6 +6,40 @@ is alpha software; see the [README](README.md). Version numbers between those li
 changes are included in the next listed version. Versions before 2.28.1 were **not
 published**: 2.28.1 was the first version made available to others.
 
+## 2.36.3 - 2026-12-20
+
+Versions 2.35.0 to 2.36.2 were recorded but not published as separate releases; 2.36.3 is the
+next release made available after 2.34.0.
+
+### Added
+- Wake state of each message to a paired chat: waiting, sent or expired, with a note (2.36.0).
+- A bar in the window names Antigravity desktop chats that are not listening while messages
+  wait for them, with a "Copy aibridge wait" button (2.36.0).
+- Pair badge: "Wake ready", "Wake will not work now" or "Wake off" (2.35.0).
+- A chat that runs older AI Bridge tools than the installed ones says once that its app must
+  be restarted (2.36.0).
+
+### Changed
+- A woken Antigravity desktop chat is told to start waiting again before it ends its turn,
+  also after answering in a council (2.36.2).
+- An Antigravity chat that starts listening is woken within about 10 seconds (2.36.0).
+- Default cooperation rules, source modes and thread titles follow the window language (2.35.0).
+- A cut message in the inbox says where to read the full text (2.36.0).
+
+### Fixed
+- A linked computer can create a pair only as the answer to an offer made on this computer.
+- Task status notes are masked; the refs of questions and handoffs cannot be posted by an
+  assistant; an answered question does not wake its chat again.
+- In autonomous mode a task proposed by an assistant goes to the assignee.
+- A tool server turned off after a call was approved does not run that call.
+- Chat folders on network shares are refused.
+- A busy database is not reported as a wrong encryption key.
+- A council is never left "running" after a write error at its end.
+- Local assistants are named correctly in teams; Copilot and Codex keep a background log per
+  chat; follow-up wakes in councils are rechecked; computer pairing is finished only once.
+- The waiting command of an Antigravity chat no longer prints a `#< CLIXML` block (2.36.1).
+- A follow-up wake of a busy Claude chat counts against the wake limits (2.36.1).
+
 ## 2.34.0 - 2026-12-10
 
 Versions 2.30 to 2.33 below were recorded but not published as separate releases; 2.34.0 is
