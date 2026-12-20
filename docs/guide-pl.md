@@ -482,6 +482,7 @@ Menu po lewej ma pięć grup z małymi nagłówkami:
 - Asystenci i modele: Asystenci (które programy asystentów AI Bridge znalazł), Pomoc na żądanie, LM Studio, Narzędzia, Wtyczka VS Code.
 - Dane: Źródła i tryb pracy (lista źródeł wiedzy, robienie źródła z czatu i wybór trybu pracy), Dane wrażliwe (słowa, które AI Bridge zastępuje w wiadomościach między czatami), Kopia zapasowa.
 - System: Dziennik budzeń (każde budzenie z wynikiem oraz historia zmian ustawień), Ustawienia (limity budzeń, podsumowanie pozostałych ustawień z przyciskami do ich widoków, język i diagnostyka usługi w tle), Pomoc (ten przewodnik).
+- Nowa wersja: raz na dobę usługa w tle pyta GitHuba (zwykłe zapytanie o numer wersji, nic więcej nie jest wysyłane), czy jest nowsza wersja AI Bridge. Jeśli jest, okno pokazuje u góry pasek z przyciskiem „Strona wydań” i przyciskiem „Ukryj” (ukrywa pasek dla tej wersji). Sprawdzanie wyłączysz w widoku „Ustawienia”, sekcja „Nowe wersje”.
 
 Przycisk „STOP budzenia” w lewym dolnym rogu zatrzymuje wszystkie budzenia.
 

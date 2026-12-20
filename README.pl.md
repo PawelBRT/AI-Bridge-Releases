@@ -43,7 +43,7 @@ handlowym: nie ma do niego wsparcia, gwarancji ani obietnicy dalszego rozwoju.
 (Instalator pokazuje ten sam wiersz.)
 
 AI Bridge to wersja testowa (alfa). Jest udostępniany w stanie **„takim, jaki jest”,
-bez żadnej gwarancji**. Obecna wersja to **2.36.3**. Była **testowana tylko na
+bez żadnej gwarancji**. Obecna wersja to **2.37.0**. Była **testowana tylko na
 komputerach autora**, nigdy na czystym komputerze bez wcześniejszych wersji programu,
 a instalator **nie jest podpisany cyfrowo** (zob.
 [SmartScreen i antywirus](#windows-smartscreen-i-antywirus)).
@@ -243,7 +243,7 @@ automatycznymi); inne ograniczenia są podane obok.
 
 ### Windows SmartScreen i antywirus
 
-Instalator wersji 2.36.3 nie jest podpisany cyfrowo; Windows może pokazać ostrzeżenie SmartScreen.
+Instalator wersji 2.37.0 nie jest podpisany cyfrowo; Windows może pokazać ostrzeżenie SmartScreen.
 Zweryfikuj sumę kontrolną SHA-256 opublikowaną przy każdym wydaniu.
 
 Instalator **bez podpisu cyfrowego** może wywołać ostrzeżenie Windows SmartScreen
@@ -300,11 +300,15 @@ Najaktualniejsza jest Pomoc w programie; pliki przewodników zawierają ten sam 
 - **Gdzie są dane.** Pliki programu: `Program Files\AI Bridge`. Twoje dane (zaszyfrowana
   baza, klucz, kopie, ustawienia, dzienniki): `%USERPROFILE%\.aibridge`, chyba że ustawienie
   `AIBRIDGE_HOME` wskazuje inne miejsce.
-- **Brak telemetrii, brak sprawdzania aktualizacji, brak kontaktu z serwerami autora.**
-  Kod programu został przeszukany pod kątem połączeń sieciowych: nie ma w nim kodu
-  wysyłającego dane do autora ani na żaden jego serwer, ani automatycznego sprawdzania
-  aktualizacji. Jedyny adres autora w programie to tekstowy odnośnik (kontakt w licencji),
+- **Brak telemetrii, brak kontaktu z serwerami autora.** Kod programu został przeszukany
+  pod kątem połączeń sieciowych: nie ma w nim kodu wysyłającego dane do autora ani na żaden
+  jego serwer. Jedyny adres autora w programie to tekstowy odnośnik (kontakt w licencji),
   który jest wyświetlany, a nie wywoływany.
+- **Sprawdzanie nowej wersji (od 2.37.0, można wyłączyć).** Raz dziennie usługa pyta
+  publiczne API GitHub o najnowsze wydanie tego repozytorium
+  (`api.github.com/repos/PawelBRT/AI-Bridge-Releases/releases/latest`). Zapytanie niesie tylko
+  numer zainstalowanej wersji w nagłówku User-Agent; nic o Tobie, czatach ani danych. Niczego
+  nie pobiera ani nie instaluje. Wyłączysz je w Ustawieniach > Nowe wersje.
 - **Co korzysta z sieci, tylko gdy to skonfigurujesz:** okno łączy się z lokalną usługą
   pod `127.0.0.1`; łączenie komputerów (domyślnie wyłączone) łączy się z drugim AI Bridge
   w Twojej sieci lokalnej szyfrowanym połączeniem; adresy LM Studio, które podasz

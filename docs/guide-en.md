@@ -482,6 +482,7 @@ The menu on the left has five groups with small headings:
 - Assistants and models: Assistants (which assistant programs AI Bridge found), Help on demand, the LM Studio view, Tools, the VS Code extension.
 - Data: Sources and work mode (the list of knowledge sources, making a source from a chat, and the choice of work mode), Sensitive data (words AI Bridge replaces in messages between chats), Backup.
 - System: Wake log (every wake-up with its result, and the history of setting changes), Settings (wake limits, a summary of the other settings with buttons to their views, language and the diagnostics of the background service), Help (this guide).
+- New version: once a day the background service asks GitHub (a plain request for the version number, nothing else is sent) whether a newer AI Bridge version exists. If so, the window shows a bar at the top with a "Releases page" button and a "Hide" button (hides the bar for that version). You turn the check off in Settings, section "New versions".
 
 The "STOP wake-ups" button in the bottom left corner stops all wake-ups.
 

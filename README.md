@@ -42,7 +42,7 @@ development.
 (The installer shows the same line.)
 
 AI Bridge is alpha (test) software. It is provided **"as is", without any warranty**.
-The current version is **2.36.3**. It has been **tested only on the author's own
+The current version is **2.37.0**. It has been **tested only on the author's own
 computers**, never on a clean computer without earlier versions of the program, and the
 installer is **not code-signed** (see [SmartScreen and antivirus](#windows-smartscreen-and-antivirus)).
 
@@ -231,7 +231,7 @@ other limits are stated next to them.
 
 ### Windows SmartScreen and antivirus
 
-The installer of 2.36.3 is not code-signed; Windows may show a SmartScreen warning. Verify the
+The installer of 2.37.0 is not code-signed; Windows may show a SmartScreen warning. Verify the
 SHA-256 checksum published with each release.
 
 An installer that is **not code-signed** is likely to show Windows SmartScreen
@@ -286,10 +286,15 @@ the release and can lag behind (see [docs/README.md](docs/README.md)).
 - **Where data is kept.** Program files: `Program Files\AI Bridge`. Your data (encrypted
   database, key, backups, settings, logs): `%USERPROFILE%\.aibridge`, unless the
   `AIBRIDGE_HOME` setting points elsewhere.
-- **No telemetry, no update check, no contact with the author's servers.** The program's
-  code was searched for network calls: there is no code that sends data to the author or
-  to any server of the author, and no automatic update check. The only address of the
-  author in the program is a text link (the licence contact) that is shown, not called.
+- **No telemetry, no contact with the author's servers.** The program's code was searched
+  for network calls: there is no code that sends data to the author or to any server of the
+  author. The only address of the author in the program is a text link (the licence
+  contact) that is shown, not called.
+- **New-version check (since 2.37.0, can be turned off).** Once a day the service asks the
+  public GitHub API for the latest release of this repository
+  (`api.github.com/repos/PawelBRT/AI-Bridge-Releases/releases/latest`). The request carries
+  only the installed version number in its User-Agent; nothing about you, your chats or your
+  data. It downloads nothing and installs nothing. Turn it off in Settings > New versions.
 - **What does use the network, only when you set it up:** the window talks to a local
   service on `127.0.0.1`; linking computers (off by default) talks to the other AI Bridge
   in your local network over an encrypted connection; LM Studio addresses you enter

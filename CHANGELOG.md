@@ -6,6 +6,23 @@ is alpha software; see the [README](README.md). Version numbers between those li
 changes are included in the next listed version. Versions before 2.28.1 were **not
 published**: 2.28.1 was the first version made available to others.
 
+## 2.37.0 - 2026-12-20
+
+Version 2.36.4 was recorded but not published as a separate release.
+
+### Added
+- Notice of a new version: once a day the service asks GitHub for the latest release of
+  AI Bridge-Releases; a newer version shows a bar with a link and a "Hide" button. It can be
+  turned off in Settings > New versions.
+
+### Changed
+- A Codex background follow-up wake says it is the same wake as the queued message.
+- A Codex chat that was opened in its app after the wake gets no background turn (2.36.4).
+
+### Fixed
+- A tool server reply line that is too long ends the call at once (2.36.4).
+- The "restart your app" note clears when the versions match again (2.36.4).
+
 ## 2.36.3 - 2026-12-20
 
 Versions 2.35.0 to 2.36.2 were recorded but not published as separate releases; 2.36.3 is the
