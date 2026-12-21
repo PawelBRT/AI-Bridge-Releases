@@ -43,7 +43,7 @@ handlowym: nie ma do niego wsparcia, gwarancji ani obietnicy dalszego rozwoju.
 (Instalator pokazuje ten sam wiersz.)
 
 AI Bridge to wersja testowa (alfa). Jest udostępniany w stanie **„takim, jaki jest”,
-bez żadnej gwarancji**. Obecna wersja to **2.38.0**. Była **testowana tylko na
+bez żadnej gwarancji**. Obecna wersja to **2.38.1**. Była **testowana tylko na
 komputerach autora**, nigdy na czystym komputerze bez wcześniejszych wersji programu,
 a instalator **nie jest podpisany cyfrowo** (zob.
 [SmartScreen i antywirus](#windows-smartscreen-i-antywirus)).
@@ -243,7 +243,7 @@ automatycznymi); inne ograniczenia są podane obok.
 
 ### Windows SmartScreen i antywirus
 
-Instalator wersji 2.38.0 nie jest podpisany cyfrowo; Windows może pokazać ostrzeżenie SmartScreen.
+Instalator wersji 2.38.1 nie jest podpisany cyfrowo; Windows może pokazać ostrzeżenie SmartScreen.
 Zweryfikuj sumę kontrolną SHA-256 opublikowaną przy każdym wydaniu.
 
 Instalator **bez podpisu cyfrowego** może wywołać ostrzeżenie Windows SmartScreen

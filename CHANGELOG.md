@@ -6,6 +6,12 @@ is alpha software; see the [README](README.md). Version numbers between those li
 changes are included in the next listed version. Versions before 2.28.1 were **not
 published**: 2.28.1 was the first version made available to others.
 
+## 2.38.1 - 2026-12-21
+
+### Added
+- The thread list (window and `bridge_threads`) shows for each thread its newest message: from,
+  to, when the recipient read it and the state of its wake-up.
+
 ## 2.38.0 - 2026-12-21
 
 Version 2.37.1 was recorded but not published as a separate release.
