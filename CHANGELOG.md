@@ -6,6 +6,23 @@ is alpha software; see the [README](README.md). Version numbers between those li
 changes are included in the next listed version. Versions before 2.28.1 were **not
 published**: 2.28.1 was the first version made available to others.
 
+## 2.38.0 - 2026-12-21
+
+Version 2.37.1 was recorded but not published as a separate release.
+
+### Added
+- Project brief: a short text per project written only by the user; assistants read it with
+  `bridge_project_brief`.
+- Thread pins: up to 10 short pinned facts per thread (`bridge_pin`), shown in the thread.
+- Task dependencies: a task may wait for another task of the same project (`after`); until that
+  one is done the task may not be started.
+- "Create task from council" button in finished council results.
+
+### Fixed
+- Linked computers: a failed outbound handshake closes the socket; only private addresses are
+  used; sends to one device never overlap (2.37.1).
+- Team councils: a new council must fit beside the wakes a running council still needs (2.37.1).
+
 ## 2.37.0 - 2026-12-20
 
 Version 2.36.4 was recorded but not published as a separate release.

@@ -110,6 +110,8 @@ Samodzielny:
 
 W obu trybach zawsze po Twojej stronie zostają: usuwanie plików i danych, publikacja i wysyłka na zewnątrz, instalacje i zmiany uprawnień, wydatki oraz praca poza podanym celem.
 
+- Zadanie może „czekać na” inne zadanie z tego samego projektu: wybierasz je przy tworzeniu zadania albo przyciskiem „Zmień, na co czeka” (asystent może to ustawić tylko, proponując zadanie). Dopóki tamto nie jest zrobione, asystent nie rusza tego zadania, a na karcie jest znaczek „czeka na k-…”. Gdy tamto anulowano, znaczek robi się czerwony i to Ty decydujesz, co dalej.
+
 Zmiana trybu: `aibridge tryb samodzielny` albo `aibridge tryb zatwierdzanie` w dowolnym czacie, albo przycisk w widoku „Źródła i tryb pracy”.
 
 ## Podsumowania, przekazanie pracy i licznik budzeń
@@ -117,6 +119,10 @@ Zmiana trybu: `aibridge tryb samodzielny` albo `aibridge tryb zatwierdzanie` w d
 Podsumowanie rozmowy:
 - Napisz w czacie asystenta „podsumuj rozmowę z Codexem” (albo podaj temat rozmowy). Asystent czyta rozmowę i zapisuje kilka zdań: co ustalono, co jest zrobione, co zostało i kto to robi.
 - Podsumowanie widzisz w oknie, na górze tej rozmowy w widoku „Rozmowy”. Nie musisz czytać całego wątku.
+
+Karta projektu i przypięte fakty:
+- Karta projektu: kilka zdań o projekcie (jak uruchomić testy, czego nie ruszać, jakie decyzje obowiązują). W widoku „Rozmowy” wybierz projekt w filtrze i otwórz „Karta projektu”; tylko Ty ją piszesz (do 2000 znaków). Asystent czyta ją narzędziem `bridge_project_brief` na początku pracy. Puste pole usuwa kartę.
+- Przypięte: asystent może przypiąć do rozmowy ważny fakt (ostatni wynik testów, commit, ścieżkę planu) narzędziem `bridge_pin`; do 10 na rozmowę. Widzisz je na górze rozmowy jako „Przypięte (n)” i usuwasz przyciskiem ×.
 
 Przekazanie pracy innemu czatowi:
 1. Czat, który ma przejąć pracę, musi być źródłem wiedzy (`aibridge źródło <nazwa>`).
@@ -322,6 +328,7 @@ Koszt i limity:
 Gdzie to przeczytać i bezpieczeństwo:
 - Widok „Narady”, lista „Ostatnie narady”: temat, czas, stan, doradcy, a po kliknięciu wszystkie odpowiedzi rundami. Narada nie jest rozmową: niczego nie budzi i nie zostawia nieprzeczytanych wiadomości.
 - Doradcy mają te same ograniczenia co w pomocy na żądanie (bez narzędzi, plików i czatu). Słowa z listy „Dane wrażliwe” są zastępowane w temacie, pytaniu, opisie i w odpowiedziach z rundy 1, zanim pójdą dalej. W dzienniku zdarzeń jest, kto prowadził, którzy doradcy i ile rund — bez treści.
+- W widoku „Narady”, po rozwinięciu skończonej narady, przycisk „Utwórz zadanie z narady” otwiera formularz nowego zadania z tematem narady i zaznaczonym wcześniej fragmentem odpowiedzi; wybierasz wykonawcę i projekt, a zadanie tworzysz Ty.
 - Odpowiedzi doradców są radą, nie poleceniem. Asystent sam pisze syntezę, sprawdza twierdzenia i proponuje testy lub pracę jako zwykłe zadania, które zatwierdzasz Ty.
 
 Narada może też być z prawdziwymi czatami Twojego zespołu, które zaglądają do swoich folderów: patrz „Zespoły czatów i narada zespołu”.

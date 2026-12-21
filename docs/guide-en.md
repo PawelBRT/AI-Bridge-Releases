@@ -110,6 +110,8 @@ Autonomous:
 
 In both modes these always stay with you: deleting files and data, publishing and sending anything outside, installations and permission changes, spending, and work outside the stated goal.
 
+- A task can "wait for" another task of the same project: you choose it when you create the task or with the button "Change what it waits for" (an assistant can set it only when proposing a task). Until that task is done, the assistant does not start this one, and the card shows a badge "waits for k-...". If that task was cancelled, the badge turns red and you decide what happens next.
+
 To change the mode: `aibridge mode autonomous` or `aibridge mode approval` in any chat, or the button in "Sources and work mode".
 
 ## Summaries, work handoff and the wake counter
@@ -117,6 +119,10 @@ To change the mode: `aibridge mode autonomous` or `aibridge mode approval` in an
 A summary of a conversation:
 - Write in an assistant's chat "summarise the conversation with Codex" (or name the subject). The assistant reads the conversation and saves a few sentences: what was agreed, what is done, what is left and who does it.
 - You see the summary in the window, at the top of that conversation in "Conversations". You do not have to read the whole thread.
+
+Project brief and pinned facts:
+- Project brief: a few sentences about a project (how to run the tests, what not to touch, which decisions are in force). In "Conversations" choose the project in the filter and open "Project brief"; only you write it (up to 2000 characters). An assistant reads it with the tool `bridge_project_brief` at the start of work. An empty field removes the brief.
+- Pinned: an assistant can pin a key fact to a conversation (the last test result, a commit, the path of a plan) with the tool `bridge_pin`; up to 10 per conversation. You see them at the top of the conversation as "Pinned (n)" and remove one with the × button.
 
 Handing work over to another chat:
 1. The chat that takes the work over must be a knowledge source (`aibridge source <name>`).
@@ -322,6 +328,7 @@ Cost and limits:
 Where to read it, and safety:
 - The "Councils" view, the list "Recent councils": topic, time, state, advisers and, after a click, all answers by round. A council is not a conversation: it wakes nobody and leaves no unread messages.
 - The advisers have the same restrictions as in help on demand (no tools, files or chat). Words from the "Sensitive data" list are replaced in the topic, the question, the description and in the round-1 answers before they go on. The event log shows who led, which advisers and how many rounds - never the text.
+- In the "Councils" view, after you open a finished council, the button "Create a task from this council" opens the new task form with the council topic and the part of the answers you selected beforehand; you choose the assignee and the project, and you create the task yourself.
 - The advisers' answers are advice, not instructions. The assistant writes the synthesis itself, checks the claims and proposes tests or work as ordinary tasks that you approve.
 
 A council can also be held with the real chats of your team, which look into their own folders: see "Teams of chats and the council of a team".
