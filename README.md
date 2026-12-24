@@ -42,7 +42,7 @@ development.
 (The installer shows the same line.)
 
 AI Bridge is alpha (test) software. It is provided **"as is", without any warranty**.
-The current version is **2.38.1**. It has been **tested only on the author's own
+The current version is **2.39.0**. It has been **tested only on the author's own
 computers**, never on a clean computer without earlier versions of the program, and the
 installer is **not code-signed** (see [SmartScreen and antivirus](#windows-smartscreen-and-antivirus)).
 
@@ -231,7 +231,7 @@ other limits are stated next to them.
 
 ### Windows SmartScreen and antivirus
 
-The installer of 2.38.1 is not code-signed; Windows may show a SmartScreen warning. Verify the
+The installer of 2.39.0 is not code-signed; Windows may show a SmartScreen warning. Verify the
 SHA-256 checksum published with each release.
 
 An installer that is **not code-signed** is likely to show Windows SmartScreen
@@ -295,6 +295,12 @@ the release and can lag behind (see [docs/README.md](docs/README.md)).
   (`api.github.com/repos/PawelBRT/AI-Bridge-Releases/releases/latest`). The request carries
   only the installed version number in its User-Agent; nothing about you, your chats or your
   data. It downloads nothing and installs nothing. Turn it off in Settings > New versions.
+- **Usage limits (since 2.39.0, can be turned off).** When Codex is installed, the service starts
+  the Codex program for a moment every 15 minutes and asks it for your 5-hour and weekly limits.
+  Codex gets them from its provider with your sign-in; no model is asked and no chat content is
+  sent. Claude's limits come only from its status line, if you set it up. The percentages and
+  reset times stay in the local database; your assistants can see a limit that is 80% used or
+  more. Turn it off in Settings > Usage limits.
 - **What does use the network, only when you set it up:** the window talks to a local
   service on `127.0.0.1`; linking computers (off by default) talks to the other AI Bridge
   in your local network over an encrypted connection; LM Studio addresses you enter
@@ -302,8 +308,8 @@ the release and can lag behind (see [docs/README.md](docs/README.md)).
   only to `127.0.0.1`; and tool servers you add yourself can do whatever those programs do.
 - **The assistants are separate programs.** Claude, Codex, GitHub Copilot, Antigravity
   (Gemini models, `agy`) and LM Studio have their own accounts, terms and data handling.
-  Messages that pass through AI Bridge reach them. Waking a chat, a help-on-demand question
-  and a council question are carried out by **those programs**, which contact their
+  Messages that pass through AI Bridge reach them. Waking a chat, a help-on-demand question,
+  a council question and reading the Codex limits are carried out by **those programs**, which contact their
   providers on their own; AI Bridge itself adds no outbound connection of that kind and
   cannot control what they send. The words on your sensitive-data list are replaced in
   what AI Bridge passes on, but an assistant still sees everything in its own chat and files.

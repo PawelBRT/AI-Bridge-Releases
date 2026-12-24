@@ -6,6 +6,22 @@ is alpha software; see the [README](README.md). Version numbers between those li
 changes are included in the next listed version. Versions before 2.28.1 were **not
 published**: 2.28.1 was the first version made available to others.
 
+## 2.39.0 - 2026-12-24
+
+Versions 2.38.2 and 2.38.3 were recorded but not published as separate releases.
+
+### Added
+- Usage limits (5-hour and weekly) of Codex and Claude: a bar from 80%, Settings > Usage limits
+  with a switch, and `usage_limits` in `bridge_pairs`. Codex is read every 15 minutes through its
+  own program (on by default); Claude through its status line, which the user sets up
+  (`aibridge limits-line`).
+- A team council tells at the start which chats cannot be woken (`cannot_wake_now`).
+- Messages to everyone show who has confirmed reading them (2.38.2).
+
+### Fixed
+- An assistant could start or finish a task that waits for another one (2.38.3).
+- Unsaved text of the project brief was lost when another thread was selected (2.38.3).
+
 ## 2.38.1 - 2026-12-21
 
 ### Added

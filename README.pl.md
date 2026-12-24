@@ -43,7 +43,7 @@ handlowym: nie ma do niego wsparcia, gwarancji ani obietnicy dalszego rozwoju.
 (Instalator pokazuje ten sam wiersz.)
 
 AI Bridge to wersja testowa (alfa). Jest udostępniany w stanie **„takim, jaki jest”,
-bez żadnej gwarancji**. Obecna wersja to **2.38.1**. Była **testowana tylko na
+bez żadnej gwarancji**. Obecna wersja to **2.39.0**. Była **testowana tylko na
 komputerach autora**, nigdy na czystym komputerze bez wcześniejszych wersji programu,
 a instalator **nie jest podpisany cyfrowo** (zob.
 [SmartScreen i antywirus](#windows-smartscreen-i-antywirus)).
@@ -243,7 +243,7 @@ automatycznymi); inne ograniczenia są podane obok.
 
 ### Windows SmartScreen i antywirus
 
-Instalator wersji 2.38.1 nie jest podpisany cyfrowo; Windows może pokazać ostrzeżenie SmartScreen.
+Instalator wersji 2.39.0 nie jest podpisany cyfrowo; Windows może pokazać ostrzeżenie SmartScreen.
 Zweryfikuj sumę kontrolną SHA-256 opublikowaną przy każdym wydaniu.
 
 Instalator **bez podpisu cyfrowego** może wywołać ostrzeżenie Windows SmartScreen
@@ -309,6 +309,12 @@ Najaktualniejsza jest Pomoc w programie; pliki przewodników zawierają ten sam 
   (`api.github.com/repos/PawelBRT/AI-Bridge-Releases/releases/latest`). Zapytanie niesie tylko
   numer zainstalowanej wersji w nagłówku User-Agent; nic o Tobie, czatach ani danych. Niczego
   nie pobiera ani nie instaluje. Wyłączysz je w Ustawieniach > Nowe wersje.
+- **Limity użycia (od 2.39.0, można wyłączyć).** Gdy Codex jest zainstalowany, usługa co
+  15 minut uruchamia na chwilę program Codex i pyta go o Twój limit 5-godzinny i tygodniowy.
+  Codex pobiera je od swojego dostawcy na Twoim logowaniu; żaden model nie jest pytany i nie jest
+  wysyłana treść czatów. Limity Claude pochodzą tylko z jego paska stanu, jeśli go ustawisz.
+  Procenty i czas odnowienia zostają w lokalnej bazie; asystenci widzą limit wykorzystany w co
+  najmniej 80%. Wyłączysz to w Ustawieniach > Limity użycia.
 - **Co korzysta z sieci, tylko gdy to skonfigurujesz:** okno łączy się z lokalną usługą
   pod `127.0.0.1`; łączenie komputerów (domyślnie wyłączone) łączy się z drugim AI Bridge
   w Twojej sieci lokalnej szyfrowanym połączeniem; adresy LM Studio, które podasz
@@ -317,8 +323,8 @@ Najaktualniejsza jest Pomoc w programie; pliki przewodników zawierają ten sam 
   te programy.
 - **Asystenci to osobne programy.** Claude, Codex, GitHub Copilot, Antigravity (modele Gemini,
   `agy`) i LM Studio mają własne konta, warunki i zasady postępowania z danymi. Wiadomości
-  przechodzące przez AI Bridge do nich trafiają. Budzenie czatu, pytanie do doradcy i pytanie
-  w naradzie wykonują **te programy**, które same łączą się ze swoimi dostawcami; sam
+  przechodzące przez AI Bridge do nich trafiają. Budzenie czatu, pytanie do doradcy, pytanie
+  w naradzie i odczyt limitów Codexa wykonują **te programy**, które same łączą się ze swoimi dostawcami; sam
   AI Bridge nie dodaje własnego połączenia tego rodzaju i nie kontroluje tego, co
   asystenci wysyłają. Słowa z Twojej listy danych wrażliwych są zamieniane w tym, co
   AI Bridge przekazuje dalej, ale asystent i tak widzi wszystko w swoim czacie i swoich
