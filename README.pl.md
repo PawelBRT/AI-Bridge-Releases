@@ -43,7 +43,7 @@ handlowym: nie ma do niego wsparcia, gwarancji ani obietnicy dalszego rozwoju.
 (Instalator pokazuje ten sam wiersz.)
 
 AI Bridge to wersja testowa (alfa). Jest udostępniany w stanie **„takim, jaki jest”,
-bez żadnej gwarancji**. Obecna wersja to **2.39.0**. Była **testowana tylko na
+bez żadnej gwarancji**. Obecna wersja to **2.44.1**. Była **testowana tylko na
 komputerach autora**, nigdy na czystym komputerze bez wcześniejszych wersji programu,
 a instalator **nie jest podpisany cyfrowo** (zob.
 [SmartScreen i antywirus](#windows-smartscreen-i-antywirus)).
@@ -184,6 +184,18 @@ automatycznymi); inne ograniczenia są podane obok.
   same, była używana przez autora w prawdziwej pracy; **wczesne:** większe zespoły i inne
   zestawy asystentów. Czat aplikacji Antigravity odpowiada tylko wtedy, gdy nasłuchuje;
   przed rundą 2 narada czeka do 90 sekund, aż znów zacznie nasłuchiwać.
+- **Tablica zespołu, prowadzący i zlecenia.** Czaty zespołu dzielą się odkryciami i odpowiadają
+  sobie na wspólnej tablicy; budzone są tylko czaty wskazane. Możesz wybrać czat prowadzący, który
+  zleca pracę pozostałym i dostaje wyniki. Używane na komputerach autora z czatami Claude i Codex;
+  **wczesne:** większe zespoły i zlecanie bez Twojej zgody.
+- **Czaty w chmurze i dwa komputery w jednym zespole (wczesne).** Czat Claude Code w chmurze
+  (claude.ai/code) dołącza przez swoje **prywatne** repozytorium GitHub, a czat na połączonym
+  komputerze przez wpisanie tego samego słowa. Zespół z czatami na dwóch komputerach i jednym
+  czatem w chmurze autor wypróbował jednego dnia; zleceń dla takich czatów jeszcze nie potwierdzono.
+- **Wykonawca na API (wczesne, domyślnie wyłączony).** Czat może zlecić Claude większą pracę
+  **płatną z Twojego klucza API Anthropic**, z limitami w USD, które ustawiasz. Pracuje na kopii
+  folderu. Autor wypróbował go na jednym małym zleceniu. Kwoty są szacunkowe: ustaw limit także
+  w konsoli dostawcy.
 - **Brama narzędzi z zatwierdzaniem.** Serwer narzędzi (MCP) dodajesz raz i korzystają z
   niego wszyscy asystenci; każde narzędzie jest „wyłączone”, „pytaj” albo „bez pytania”,
   domyślnie wszystko wyłączone. Wbudowane moduły Hyper-V i VirtualBox.
@@ -243,7 +255,7 @@ automatycznymi); inne ograniczenia są podane obok.
 
 ### Windows SmartScreen i antywirus
 
-Instalator wersji 2.39.0 nie jest podpisany cyfrowo; Windows może pokazać ostrzeżenie SmartScreen.
+Instalator wersji 2.44.1 nie jest podpisany cyfrowo; Windows może pokazać ostrzeżenie SmartScreen.
 Zweryfikuj sumę kontrolną SHA-256 opublikowaną przy każdym wydaniu.
 
 Instalator **bez podpisu cyfrowego** może wywołać ostrzeżenie Windows SmartScreen
@@ -315,6 +327,11 @@ Najaktualniejsza jest Pomoc w programie; pliki przewodników zawierają ten sam 
   wysyłana treść czatów. Limity Claude pochodzą tylko z jego paska stanu, jeśli go ustawisz.
   Procenty i czas odnowienia zostają w lokalnej bazie; asystenci widzą limit wykorzystany w co
   najmniej 80%. Wyłączysz to w Ustawieniach > Limity użycia.
+- **Wykonawca na API (od 2.41, domyślnie wyłączony).** Potrzebne w zleceniu pliki ze skopiowanego
+  folderu są wysyłane do Anthropic z Twoim kluczem API. Klucz jest zaszyfrowany dla Twojego konta Windows.
+- **Czaty w chmurze (od 2.43, tylko dodane przez Ciebie).** Wpisy i zlecenia dla czatu w chmurze wysyła
+  program Claude na Twoim logowaniu, a odpowiedzi AI Bridge czyta programem `git` z osobnej gałęzi
+  prywatnego repozytorium GitHub. Wysłanego tekstu nie da się cofnąć.
 - **Co korzysta z sieci, tylko gdy to skonfigurujesz:** okno łączy się z lokalną usługą
   pod `127.0.0.1`; łączenie komputerów (domyślnie wyłączone) łączy się z drugim AI Bridge
   w Twojej sieci lokalnej szyfrowanym połączeniem; adresy LM Studio, które podasz
@@ -376,7 +393,7 @@ Pomoc jest udzielana w miarę możliwości, a program jest w wersji alfa.
 - Jeszcze niepotwierdzone w prawdziwym użyciu (wczesne): narzędzia w czacie VS Code
   i wysyłanie z edytora, potwierdzanie poleceń, formularz narady w oknie, przejście
   doradcy „auto” do Antigravity, narady z więcej niż dwoma doradcami
-  i z LM Studio, zespoły większe niż dwa czaty, instalacja na czystym komputerze,
+  i z LM Studio, większe zespoły, zlecenia dla czatów w chmurze i na drugim komputerze, większe zlecenia wykonawcy na API, instalacja na czystym komputerze,
   oczekiwanie dłuższe niż 25 minut, narzędzia asystentów lokalnych i kilka serwerów LM Studio.
 - Czaty aplikacji Antigravity są budzone tylko podczas nasłuchu (`aibridge czekaj`); nasłuch
   kończy się po ponownym uruchomieniu Antigravity. To samo polecenie wpisane ponownie

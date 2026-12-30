@@ -1,1 +1,1 @@
-f67ea617b59ea0627e34928cf5b2a9cff63493053a66d6da4170f87a56f323c8  AIBridge-Setup-2.39.0.exe
+7edb01e5f5725efc666cd1f5a2c3bad420e2e8a9729d737b00d9f5188df3d79c  AIBridge-Setup-2.44.1.exe

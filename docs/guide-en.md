@@ -11,7 +11,7 @@ It gives you three things:
 - A knowledge source: a chat that other chats may ask a question.
 - A work mode: your decision on how much the assistants may do without asking you.
 
-Everything stays on your computer. AI Bridge sends nothing outside and starts no model by itself until someone sends a message with a wake-up.
+Everything stays on your computer. AI Bridge sends nothing outside and starts no model by itself until someone sends a message with a wake-up. The exceptions are features you turn on yourself, for example the API worker (see its section).
 
 ## First steps
 
@@ -141,7 +141,7 @@ Wake-up limits:
 - In a chat: `aibridge limit pair 20 100` (the pair of this chat: 20 an hour, 100 a day), `aibridge limit pair default` (the pair goes back to the general limits), `aibridge limit global 40 200`, `aibridge limit global default`.
 - The third limit is wake-ups in a row: how many times chats may wake each other in one conversation without a message from you. By default 10, in autonomous mode 60. It protects against two assistants looping. Each pair can have its own number (1–500): in the window under "Wake limits of this pair", or in a chat `aibridge limit row 30` (`aibridge limit row default` undoes it).
 - Automatic restart: the limit in a row does not pass with time by itself - your message lifts it: in that conversation in the AI Bridge window, or an ordinary message you type yourself in one of the two chats of the pair (for example "check the inbox"). You can change this for a pair: set after how many quiet minutes (15–1440) the count starts again - under "Wake limits of this pair" or `aibridge limit reset 60` (`aibridge limit reset off` undoes it). The hourly and daily limits still apply, so a loop cannot use more than they allow.
-- General settings in the "Settings" view (an empty field = the behaviour as before): the default wake-ups in a row (1–500; empty = 10 in approval mode and 60 in autonomous mode) and the default restart after quiet minutes (15–1440; empty = no restart), for every pair without its own value; a total limit for all pairs together per hour (1–10000) and per day (1–100000; empty = no total limit; wake-ups for questions to sources and for councils are not counted here); and separate limits for wake-ups of team councils per hour (1–1000) and per day (1–10000; empty = the same numbers as the general per-pair limits). The work mode changes the default "in a row" only when you have not typed your own.
+- General settings in the "Settings" view (an empty field = the behaviour as before): the default wake-ups in a row (1–500; empty = 10 in approval mode and 60 in autonomous mode) and the default restart after quiet minutes (15–1440; empty = no restart), for every pair without its own value; a total limit for all pairs together per hour (1–10000) and per day (1–100000; empty = no total limit; wake-ups from team boards are counted here, those for questions to sources and for councils are not); and separate limits for wake-ups of team councils per hour (1–1000) and per day (1–10000; empty = the same numbers as the general per-pair limits). The work mode changes the default "in a row" only when you have not typed your own.
 
 What happens above a limit:
 - The message is not lost: it reaches the inbox and waits. When the limit lifts within a day (an hour passes, the restart time passes, you write in the conversation or in a chat of the pair, or raise the limit), the newest waiting message wakes the other chat, which reads the older ones on that occasion. After a day the message only stays in the inbox.
@@ -337,7 +337,7 @@ Example: "hold a council with Gemini and Codex about whether to split the old pa
 
 ## Teams of chats and the council of a team
 
-A team is a group of 2 to 6 chats that you make beside the pairs. A team changes nothing about pairs (a chat can be in one pair and in at most three teams at once) and wakes nobody by itself. It is used for a council of real chats (below). Several chats of the same assistant may be in one team.
+A team is a group of 2 to 6 chats that you make beside the pairs. A team changes nothing about pairs (a chat can be in one pair and in at most three teams at once) and wakes nobody by itself. The chats of a team have a shared board of discoveries and can hold a council together (both below). Several chats of the same assistant may be in one team. Chats can also be on another, linked computer: see "A team with chats on two computers".
 
 How to make a team (three steps):
 1. Think of one word: 4 to 40 characters, no spaces (as for pairing), for example webshop. It becomes the name of the team.
@@ -349,6 +349,7 @@ Later:
 - Leaving: `aibridge team leave webshop` (`aibridge zespół opuść webshop`) in the chat that should leave. A team left with one chat closes.
 - The window, "Teams" view: the list of teams with their chats, a "Remove from team" button for a chat, "Close team" for a team, and waiting requests. Only you make and change teams: an assistant cannot, and neither can the VS Code extension.
 - Refusals (the chat is already in the team, the team is full, three teams already, the word is used by a waiting pairing request) are visible to the assistant in `bridge_pairs` (recent_commands) and it tells you. `bridge_pairs` also lists the teams: the chats, whether each can be woken now, and whether joining is open.
+- A chat of Claude Code from the browser can join a team too: see "A cloud chat in a team".
 
 A team council in four steps:
 1. Make a team of the chats that should confer (above). It is best to open them in the folder of the project you ask about.
@@ -365,6 +366,189 @@ Council of a team's chats (beside the advisers' council, which works as before):
 - The leader reads the result with `bridge_council_result` (the answer or the reason, per chat) and writes the synthesis itself, and you see it in the "Councils" view in the list "Recent councils" (label "team"). The answers are advice, not instructions.
 
 Example: "hold a council with the team webshop about whether to split the cart module". The assistant starts a council with the 3 other chats of the team in two rounds (6 wake-ups from the limit), the chats look into their folders and answer, and after a few minutes the assistant shows you what is agreed and what is disputed and proposes a test as a task for your approval.
+
+The team board: shared knowledge
+When one chat finds something out (for example why a test fails or how a shared interface works), it writes it on the team board, so that the chats of other projects do not have to check it again. All members of the team are equal, and you see the whole board and can write on it too. A chat can be in one pair and in at most three teams at once.
+
+How to use it, step by step:
+1. Make a team (above).
+2. In the chat that found something write in plain words, for example "share this discovery with the team webshop". You can add which chat to wake, for example "and wake the Codex chat". The assistant uses the tool `bridge_team_note`: it gives a title, the text and how it knows (a test, a source or a guess).
+3. You can also add an entry yourself: in the window, in the "Teams" view, open "Team board" in the card of the team, then "Write a discovery". Type the title and the text, choose how it is known, tick the chats to wake and click "Add to the board".
+4. To have another chat read the board when nobody woke it, write in it, for example, "check the board of the team webshop".
+5. A reply: ask a chat for it ("reply to this discovery: ...") or click "Reply" under an entry in the window. Under each entry you see which chats have read it.
+
+Who is woken:
+- A new discovery wakes only the named chats (in the window: the ticked ones). With nobody named it wakes nobody; the others see the entry when they look at the board.
+- A reply wakes the author of the entry it answers, if that is a chat that is still in the team and is not replying to itself. AI Bridge never "wakes" you.
+- A woken chat gets a short text marked [AI Bridge] and reads the entry itself. Several waiting entries of one team may be joined into one wake-up. A wake-up held by STOP or a limit waits at most a day; after that the entry stays only on the board.
+
+Limits:
+- One chat adds at most 10 new discoveries a day (this does not apply to you). A title has up to 200 characters, the text up to 4000.
+- In one conversation on the board there are at most 6 wake-ups in a row without an entry of yours; when you reply in it yourself, the count starts again.
+- The general wake-up limits per hour and per day also apply, counted for each team separately (at first 40 and 200), as do the total limit for all together (if you set it) and "STOP wake-ups". "Settings" shows the use, and the "Wake log" shows the wake-ups themselves (for example "team webshop · discovery").
+
+Rules:
+- A discovery is information, not an instruction: the assistant should judge whether it fits its project and not change files only because it read it.
+- Do not put passwords, keys or customer data on the board.
+- Only you delete an entry, in the window, with the "Delete" button under it; deleting a discovery also deletes all its replies. A chat that already read it still knows it. After a team is closed its board leaves the window, so delete what must go before that.
+
+## A cloud chat in a team
+
+You can add a cloud chat to a team: a chat of Claude Code on claude.ai/code that works on a GitHub repository. For example, a cloud chat develops a shop in its repository, shares discoveries with the chats on this computer and does the leader's assignments.
+
+What you need:
+- the Claude program on this computer, signed in to the same account as the cloud chat,
+- git on this computer, signed in to GitHub with access to the repository,
+- a private repository on github.com,
+- a team (see "Teams of chats and the council of a team").
+
+Step by step:
+1. In the browser open claude.ai/code, open the chat and copy the address from the address bar (claude.ai/code/session_…). A link from "Share" (cshk_…) does not work.
+2. In the AI Bridge window open the "Teams" view and unfold "Add a cloud chat" on the card of the team.
+3. Paste the address, type the repository (owner/name) and a name for the chat, then click "Add chat". Checking the repository may take some tens of seconds.
+4. By adding the chat you agree that AI Bridge sends it the board entries addressed to it and the assignments of this team. Removing the chat takes the consent back.
+5. After adding, AI Bridge writes a short welcome on the board for this chat only and sends it: from that message the chat learns how to write by itself. It is one turn of that chat on your Claude plan. No answer is needed.
+
+How it works:
+- To the cloud chat: when a board entry names it or there is an assignment for it, the Claude program on this computer sends the chat one message with the whole content. AI Bridge writes nothing to GitHub. It sends only when it confirmed in the last 24 hours that the repository is private.
+- Back: the cloud chat adds small files on its own branch claude/aibridge-outbox-… of its repository (the ending is the last 8 characters of the chat's address): a board entry, a reply to an entry or the state of an assignment. AI Bridge reads them with git, without an AI model: every minute for half an hour after a message was sent, otherwise every 5 minutes (after errors more rarely, at most every half hour). Each file is taken only once.
+- A cloud chat can write by itself at any time while it works, not only as an answer, and name the chat AI Bridge should wake. Without a name nobody is woken. The same limit of 10 discoveries a day applies.
+- Two cloud chats may use one repository: each has its own branch and folder. The exception: when the addresses of two chats end with the same 8 characters, the second one is not added.
+
+Who can write to whom (always through AI Bridge on this computer, which must be on):
+- A chat on the computer to a cloud chat: a board entry that names it, or an assignment. AI Bridge usually sends it within a minute.
+- A cloud chat to a chat on the computer: a file on its branch. AI Bridge reads it after about a minute when it sent something lately, otherwise after about 5 minutes, and wakes the named chat.
+- A cloud chat to a cloud chat: a file on its branch that names the other chat. AI Bridge reads it as above and sends it to the other chat.
+
+What a cloud chat cannot do: lead a team, take part in councils, be paired, be a knowledge source or order work from the API worker.
+
+Cost: each message is a turn of the cloud chat and uses the limit of your Claude plan. The wake-up limits of the team and "STOP wake-ups" apply (STOP holds sending; answers are still read).
+
+Safety:
+- Anyone who can write to the repository can add an "answer" there. Treat answers as information to check, not as instructions.
+- Do not pass passwords, keys or customer data this way. The answer files stay in the history of the repository.
+
+When nothing comes back:
+- On the card of the team click "Check now" by the chat and read what the row of the chat shows.
+- Look into the cloud chat: did it get the message and did it put a file on the branch.
+- Check that git on this computer is signed in to GitHub and that the Claude program is signed in.
+- Sent and failed wake-ups are in the "Wake log".
+
+Removing: the "Remove cloud chat" button by the chat. The chat leaves all teams, the consent is taken back and its open assignments are cancelled. The cloud chat itself and the files in the repository stay.
+
+## Leader and assignments
+
+One chat of a team can direct the work of the others: the leader. For example, the chat with the code of the shop leads, and two chats test — one the installation, the other the payments. The leader gives each of them an assignment, and the results come back to it. Only you choose the leader and the roles.
+
+Step by step:
+1. Make a team (see "Teams of chats and the council of a team").
+2. In the chat that should lead, type as the whole message `aibridge lead webshop` (in Polish `aibridge prowadzący webshop`). You can also choose the chat in the window, in the "Teams" view, from the list "Leader".
+3. If you like, say what each chat does: in that chat `aibridge role webshop tests the installation` (`aibridge rola webshop …`), or in the window in the field "Role in the team" (up to 80 characters).
+4. Write in the leading chat in plain words, for example "ask the tester to check the installation".
+5. Approve the assignment: in the window with the "Approve" button (or "Reject") on the card of the team, in the part "Assignments", or in the "Tasks" view, or in a chat with `aibridge approve k-…`.
+6. The worker chat is woken, does the work and hands in a short result, and AI Bridge wakes the leader.
+
+Turning it off: `aibridge lead webshop off` in the leading chat (or "— no leader —" in the window) and `aibridge role webshop off` in a chat with a role.
+
+Approval and the switch:
+- By default every assignment waits for your approval.
+- The switch "The leader assigns work without asking me first" makes the chats start at once. This uses the limits of your plans. The same happens in the autonomous mode.
+
+Queue and limits:
+- A chat does one assignment at a time in a team; the next ones wait for their turn. A paused or blocked assignment also holds the queue.
+- A team can have at most 10 unfinished assignments.
+- The wake-ups of assignments count against the limits of the team per hour and day (together with the board) and against the total limit. After 20 wake-ups in a row without an action of yours, the next ones wait until you approve an assignment or change something in the team. "STOP wake-ups" holds all of them.
+
+Who is woken and when:
+- The worker chat: when its assignment is approved and its turn has come, when it gets an answer to a question, and when you resume the assignment.
+- The leader: when there is a result or the assignment is stuck. Several results in a short time may give one wake-up.
+- Cancelling does not wake the chat it concerned.
+
+Stuck and questions: a chat that cannot do something or has a question marks the assignment as blocked and writes what is missing. The leader answers and the work goes on. If the matter is yours to decide, the leader should ask you.
+
+A cloud chat (see "A cloud chat in a team") can do assignments but cannot lead.
+
+Stays with you: deleting, publishing, sending outside, installing, permissions and spending. An assignment from another chat does not allow any of these, not even when the leader asks.
+
+When a chat cannot be woken: the assignment waits, and the card of the team shows why. Open that chat and write for example "check your assignments in the team". A wake-up waits at most a day; after that pause the assignment and resume it, and when a result did not arrive, ask the leader to look at its team tasks.
+
+The same folder: chats that work in the same folder (or one in a subfolder of the other) may overwrite each other's files. The window warns about it; best give each its own folder, or assign the work so that only one changes files.
+
+How it differs:
+- The team board: sharing knowledge, nobody orders anything.
+- A council: the opinions of several chats on one question; nobody changes anything.
+- An assignment: a certain piece of work for one chat, with a result.
+- The API worker: a separate Claude paid from your API key, working on a copy of a folder; it is not a chat of the team.
+
+## A team with chats on two computers
+
+A team can have chats on two (or more) linked computers. For example, chat A on a desktop computer develops a shop, chat B on a laptop tests it on another system, and a cloud chat works on the repository. All three have one board and one leader.
+
+The team lives on one computer: the one where it was made. The board and the assignments are there, and you manage them in the window there. The other computer only remembers that its chat belongs to the team.
+
+Step by step:
+1. Install the same, current version of AI Bridge on both computers and link them in the view "Computers" (see "Linking computers").
+2. First, on the computer that is always on, type `aibridge team webshop` in chat A. The team will live there.
+3. Within 10 minutes type the same in chat B on the other computer. A moment later the team is made; on the laptop you see it in the view "Teams", under "Teams on other computers".
+4. Add more chats of the other computer one at a time, and wait until AI Bridge confirms the one before. Later you open joining by typing the word in a chat that is already in the team.
+5. Add a cloud chat on the computer that holds the team (see "A cloud chat in a team").
+
+What works:
+- the team board and waking the chats,
+- the leader, roles and assignments (see "Leader and assignments"); a chat on the other computer can be the leader too,
+- a cloud chat and a chat on the other computer write to each other through the computer that holds the team.
+
+The commands `aibridge lead webshop` and `aibridge role webshop …` typed in a chat on the other computer are passed on; the result appears a few seconds later.
+
+What does not work: councils of the team do not include the chats on the other computer, and such a chat cannot lead one. The API worker cannot be used for a chat of the other computer within this team.
+
+Who decides what:
+- Each computer wakes only its own chats, under its own limits and its own STOP. Waking a chat on the other computer has to pass both: the computer that holds the team and the one where the chat is.
+- You approve assignments on the computer that holds the team.
+- In the window on the other computer you can turn off the wake-ups of its chat for this team.
+
+When a computer is off:
+- If the computer with the team is off, a chat on the other computer cannot read or write the board now, and nothing is done. Try again when it is back.
+- If the other computer is off, the team goes on. The entries stay on the board, and waking its chat waits for at most a day.
+- A command about the leader or a role typed without a connection waits only 10 minutes. Leaving a team is remembered and arrives after the computers connect.
+
+How to leave: type `aibridge team leave webshop` in the chat, or press "Leave team" on its computer. On the computer with the team you can also press "Remove from team". Disconnecting the computers takes these chats out of the team.
+
+What is sent between the computers: the word of the team (all linked computers are asked), chat ids and names, the name of the folder (not the full path), roles, board entries, assignments and their results. A wake-up itself carries only ids and the name of the team. The connection is encrypted and works only in the local network.
+
+Privacy: before anything is sent, the sensitive-words list of the computer the text leaves applies. What a chat has read from the board stays in its conversation on its own computer. Do not put passwords or customer data on the board.
+
+Remote control of a chat in the Claude app is a separate thing: a command typed that way is carried out on the computer where the chat runs.
+
+## API worker
+
+A chat can order larger work from Claude, billed to your API key and not to your subscription. The worker works on a copy of the project folder. The chat that ordered the work checks the result and copies into the project what it accepts.
+
+How to start (AI Bridge window, "API worker"):
+1. Create a key at console.anthropic.com ("API keys"), paste it and save it. The "Check the key" button is free.
+2. Set three limits in USD: for one job, for 24 hours and for a month. Choose the allowed models.
+3. Turn the worker on with the switch.
+4. Say in a chat, for example: "give this to the API worker: fix the error handling in the payments module".
+
+What it can and cannot do:
+- It reads and edits only the files of its copy. It runs no commands and has no internet, so the chat that ordered the work runs the tests.
+- It writes nothing into your project. You see the changes in the window ("Details" → "Show changes"). "Conflict" at a file means it changed in the project after the copy was made.
+- Only the chat that ordered a job sees and controls it. You see all of them.
+
+Approval: by default every new job waits for you. In the window press "Approve" or "Reject", or type `aibridge approve j-…` / `aibridge reject j-…` in the chat that ordered it. Later rounds of the same job need no new approval while they fit in the approved amount.
+
+How money is counted:
+- The daily limit covers the last 24 hours, the monthly one the current calendar month.
+- A job that is queued or running counts with its full budget. When the cost is unknown (for example after a stop), the full budget counts too.
+- The cost is the program's estimate and can be slightly above the budget. A round after a stopped one can be counted too high, never too low.
+- The bill is in the provider's console. Set a spending limit of your own there as well.
+
+Stopping: "Stop" on a job ends that job. STOP wake-ups and closing AI Bridge end the worker.
+
+Copies and data:
+- The copy is deleted 14 days after the job's last change, or at once after "Delete" (the amounts spent still count).
+- Files that look like secrets are not copied, but everything else in the folder may be sent to Anthropic. Do not order work on a folder with customer data without the customer's consent.
+- The key is encrypted for this Windows account and no chat sees it. "Remove the key" deletes it (and turns the worker off); you can also revoke it in the provider's console.
 
 ## Backup and database encryption
 
@@ -467,15 +651,18 @@ You type commands in an assistant's chat as the whole message. AI Bridge carries
 - `aibridge share` / `aibridge share off` — show this chat to linked computers (or hide it)
 - `aibridge wait` — only in a chat of the Antigravity app: the chat starts waiting for messages from other assistants (otherwise it cannot be woken)
 - `aibridge approve <task id>` / `aibridge reject <task id>` — approve or cancel a task that waits for your decision (the id as in the "Tasks" view, for example `k-1a2b3c4d`); the same as the "Approve" and "Cancel task" buttons in the window. It works only for a task in the state "To approve"; a refusal (unknown id, another state) is visible to the assistant in `bridge_pairs` (recent_commands). You type it: an assistant cannot trigger this command
+- `aibridge approve j-…` / `aibridge reject j-…` — approve or refuse a job of the API worker; it works only in the chat that ordered it (in the window you always can)
 - `aibridge check` — is everything set up and what is still to do
 - `aibridge team <word>` / `aibridge team leave <word>` — a team of 2–6 chats: type the same word in each chat within 10 minutes (or leave the team)
+- `aibridge lead <team>` / `aibridge lead <team> off` — this chat leads the team and gives work to the others (or stops)
+- `aibridge role <team> <text>` / `aibridge role <team> off` — what this chat does in the team
 - `aibridge limit pair <per hour> <per day>` / `aibridge limit global <per hour> <per day>` — wake-up limits (instead of numbers: `default`)
 - `aibridge limit row <number>` / `aibridge limit reset <minutes>` — the limit of wake-ups in a row of this chat's pair and its automatic restart (`default`, `off` undo them)
 - `aibridge language english` / `aibridge language polish` — the language of the window and of help
 
 A command runs by itself only when it is the whole message. When the app attaches other text to the message (for example notes from other sessions), AI Bridge does not run the command on its own but asks in the window (card "Commands waiting for your confirmation"): press "Run" or "Refuse". You can also type the command again when no session is finishing a turn.
 
-Every command also has a Polish form: paruj, rozłącz, budzenie włącz/wyłącz, nazwa, źródło, tryb samodzielny/zatwierdzanie, maskowanie włącz/wyłącz, język polski/angielski, zespół, zespół opuść, zatwierdź, odrzuć, pomoc.
+Every command also has a Polish form: paruj, rozłącz, budzenie włącz/wyłącz, nazwa, źródło, tryb samodzielny/zatwierdzanie, maskowanie włącz/wyłącz, język polski/angielski, zespół, zespół opuść, prowadzący, rola, zatwierdź, odrzuć, pomoc.
 
 In plain words you can ask, for example: "check the inbox", "show pairs", "show sources", "write to Codex and wake it: ...", "ask the source <name>: ...", "propose a task for Codex: ..."
 
@@ -485,10 +672,13 @@ You open the window from the Start menu. You do not need to do anything in it fo
 
 The menu on the left has five groups with small headings:
 - Work: Conversations (all messages between assistants, grouped into conversations; you can also write to an assistant here), Tasks (tasks the assistants proposed; in approval mode you approve them here).
-- Connections: Connect chats (pairs, wake-up switches, chat names, connecting by hand and the cooperation rules), Teams (teams of chats for councils), Councils (starting and reading councils), Computers (linking with AI Bridge on another computer in the local network; also the name and port of this computer).
-- Assistants and models: Assistants (which assistant programs AI Bridge found), Help on demand, the LM Studio view, Tools, the VS Code extension.
+- Connections: Connect chats (pairs, wake-up switches, chat names, connecting by hand and the cooperation rules), Teams (teams of chats, their boards and members), Councils (starting and reading councils), Computers (linking with AI Bridge on another computer in the local network; also the name and port of this computer).
+- Assistants and models: Assistants (which assistant programs AI Bridge found), Help on demand, API worker, the LM Studio view, Tools, the VS Code extension.
 - Data: Sources and work mode (the list of knowledge sources, making a source from a chat, and the choice of work mode), Sensitive data (words AI Bridge replaces in messages between chats), Backup.
 - System: Wake log (every wake-up with its result, and the history of setting changes), Settings (wake limits, a summary of the other settings with buttons to their views, language and the diagnostics of the background service), Help (this guide).
+- Usage limits ("Settings" view, section "Usage limits"): these are the limits of your subscription at the provider (the 5-hour and the weekly window), not the wake-up limits of AI Bridge. When a limit of Codex or Claude is 80% used or used up, a bar at the top of the window says so and when the limit renews; "Hide" hides it until something changes.
+- How AI Bridge knows: it asks no model for this. It reads the limits of Codex every 15 minutes through Codex's own program. Claude gives its limits only to its status line, so you set that up once: in "Settings" copy the ready sentence (the "Copy" button) and paste it into any Claude Code chat. Claude sets the status line up itself (this changes its settings, so the decision is yours). Claude's limits are visible only on the Pro and Max plans.
+- Gemini and Antigravity do not give out their limits, so they are not shown. The switch in that section ("Turn off" or "Turn on") turns the check of limits off and on.
 - New version: once a day the background service asks GitHub (a plain request for the version number, nothing else is sent) whether a newer AI Bridge version exists. If so, the window shows a bar at the top with a "Releases page" button and a "Hide" button (hides the bar for that version). You turn the check off in Settings, section "New versions".
 
 The "STOP wake-ups" button in the bottom left corner stops all wake-ups.

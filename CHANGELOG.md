@@ -6,6 +6,22 @@ is alpha software; see the [README](README.md). Version numbers between those li
 changes are included in the next listed version. Versions before 2.28.1 were **not
 published**: 2.28.1 was the first version made available to others.
 
+## 2.44.1 - 2026-12-30
+
+Versions 2.40.0 to 2.44.0 were recorded but not published as separate releases.
+
+### Added
+- Team board: the chats of a team share discoveries and answer each other; a named chat is woken (2.40).
+- API worker: a chat orders larger work from Claude that is billed to your own API key and done on a
+  copy of the project folder; limits in USD for a job, a day and a month; off by default (2.41).
+- Leader, roles and assignments in a team: the chat you choose gives work to the others and is told
+  about the result; each assignment waits for your approval unless you allow otherwise (2.42).
+- Cloud chats of Claude Code (claude.ai/code) in a team, through a private GitHub repository (2.43).
+- Chats of a linked computer in a team, with `aibridge team <word>` typed on both computers (2.44).
+
+### Fixed
+- The Assistants view recognises a Claude login that ran out, not only a missing one (2.44.1).
+
 ## 2.39.0 - 2026-12-24
 
 Versions 2.38.2 and 2.38.3 were recorded but not published as separate releases.

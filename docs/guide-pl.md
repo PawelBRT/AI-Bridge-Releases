@@ -11,7 +11,7 @@ Daje trzy rzeczy:
 - Źródło wiedzy: czat, który inne czaty mogą o coś zapytać.
 - Tryb pracy: Twoja decyzja, ile asystenci mogą zrobić bez pytania Ciebie.
 
-Wszystko zostaje na Twoim komputerze. AI Bridge niczego nie wysyła na zewnątrz i sam nie uruchamia żadnego modelu, dopóki nikt nie wyśle wiadomości z budzeniem.
+Wszystko zostaje na Twoim komputerze. AI Bridge niczego nie wysyła na zewnątrz i sam nie uruchamia żadnego modelu, dopóki nikt nie wyśle wiadomości z budzeniem. Wyjątkiem są funkcje, które sam włączasz, na przykład Wykonawca na API (patrz jego rozdział).
 
 ## Pierwsze kroki
 
@@ -141,7 +141,7 @@ Limity budzeń:
 - W czacie: `aibridge limit pary 20 100` (para tego czatu: 20 na godzinę, 100 na dobę), `aibridge limit pary domyślny` (para wraca do limitów ogólnych), `aibridge limit ogólny 40 200`, `aibridge limit ogólny domyślny`.
 - Trzeci limit to budzenia z rzędu: ile razy czaty mogą budzić się nawzajem w jednej rozmowie bez Twojej wiadomości. Domyślnie 10, w trybie samodzielnym 60. Chroni przed pętlą dwóch asystentów. Każda para może mieć własną liczbę (1–500): w oknie w „Limity budzeń tej pary” albo w czacie `aibridge limit z rzędu 30` (`aibridge limit z rzędu domyślny` cofa).
 - Samoczynne wznawianie: limit z rzędu sam nie mija z czasem — odblokowuje go Twoja wiadomość: w tej rozmowie w oknie AI Bridge albo zwykła wiadomość, którą sam wpiszesz w jednym z dwóch czatów pary (np. „sprawdź skrzynkę”). Możesz to zmienić dla pary: ustaw, po ilu minutach ciszy (15–1440) licznik ma wystartować od nowa — w „Limity budzeń tej pary” albo `aibridge limit reset 60` (`aibridge limit reset wyłącz` cofa). Limity na godzinę i na dobę obowiązują nadal, więc pętla nie zużyje więcej niż one pozwalają.
-- Ustawienia ogólne w widoku „Ustawienia” (puste pole = zachowanie jak dotąd): domyślna liczba budzeń z rzędu (1–500; puste = 10 w trybie z zatwierdzaniem i 60 w samodzielnym) i domyślne wznawianie po minutach ciszy (15–1440; puste = bez wznawiania) — dla każdej pary bez własnej wartości; łączny limit dla wszystkich par razem na godzinę (1–10000) i na dobę (1–100000; puste = bez łącznego limitu; budzenia z pytań do źródeł i z narad nie liczą się tu); osobne limity budzeń narad zespołów na godzinę (1–1000) i na dobę (1–10000; puste = te same liczby co ogólne limity dla pary). Tryb pracy zmienia domyślną liczbę „z rzędu” tylko wtedy, gdy nie wpisano własnej.
+- Ustawienia ogólne w widoku „Ustawienia” (puste pole = zachowanie jak dotąd): domyślna liczba budzeń z rzędu (1–500; puste = 10 w trybie z zatwierdzaniem i 60 w samodzielnym) i domyślne wznawianie po minutach ciszy (15–1440; puste = bez wznawiania) — dla każdej pary bez własnej wartości; łączny limit dla wszystkich par razem na godzinę (1–10000) i na dobę (1–100000; puste = bez łącznego limitu; budzenia z tablic zespołów liczą się tu, a z pytań do źródeł i z narad nie); osobne limity budzeń narad zespołów na godzinę (1–1000) i na dobę (1–10000; puste = te same liczby co ogólne limity dla pary). Tryb pracy zmienia domyślną liczbę „z rzędu” tylko wtedy, gdy nie wpisano własnej.
 
 Co się dzieje po przekroczeniu limitu:
 - Wiadomość nie ginie: trafia do skrzynki i czeka. Gdy limit puści w ciągu doby (minie godzina, minie czas wznawiania, napiszesz w rozmowie lub w czacie pary albo podniesiesz limit), najnowsza czekająca wiadomość obudzi drugi czat, a starsze przeczyta on przy okazji. Po dobie wiadomość zostaje już tylko w skrzynce.
@@ -337,7 +337,7 @@ Przykład: „zrób naradę z Gemini i Codexem o tym, czy podzielić stary modu�
 
 ## Zespoły czatów i narada zespołu
 
-Zespół to grupa od 2 do 6 czatów, którą tworzysz obok par. Zespół niczego nie zmienia w parach (czat może być w jednej parze i w najwyżej trzech zespołach naraz) i sam nikogo nie budzi. Służy do narady prawdziwych czatów (niżej). W jednym zespole może być kilka czatów tego samego asystenta.
+Zespół to grupa od 2 do 6 czatów, którą tworzysz obok par. Zespół niczego nie zmienia w parach (czat może być w jednej parze i w najwyżej trzech zespołach naraz) i sam nikogo nie budzi. Czaty zespołu mają wspólną tablicę z odkryciami i mogą razem prowadzić naradę (oba niżej). W jednym zespole może być kilka czatów tego samego asystenta. Czaty mogą być też na innym, połączonym komputerze: patrz „Zespół z czatami na dwóch komputerach”.
 
 Jak zrobić zespół (trzy kroki):
 1. Wymyśl jedno słowo: od 4 do 40 znaków, bez spacji (jak przy parowaniu), np. webshop. Będzie nazwą zespołu.
@@ -349,6 +349,7 @@ Później:
 - Wyjście: `aibridge zespół opuść webshop` (`aibridge team leave webshop`) w czacie, który ma wyjść. Zespół, w którym zostaje jeden czat, zamyka się.
 - Okno, widok „Zespoły”: lista zespołów z czatami, przycisk „Usuń z zespołu” przy czacie, „Zamknij zespół” przy zespole i czekające prośby. Zespoły tworzysz i zmieniasz tylko Ty: asystent nie może, wtyczka VS Code też nie.
 - Odmowy (czat już jest w zespole, zespół pełny, trzy zespoły, słowo zajęte przez czekającą prośbę o parę) asystent widzi w `bridge_pairs` (recent_commands) i powie Ci. `bridge_pairs` pokazuje też zespoły: czaty, to, czy każdy da się teraz obudzić, i czy dołączanie jest otwarte.
+- Do zespołu można też dodać czat Claude Code z przeglądarki: patrz „Czat w chmurze w zespole”.
 
 Narada zespołu w czterech krokach:
 1. Zrób zespół z czatów, które mają się naradzić (wyżej). Najlepiej otwórz je w folderze projektu, o który pytasz.
@@ -365,6 +366,189 @@ Narada czatów zespołu (obok narady doradców, która działa po staremu):
 - Wynik prowadzący czyta przez `bridge_council_result` (odpowiedź albo powód osobno dla każdego czatu) i sam pisze syntezę, a Ty widzisz go w widoku „Narady” na liście „Ostatnie narady” (etykieta „zespół”). Odpowiedzi są radą, nie poleceniem.
 
 Przykład: „zrób naradę z zespołem webshop o tym, czy podzielić moduł koszyka”. Asystent startuje naradę z 3 pozostałymi czatami zespołu w dwóch rundach (6 obudzeń z limitu), czaty zaglądają do swoich folderów i odpowiadają, a po kilku minutach asystent pokazuje Ci, co jest zgodne i sporne, i proponuje test jako zadanie do zatwierdzenia.
+
+Tablica zespołu: wspólna wiedza
+Gdy jeden czat coś odkryje (np. dlaczego test pada albo jak działa wspólny interfejs), zapisuje to na tablicy zespołu, żeby czaty od innych projektów nie sprawdzały tego od nowa. Wszyscy w zespole są równi, a Ty widzisz całą tablicę i też możesz na niej pisać. Czat może być naraz w jednej parze i w najwyżej trzech zespołach.
+
+Jak z niej korzystać, krok po kroku:
+1. Zrób zespół (wyżej).
+2. W czacie, który coś odkrył, napisz zwykłymi słowami, np. „podziel się tym odkryciem z zespołem webshop”. Możesz dodać, który czat obudzić, np. „i obudź czat Codexa”. Asystent użyje narzędzia `bridge_team_note`: poda tytuł, treść i skąd to wie (test, źródło albo przypuszczenie).
+3. Możesz też dodać wpis sam: w oknie, w widoku „Zespoły”, otwórz w karcie zespołu „Tablica zespołu”, potem „Napisz odkrycie”. Wpisz tytuł i treść, wybierz, skąd to wiadomo, zaznacz czaty do obudzenia i kliknij „Dodaj na tablicę”.
+4. Żeby inny czat przeczytał tablicę, gdy go nikt nie obudził, napisz w nim np. „sprawdź tablicę zespołu webshop”.
+5. Odpowiedź: poproś o nią czat („odpowiedz na to odkrycie: ...”) albo kliknij w oknie „Odpowiedz” pod wpisem. Pod każdym wpisem widać, które czaty go przeczytały.
+
+Kto jest budzony:
+- Nowe odkrycie budzi tylko wskazane czaty (w oknie: zaznaczone). Bez wskazania nie budzi nikogo; pozostali zobaczą wpis, gdy zajrzą na tablicę.
+- Odpowiedź budzi autora wpisu, na który odpowiada, o ile to czat, który nadal jest w zespole i nie odpowiada sam sobie. AI Bridge nigdy nie „budzi” Ciebie.
+- Obudzony czat dostaje krótki tekst z oznaczeniem [AI Bridge] i sam czyta wpis. Kilka czekających wpisów jednego zespołu może połączyć się w jedno budzenie. Budzenie wstrzymane przez STOP albo limit czeka najwyżej dobę, potem wpis zostaje już tylko na tablicy.
+
+Limity:
+- Jeden czat dodaje najwyżej 10 nowych odkryć na dobę (Ciebie to nie dotyczy). Tytuł ma do 200 znaków, treść do 4000.
+- W jednej rozmowie na tablicy jest najwyżej 6 budzeń z rzędu bez Twojego wpisu; gdy sam w niej odpowiesz, liczenie zaczyna się od nowa.
+- Działają też ogólne limity budzeń na godzinę i na dobę, liczone osobno dla każdego zespołu (początkowo 40 i 200), łączny limit dla wszystkich (jeśli go ustawiono) i „STOP budzenia”. Zużycie widać w „Ustawieniach”, a same budzenia w „Dzienniku budzeń” (np. „zespół webshop · odkrycie”).
+
+Zasady:
+- Odkrycie to informacja, nie polecenie: asystent ma ocenić, czy pasuje do jego projektu, i nie zmieniać plików tylko dlatego, że je przeczytał.
+- Nie wpisuj na tablicę haseł, kluczy ani danych klientów.
+- Wpis usuwasz tylko Ty, w oknie, przyciskiem „Usuń” pod wpisem; usunięcie odkrycia usuwa też wszystkie odpowiedzi. Czat, który już to przeczytał, nadal to zna. Po zamknięciu zespołu jego tablica znika z okna, więc to, co ma zniknąć, usuń wcześniej.
+
+## Czat w chmurze w zespole
+
+Do zespołu możesz dodać czat w chmurze: czat Claude Code na stronie claude.ai/code, który pracuje na repozytorium w GitHubie. Przykład: czat w chmurze rozwija sklep w swoim repozytorium, dzieli się odkryciami z czatami na tym komputerze i wykonuje zlecenia prowadzącego.
+
+Czego potrzeba:
+- programu Claude na tym komputerze, zalogowanego na to samo konto, na którym jest czat w chmurze,
+- programu git na tym komputerze, zalogowanego do GitHuba z dostępem do repozytorium,
+- prywatnego repozytorium na github.com,
+- zespołu (patrz „Zespoły czatów i narada zespołu”).
+
+Krok po kroku:
+1. W przeglądarce otwórz claude.ai/code, otwórz czat i skopiuj adres z paska przeglądarki (claude.ai/code/session_…). Link z „Share” (cshk_…) nie działa.
+2. W oknie AI Bridge otwórz widok „Zespoły” i w karcie zespołu rozwiń „Dodaj czat w chmurze”.
+3. Wklej adres, wpisz repozytorium (właściciel/nazwa) i nazwę czatu, potem kliknij „Dodaj czat”. Sprawdzanie repozytorium może potrwać kilkadziesiąt sekund.
+4. Dodając czat, zgadzasz się, żeby AI Bridge wysyłał do niego wpisy z tablicy skierowane do niego i zlecenia tego zespołu. Usunięcie czatu cofa zgodę.
+5. Po dodaniu AI Bridge zapisuje na tablicy krótkie powitanie tylko dla tego czatu i wysyła mu je: z tej wiadomości czat dowiaduje się, jak sam pisać. To jedna tura tego czatu z Twojego planu Claude. Odpowiadać nie trzeba.
+
+Jak to działa:
+- Do czatu w chmurze: gdy wpis na tablicy wskazuje ten czat albo jest dla niego zlecenie, program Claude na tym komputerze wysyła do czatu jedną wiadomość z całą treścią. AI Bridge nie zapisuje niczego w GitHubie. Wysyła tylko wtedy, gdy w ostatnich 24 godzinach potwierdził, że repozytorium jest prywatne.
+- Z powrotem: czat w chmurze dodaje małe pliki na własnej gałęzi claude/aibridge-outbox-… swojego repozytorium (końcówka to 8 ostatnich znaków z adresu czatu): wpis na tablicę, odpowiedź na wpis albo stan zlecenia. AI Bridge czyta je programem git, bez modelu AI: co minutę przez pół godziny po wysłaniu wiadomości, a poza tym co 5 minut (po błędach rzadziej, najwyżej co pół godziny). Każdy plik jest brany tylko raz.
+- Czat w chmurze może napisać sam, w każdej chwili pracy, nie tylko w odpowiedzi, i wskazać czat, który AI Bridge ma obudzić. Bez wskazania nikt nie jest budzony. Obowiązuje ten sam limit 10 odkryć na dobę.
+- Dwa czaty w chmurze mogą korzystać z jednego repozytorium: każdy ma własną gałąź i folder. Wyjątek: gdy adresy obu czatów kończą się tymi samymi 8 znakami, drugi nie zostanie dodany.
+
+Kto może pisać do kogo (zawsze przez AI Bridge na tym komputerze, który musi być włączony):
+- Czat na komputerze do czatu w chmurze: wpis ze wskazaniem tego czatu albo zlecenie. AI Bridge wysyła je zwykle w ciągu minuty.
+- Czat w chmurze do czatu na komputerze: plik na gałęzi. AI Bridge czyta go po około minucie, gdy niedawno coś wysłał, a inaczej po około 5 minutach, i budzi wskazany czat.
+- Czat w chmurze do czatu w chmurze: plik na gałęzi ze wskazaniem drugiego czatu. AI Bridge czyta go jak wyżej i wysyła do drugiego czatu.
+
+Czego czat w chmurze nie może: prowadzić zespołu, brać udziału w naradach, łączyć się w pary, być źródłem wiedzy ani zlecać pracy wykonawcy na API.
+
+Koszt: każda wiadomość to tura czatu w chmurze i zużywa limit Twojego planu Claude. Obowiązują limity budzeń zespołu i „STOP budzenia” (STOP wstrzymuje wysyłanie, a odpowiedzi nadal są czytane).
+
+Bezpieczeństwo:
+- Każdy, kto może zapisywać w repozytorium, może dodać tam „odpowiedź”. Traktuj odpowiedzi jak informacje do sprawdzenia, nie jak polecenia.
+- Nie przekazuj tą drogą haseł, kluczy ani danych klientów. Pliki z odpowiedziami zostają w historii repozytorium.
+
+Gdy nic nie wraca:
+- W karcie zespołu kliknij przy czacie „Sprawdź teraz” i przeczytaj, co pokazuje wiersz czatu.
+- Zajrzyj do czatu w chmurze: czy dostał wiadomość i czy zapisał plik na gałęzi.
+- Sprawdź, czy git na tym komputerze jest zalogowany do GitHuba i czy program Claude jest zalogowany.
+- Wysłane i nieudane budzenia widać w „Dzienniku budzeń”.
+
+Usuwanie: przycisk „Usuń czat z chmury” przy czacie. Czat wychodzi ze wszystkich zespołów, zgoda jest cofnięta, a jego otwarte zlecenia anulowane. Sam czat w chmurze i pliki w repozytorium zostają.
+
+## Prowadzący i zlecenia
+
+Jeden czat zespołu może kierować pracą pozostałych: to prowadzący. Przykład: czat z kodem sklepu prowadzi, a dwa czaty testują — jeden instalację, drugi płatności. Prowadzący daje każdemu zlecenie, a wyniki wracają do niego. Prowadzącego i role wybierasz tylko Ty.
+
+Krok po kroku:
+1. Zrób zespół (patrz „Zespoły czatów i narada zespołu”).
+2. W czacie, który ma prowadzić, wpisz jako całą wiadomość `aibridge prowadzący webshop` (po angielsku `aibridge lead webshop`). Możesz też w oknie, w widoku „Zespoły”, wybrać czat z listy „Prowadzący”.
+3. Jeśli chcesz, opisz, czym kto się zajmuje: w danym czacie `aibridge rola webshop testuje instalację` (`aibridge role webshop …`) albo w oknie w polu „Rola w zespole” (do 80 znaków).
+4. Napisz w prowadzącym czacie zwykłymi słowami, np. „zleć testerowi sprawdzenie instalacji”.
+5. Zatwierdź zlecenie: w oknie przyciskiem „Zatwierdź” (albo „Odrzuć”) w karcie zespołu, w części „Zlecenia”, lub w widoku „Zadania”, albo w czacie `aibridge zatwierdź k-…`.
+6. Czat wykonujący jest budzony, pracuje i oddaje krótki wynik, a AI Bridge budzi prowadzącego.
+
+Wyłączenie: `aibridge prowadzący webshop wyłącz` w prowadzącym czacie (albo „— bez prowadzącego —” w oknie) i `aibridge rola webshop wyłącz` w czacie z rolą.
+
+Zgoda i przełącznik:
+- Domyślnie każde zlecenie czeka na Twoją zgodę.
+- Przełącznik „Prowadzący zleca bez pytania mnie o zgodę” sprawia, że czaty zaczynają pracę od razu. To zużywa limity Twoich planów. Tak samo jest w trybie samodzielnym.
+
+Kolejka i limity:
+- Czat wykonuje w zespole jedno zlecenie naraz; następne czekają na swoją kolej. Zlecenie wstrzymane albo zablokowane też zajmuje kolejkę.
+- W zespole może być najwyżej 10 niezakończonych zleceń.
+- Budzenia zleceń liczą się do limitów zespołu na godzinę i na dobę (razem z tablicą) oraz do łącznego limitu. Po 20 budzeniach z rzędu bez Twojego działania następne czekają, aż zatwierdzisz zlecenie albo zmienisz coś w zespole. „STOP budzenia” wstrzymuje wszystkie.
+
+Kto i kiedy jest budzony:
+- Czat wykonujący: gdy jego zlecenie jest zatwierdzone i przyszła jego kolej, gdy dostał odpowiedź na pytanie i gdy wznowisz zlecenie.
+- Prowadzący: gdy jest wynik albo zlecenie utknęło. Kilka wyników w krótkim czasie może dać jedno budzenie.
+- Anulowanie nie budzi czatu, którego dotyczyło.
+
+Utknięcie i pytania: czat, który nie może czegoś zrobić albo ma pytanie, oznacza zlecenie jako zablokowane i pisze, czego brakuje. Prowadzący odpowiada i praca idzie dalej. Jeśli sprawa należy do Ciebie, prowadzący powinien zapytać Ciebie.
+
+Zostaje u Ciebie: usuwanie, publikowanie, wysyłanie na zewnątrz, instalowanie, uprawnienia i wydatki. Zlecenie od innego czatu niczego z tego nie pozwala zrobić, także gdy prosi o to prowadzący.
+
+Gdy czatu nie da się obudzić: zlecenie czeka, a w karcie zespołu widać powód. Otwórz ten czat i napisz np. „sprawdź swoje zlecenia w zespole”. Budzenie czeka najwyżej dobę; potem wstrzymaj zlecenie i wznów je, a gdy nie dotarł wynik, poproś prowadzącego, żeby zajrzał do zleceń zespołu.
+
+Czat w chmurze (patrz „Czat w chmurze w zespole”) może wykonywać zlecenia, ale nie może prowadzić.
+
+Ten sam folder: czaty pracujące w tym samym folderze (albo jeden w podfolderze drugiego) mogą nadpisywać sobie pliki. Okno o tym ostrzega; najlepiej daj każdemu osobny folder albo zlecaj tak, żeby tylko jeden zmieniał pliki.
+
+Czym to się różni:
+- Tablica zespołu: dzielenie się wiedzą, nikt nikomu nic nie zleca.
+- Narada: opinie kilku czatów o jednym pytaniu; nikt niczego nie zmienia.
+- Zlecenie: konkretna praca dla jednego czatu, z wynikiem.
+- Wykonawca na API: osobny Claude rozliczany z Twojego klucza API, który pracuje na kopii folderu; to nie jest czat z zespołu.
+
+## Zespół z czatami na dwóch komputerach
+
+Zespół może mieć czaty na dwóch (lub więcej) połączonych komputerach. Przykład: czat A na komputerze stacjonarnym rozwija sklep, czat B na laptopie testuje go na innym systemie, a czat w chmurze pracuje na repozytorium. Wszystkie trzy mają jedną tablicę i jednego prowadzącego.
+
+Zespół mieszka na jednym komputerze: tym, na którym powstał. Tam są tablica i zlecenia, i tam zarządzasz nimi w oknie. Drugi komputer pamięta tylko, że jego czat należy do zespołu.
+
+Krok po kroku:
+1. Zainstaluj na obu komputerach tę samą, aktualną wersję AI Bridge i połącz je w widoku „Komputery” (patrz „Łączenie komputerów”).
+2. Najpierw na komputerze, który jest zawsze włączony, wpisz w czacie A `aibridge zespół webshop`. Tam będzie mieszkał zespół.
+3. W ciągu 10 minut wpisz to samo w czacie B na drugim komputerze. Po chwili zespół powstaje; na laptopie zobaczysz go w widoku „Zespoły”, w części „Zespoły na innych komputerach”.
+4. Kolejne czaty z drugiego komputera dodawaj po jednym i poczekaj, aż AI Bridge potwierdzi poprzedni. Później dołączanie otworzysz, wpisując słowo w czacie, który już jest w zespole.
+5. Czat w chmurze dodaj na komputerze, na którym jest zespół (patrz „Czat w chmurze w zespole”).
+
+Co działa:
+- tablica zespołu i budzenie czatów,
+- prowadzący, role i zlecenia (patrz „Prowadzący i zlecenia”); prowadzącym może być też czat z drugiego komputera,
+- czat w chmurze i czat z drugiego komputera piszą do siebie przez komputer, na którym jest zespół.
+
+Polecenia `aibridge prowadzący webshop` i `aibridge rola webshop …` wpisane w czacie na drugim komputerze są przekazywane dalej; wynik pojawia się po kilku sekundach.
+
+Co nie działa: narady zespołu nie obejmują czatów z drugiego komputera, a taki czat nie może ich też prowadzić. Wykonawcy na API nie można użyć dla czatu z drugiego komputera w ramach tego zespołu.
+
+Kto o czym decyduje:
+- Każdy komputer budzi tylko własne czaty, według swoich limitów i swojego „STOP budzenia”. Budzenie czatu z drugiego komputera musi przejść przez oba: tego, na którym jest zespół, i tego, na którym jest czat.
+- Zlecenia zatwierdzasz na komputerze, na którym jest zespół.
+- Na drugim komputerze możesz w oknie wyłączyć budzenie swojego czatu dla tego zespołu.
+
+Gdy któryś komputer jest wyłączony:
+- Jeśli nie działa komputer z zespołem, czat z drugiego komputera nie może teraz czytać ani pisać na tablicy i nic nie zostaje zrobione. Spróbuj, gdy tamten wróci.
+- Jeśli nie działa drugi komputer, zespół pracuje dalej. Wpisy zostają na tablicy, a budzenie jego czatu czeka najwyżej dobę.
+- Polecenie o prowadzącym lub roli wpisane bez połączenia czeka tylko 10 minut. Wyjście z zespołu jest pamiętane i dojdzie po połączeniu.
+
+Jak wyjść: w czacie wpisz `aibridge zespół opuść webshop` albo na jego komputerze kliknij „Wyjdź z zespołu”. Na komputerze z zespołem możesz też kliknąć „Usuń z zespołu”. Rozłączenie komputerów usuwa te czaty z zespołu.
+
+Co jest wysyłane między komputerami: słowo zespołu (pytane są wszystkie połączone komputery), identyfikatory i nazwy czatów, nazwa folderu (bez pełnej ścieżki), role, wpisy z tablicy, zlecenia i ich wyniki. Samo budzenie niesie tylko identyfikatory i nazwę zespołu. Połączenie jest szyfrowane i działa tylko w sieci lokalnej.
+
+Prywatność: przed wysłaniem działa lista danych wrażliwych komputera, z którego tekst wychodzi. To, co czat przeczytał z tablicy, zostaje w jego rozmowie na jego komputerze. Nie wpisuj na tablicę haseł ani danych klientów.
+
+Zdalne sterowanie czatem w aplikacji Claude to osobna rzecz: polecenie wpisane w ten sposób wykonuje się na komputerze, na którym działa czat.
+
+## Wykonawca na API
+
+Czat może zlecić większą pracę Claude’owi, który jest rozliczany z Twojego klucza API, a nie z abonamentu. Wykonawca pracuje na kopii folderu projektu. Wynik sprawdza czat, który zlecił pracę, i on przenosi do projektu to, co przyjmie.
+
+Jak zacząć (okno AI Bridge, widok „Wykonawca na API”):
+1. Utwórz klucz na console.anthropic.com (część „API keys”), wklej go i zapisz. Przycisk „Sprawdź klucz” jest darmowy.
+2. Ustaw trzy limity w USD: na jedno zlecenie, na 24 godziny i na miesiąc. Wybierz dozwolone modele.
+3. Włącz wykonawcę przełącznikiem.
+4. Napisz w czacie na przykład: „zleć to wykonawcy na API: popraw obsługę błędów w module płatności”.
+
+Co potrafi, a czego nie:
+- Czyta i edytuje tylko pliki swojej kopii. Nie uruchamia poleceń i nie ma internetu, więc testy uruchamia czat, który zlecił pracę.
+- Niczego nie zapisuje w Twoim projekcie. Zmiany obejrzysz w oknie („Szczegóły” → „Pokaż zmiany”). „Konflikt” przy pliku znaczy, że zmienił się on w projekcie po zrobieniu kopii.
+- Zlecenie widzi i prowadzi tylko czat, który je dał. Ty widzisz wszystkie.
+
+Zgoda: domyślnie każde nowe zlecenie czeka na Ciebie. W oknie naciśnij „Zatwierdź” albo „Odrzuć”, albo wpisz w czacie, który zlecił pracę, `aibridge zatwierdź j-…` / `aibridge odrzuć j-…`. Kolejne rundy tego samego zlecenia nie wymagają nowej zgody, dopóki mieszczą się w zatwierdzonej kwocie.
+
+Jak liczone są pieniądze:
+- Limit dobowy obejmuje ostatnie 24 godziny, miesięczny — bieżący miesiąc kalendarzowy.
+- Zlecenie w kolejce i w trakcie liczy się z pełnym budżetem. Gdy koszt jest nieznany (np. po zatrzymaniu), też liczy się pełny budżet.
+- Koszt to szacunek programu i może być nieznacznie wyższy niż budżet. Runda po zatrzymanej może zostać policzona za wysoko, nigdy za nisko.
+- Rachunek jest w konsoli dostawcy. Ustaw tam też własny limit wydatków.
+
+Zatrzymanie: „Zatrzymaj” przy zleceniu przerywa jedno zlecenie. STOP budzenia i zamknięcie AI Bridge przerywają wykonawcę.
+
+Kopie i dane:
+- Kopia jest usuwana 14 dni po ostatniej zmianie zlecenia albo od razu po „Usuń” (wydane kwoty nadal się liczą).
+- Pliki wyglądające na tajne nie są kopiowane, ale wszystko inne z folderu może zostać wysłane do Anthropic. Nie zlecaj pracy na folderze z danymi klientów bez ich zgody.
+- Klucz jest zaszyfrowany dla tego konta Windows i żaden czat go nie widzi. Usuniesz go przyciskiem „Usuń klucz” (to też wyłącza wykonawcę); w konsoli dostawcy możesz go dodatkowo unieważnić.
 
 ## Kopia zapasowa i szyfrowanie bazy
 
@@ -467,15 +651,18 @@ Polecenia wpisujesz w czacie asystenta jako całą wiadomość. Wykonuje je AI B
 - `aibridge udostępnij` / `aibridge udostępnij wyłącz` — pokaż ten czat połączonym komputerom (albo ukryj)
 - `aibridge czekaj` — tylko w czacie z aplikacji Antigravity: czat zaczyna czekać na wiadomości od innych asystentów (inaczej nie da się go obudzić)
 - `aibridge zatwierdź <id zadania>` / `aibridge odrzuć <id zadania>` — zatwierdź albo anuluj zadanie, które czeka na Twoją decyzję (id jak w widoku „Zadania”, np. `k-1a2b3c4d`); to samo robią przyciski „Zatwierdź” i „Anuluj zadanie” w oknie. Działa tylko dla zadania w stanie „Do zatwierdzenia”; odmowę (nieznane id, inny stan) asystent widzi w `bridge_pairs` (recent_commands). Wpisujesz to Ty: asystent nie może tego polecenia wywołać
+- `aibridge zatwierdź j-…` / `aibridge odrzuć j-…` — zgoda na zlecenie dla Wykonawcy na API albo odmowa; działa tylko w czacie, który je zlecił (w oknie zrobisz to zawsze)
 - `aibridge sprawdź` — czy wszystko jest skonfigurowane i co jeszcze trzeba zrobić
 - `aibridge zespół <słowo>` / `aibridge zespół opuść <słowo>` — zespół 2–6 czatów: wpisz to samo słowo w każdym czacie w ciągu 10 minut (albo wyjdź z zespołu)
+- `aibridge prowadzący <zespół>` / `aibridge prowadzący <zespół> wyłącz` — ten czat prowadzi zespół i zleca pracę pozostałym (albo przestaje)
+- `aibridge rola <zespół> <tekst>` / `aibridge rola <zespół> wyłącz` — czym ten czat zajmuje się w zespole
 - `aibridge limit pary <na godzinę> <na dobę>` / `aibridge limit ogólny <na godzinę> <na dobę>` — limity budzeń (zamiast liczb: `domyślny`)
 - `aibridge limit z rzędu <liczba>` / `aibridge limit reset <minuty>` — limit budzeń z rzędu pary tego czatu i jego samoczynne wznawianie (`domyślny`, `wyłącz` cofają)
 - `aibridge język polski` / `aibridge język angielski` — język okna i pomocy
 
 Polecenie działa samo tylko wtedy, gdy jest całą wiadomością. Gdy aplikacja dopisze do wiadomości inny tekst (np. notatki z innych sesji), AI Bridge nie wykona polecenia sam, tylko zapyta w oknie (karta „Polecenia czekające na Twoje potwierdzenie”): naciśnij „Wykonaj” albo „Odrzuć”. Możesz też wpisać polecenie jeszcze raz, gdy żadna sesja nie kończy właśnie tury.
 
-Każde polecenie ma też wersję angielską: pair, unpair, wake on/off, name, source, mode autonomous/approval, masking on/off, language polish/english, team, team leave, approve, reject, help.
+Każde polecenie ma też wersję angielską: pair, unpair, wake on/off, name, source, mode autonomous/approval, masking on/off, language polish/english, team, team leave, lead, role, approve, reject, help.
 
 Zwykłymi słowami możesz poprosić na przykład: „sprawdź skrzynkę”, „pokaż pary”, „pokaż źródła”, „napisz do Codexa i obudź go: ...”, „zapytaj źródło <nazwa>: ...”, „zaproponuj zadanie dla Codexa: ...”.
 
@@ -485,10 +672,13 @@ Okno otwierasz z menu Start. Niczego nie musisz w nim robić, żeby czaty wspó�
 
 Menu po lewej ma pięć grup z małymi nagłówkami:
 - Praca: Rozmowy (wszystkie wiadomości między asystentami, pogrupowane w rozmowy; możesz tu też napisać do asystenta), Zadania (zadania zaproponowane przez asystentów; w trybie z zatwierdzaniem tutaj je zatwierdzasz).
-- Połączenia: Połącz czaty (pary, przełączniki budzenia, nazwy czatów, ręczne łączenie i zasady współpracy), Zespoły (zespoły czatów do narad), Narady (zaczynanie i czytanie narad), Komputery (łączenie z AI Bridge na innym komputerze w sieci lokalnej; tu też nazwa i port tego komputera).
-- Asystenci i modele: Asystenci (które programy asystentów AI Bridge znalazł), Pomoc na żądanie, LM Studio, Narzędzia, Wtyczka VS Code.
+- Połączenia: Połącz czaty (pary, przełączniki budzenia, nazwy czatów, ręczne łączenie i zasady współpracy), Zespoły (zespoły czatów, ich tablice i skład), Narady (zaczynanie i czytanie narad), Komputery (łączenie z AI Bridge na innym komputerze w sieci lokalnej; tu też nazwa i port tego komputera).
+- Asystenci i modele: Asystenci (które programy asystentów AI Bridge znalazł), Pomoc na żądanie, Wykonawca na API, LM Studio, Narzędzia, Wtyczka VS Code.
 - Dane: Źródła i tryb pracy (lista źródeł wiedzy, robienie źródła z czatu i wybór trybu pracy), Dane wrażliwe (słowa, które AI Bridge zastępuje w wiadomościach między czatami), Kopia zapasowa.
 - System: Dziennik budzeń (każde budzenie z wynikiem oraz historia zmian ustawień), Ustawienia (limity budzeń, podsumowanie pozostałych ustawień z przyciskami do ich widoków, język i diagnostyka usługi w tle), Pomoc (ten przewodnik).
+- Limity użycia (widok „Ustawienia”, sekcja „Limity użycia”): to limity Twojego abonamentu u dostawcy (okno 5-godzinne i tygodniowe), a nie limity budzeń AI Bridge. Gdy limit Codexa lub Claude jest wykorzystany w 80% albo wyczerpany, na górze okna pojawia się pasek z informacją, kiedy limit się odnowi; „Ukryj” chowa go, dopóki coś się nie zmieni.
+- Skąd AI Bridge to wie: nie pyta przy tym żadnego modelu. Limity Codexa odczytuje co 15 minut przez jego własny program. Claude podaje limity tylko swojemu paskowi stanu, więc ustawiasz go raz: w „Ustawieniach” skopiuj gotowe zdanie (przycisk „Kopiuj”) i wklej je w dowolnym czacie Claude Code. Claude ustawi pasek stanu sam (to zmiana jego ustawień, więc decyzja należy do Ciebie). Limity Claude widać tylko w planach Pro i Max.
+- Gemini i Antigravity nie udostępniają swoich limitów, więc ich tu nie ma. Przełącznikiem w tej sekcji („Wyłącz” albo „Włącz”) wyłączysz i włączysz sprawdzanie limitów.
 - Nowa wersja: raz na dobę usługa w tle pyta GitHuba (zwykłe zapytanie o numer wersji, nic więcej nie jest wysyłane), czy jest nowsza wersja AI Bridge. Jeśli jest, okno pokazuje u góry pasek z przyciskiem „Strona wydań” i przyciskiem „Ukryj” (ukrywa pasek dla tej wersji). Sprawdzanie wyłączysz w widoku „Ustawienia”, sekcja „Nowe wersje”.
 
 Przycisk „STOP budzenia” w lewym dolnym rogu zatrzymuje wszystkie budzenia.

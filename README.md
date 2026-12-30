@@ -42,7 +42,7 @@ development.
 (The installer shows the same line.)
 
 AI Bridge is alpha (test) software. It is provided **"as is", without any warranty**.
-The current version is **2.39.0**. It has been **tested only on the author's own
+The current version is **2.44.1**. It has been **tested only on the author's own
 computers**, never on a clean computer without earlier versions of the program, and the
 installer is **not code-signed** (see [SmartScreen and antivirus](#windows-smartscreen-and-antivirus)).
 
@@ -174,6 +174,18 @@ other limits are stated next to them.
   used in real work by the author; **early:** larger teams and other mixes of assistants.
   An Antigravity desktop chat answers only while it is listening; before round 2 the
   council waits up to 90 seconds for it to listen again.
+- **Team board, leader and assignments.** The chats of a team share discoveries and answer each
+  other on a common board; only chats that are named are woken. You may choose one chat as the
+  leader: it gives assignments to the others and gets the results. Used on the author's computers
+  with Claude and Codex chats; **early:** larger teams and the option to assign without your approval.
+- **Cloud chats and two computers in one team (early).** A cloud chat of Claude Code
+  (claude.ai/code) joins through its **private** GitHub repository, a chat on a linked computer by
+  typing the same word. A team of chats on two computers and one cloud chat was tried by the author
+  on one day; assignments for such chats have not been confirmed in real use.
+- **API worker (early, off by default).** A chat can order larger work from Claude that is **billed
+  to your own Anthropic API key**, with limits in USD that you set. It works on a copy of the
+  folder. Tried by the author with one small job. The amounts are estimates: set a spending limit
+  in the provider's console too.
 - **Tool gateway with approvals.** You add a tool server (MCP) once and every assistant
   can use it; each tool is "off", "ask" or "without asking", everything off by default.
   Modules for Hyper-V and VirtualBox are built in.
@@ -231,7 +243,7 @@ other limits are stated next to them.
 
 ### Windows SmartScreen and antivirus
 
-The installer of 2.39.0 is not code-signed; Windows may show a SmartScreen warning. Verify the
+The installer of 2.44.1 is not code-signed; Windows may show a SmartScreen warning. Verify the
 SHA-256 checksum published with each release.
 
 An installer that is **not code-signed** is likely to show Windows SmartScreen
@@ -301,6 +313,11 @@ the release and can lag behind (see [docs/README.md](docs/README.md)).
   sent. Claude's limits come only from its status line, if you set it up. The percentages and
   reset times stay in the local database; your assistants can see a limit that is 80% used or
   more. Turn it off in Settings > Usage limits.
+- **API worker (since 2.41, off by default).** The files of the copied folder that the job needs are
+  sent to Anthropic with your API key. The key is stored encrypted for your Windows account.
+- **Cloud chats (since 2.43, only those you add).** Board entries and assignments for a cloud chat
+  are sent to it by the Claude program with your sign-in; its answers are read with `git` from a
+  separate branch of its private GitHub repository. Sent text cannot be taken back.
 - **What does use the network, only when you set it up:** the window talks to a local
   service on `127.0.0.1`; linking computers (off by default) talks to the other AI Bridge
   in your local network over an encrypted connection; LM Studio addresses you enter
@@ -357,7 +374,8 @@ Support is best effort and the program is alpha.
 - Not yet confirmed in real use (early): the VS Code chat tools and sending from the
   editor, command confirmation, the council form in the window, the "auto" adviser's
   fallback to Antigravity, councils with more than two advisers and with LM Studio,
-  teams larger than two chats, a clean-machine installation, waits longer than 25
+  larger teams, assignments for cloud chats and for chats on another computer, larger jobs of
+  the API worker, a clean-machine installation, waits longer than 25
   minutes, tools of local assistants, and several
   LM Studio servers.
 - Antigravity desktop chats are woken only while listening (`aibridge wait`); listening
