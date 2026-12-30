@@ -16,7 +16,7 @@ Help differ, trust the Help. The LM Studio guide is a separate document.
 | [lmstudio-en.md](lmstudio-en.md) | English | The same LM Studio guide as Markdown (linked from the user guide) |
 | [lmstudio-pl.md](lmstudio-pl.md) | Polski | Ten sam przewodnik po LM Studio jako Markdown (odnośnik z przewodnika) |
 
-The guides here are those of **version 2.44.1**. The user guide also covers Antigravity
+The guides here are those of **version 2.44.2**. The user guide also covers Antigravity
 (Google), listening of Antigravity desktop chats (`aibridge wait`), teams (shared board, leader and assignments, cloud chats, chats on two computers) and the team council, the API worker, the council of advisers, the confirmation of chat commands, the
 **VS Code extension** (file reservations, sending from the editor, AI Bridge tools in the
 VS Code chat) and the **tool builder kit**; a short description is in the

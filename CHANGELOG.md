@@ -6,6 +6,12 @@ is alpha software; see the [README](README.md). Version numbers between those li
 changes are included in the next listed version. Versions before 2.28.1 were **not
 published**: 2.28.1 was the first version made available to others.
 
+## 2.44.2 - 2026-12-30
+
+### Added
+- A link to buy the author a coffee (Ko-fi) at the end of Help and in Settings. It is a voluntary gift
+  and gives nothing in return; AI Bridge itself does not contact that page.
+
 ## 2.44.1 - 2026-12-30
 
 Versions 2.40.0 to 2.44.0 were recorded but not published as separate releases.
