@@ -349,10 +349,10 @@ This summary does not replace the LICENSE file.
 
 ## Support the project
 
-AI Bridge stays free for noncommercial use. Voluntary gifts to the author, a private
-person, are **not possible yet**; a link may be added here later.
+AI Bridge stays free for noncommercial use. If you like it, you can buy the author, a private
+person, a coffee: **[ko-fi.com/pawelbrt](https://ko-fi.com/pawelbrt)**.
 
-If a link appears and you send a gift, note that a payment is a voluntary gift and is **not a purchase**; no invoice is issued. It gives you
+If you send a gift, note that a payment is a voluntary gift and is **not a purchase**; no invoice is issued. It gives you
 **nothing in return**: no licence, no features, no support, no priority and no influence on
 the development of the program (and no right to commercial use).
 

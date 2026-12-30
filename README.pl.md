@@ -367,10 +367,10 @@ To streszczenie nie zastępuje pliku LICENSE.
 ## Wesprzyj projekt
 
 AI Bridge pozostaje bezpłatny do użytku niekomercyjnego. Jeśli jest dla Ciebie przydatny
-i chcesz pomóc: dobrowolne dary dla autora, osoby prywatnej, **nie są jeszcze możliwe**;
-link może zostać dodany tu później.
+i chcesz pomóc, możesz postawić autorowi, osobie prywatnej, kawę:
+**[ko-fi.com/pawelbrt](https://ko-fi.com/pawelbrt)**.
 
-Jeśli link się pojawi i prześlesz dar, pamiętaj, że wpłata jest dobrowolnym darem i **nie jest zakupem**; nie wystawia się faktury. **Nic w zamian
+Jeśli prześlesz dar, pamiętaj, że wpłata jest dobrowolnym darem i **nie jest zakupem**; nie wystawia się faktury. **Nic w zamian
 nie daje**: ani licencji, ani funkcji, ani pomocy, ani pierwszeństwa, ani wpływu na rozwój
 programu (ani prawa do użytku komercyjnego).
 
